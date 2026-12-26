@@ -21,6 +21,7 @@ The entry point for everyone working on NPHopper, human or agent. If two documen
 | 11 | Prototype recommendation | this file |
 | 12 | Risks and consistency problems | this file |
 | 13 | Production workflow | this file |
+| – | Visual direction options for the Yellowstone badge | `nphopper-visual-directions.md` |
 
 ---
 
@@ -110,6 +111,7 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-009 | Names and frames are never drawn by AI image generation | PROPOSED |
 | D-010 | Yellowstone is the prototype, followed by a four-park proof set | PROPOSED |
 | D-011 | No photo uploads in v1 | LOCKED by the original brief |
+| D-012 | Visual direction for Yellowstone: the relic, built as a miniature painted theater. Options and reasoning in `nphopper-visual-directions.md` | PROPOSED |
 
 ### Open questions for the human
 

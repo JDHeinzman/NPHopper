@@ -14,6 +14,8 @@ Read these in order before making anything:
 4. [`docs/nphopper-asset-spec.md`](docs/nphopper-asset-spec.md): files, AI art rules, quality checks
 5. [`docs/nphopper-park-matrix.md`](docs/nphopper-park-matrix.md): the brief for each of the 64 parks
 
+**Current step:** choosing the look. See [`docs/nphopper-visual-directions.md`](docs/nphopper-visual-directions.md).
+
 Record decisions in `docs/`, not in chat.
 
 NPHopper is not affiliated with the National Park Service.
