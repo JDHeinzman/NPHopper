@@ -1,1 +1,19 @@
 # NPHopper
+
+A personal national park passport. Reach a park and its portrait builds itself in front of you, then hangs on your wall for good.
+
+**Status:** creative foundation only. There is no application code yet.
+
+## Start here
+
+Read these in order before making anything:
+
+1. [`docs/nphopper-creative-bible.md`](docs/nphopper-creative-bible.md): north star, agent workflow, badge design, prototype, risks. Contains the decision log.
+2. [`docs/nphopper-animation-system.md`](docs/nphopper-animation-system.md): the ceremony and celebration
+3. [`docs/nphopper-product-rules.md`](docs/nphopper-product-rules.md): the passport and check-ins
+4. [`docs/nphopper-asset-spec.md`](docs/nphopper-asset-spec.md): files, AI art rules, quality checks
+5. [`docs/nphopper-park-matrix.md`](docs/nphopper-park-matrix.md): the brief for each of the 64 parks
+
+Record decisions in `docs/`, not in chat.
+
+NPHopper is not affiliated with the National Park Service.
