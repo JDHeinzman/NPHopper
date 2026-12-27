@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Yellowstone badge rough animation</title>
+<meta name="claude:search" content="A rough 8.6 second animation of a collectible Yellowstone badge. A vintage print builds itself, a carved walnut frame assembles around it, and a bison sneezes it straight before a geyser erupts. Viewers can replay it, slow it down and step through each moment.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Bevan;src:url(art/bevan.woff2)}
+@font-face{font-family:Bitter;font-weight:700;src:url(art/bitter-700.woff2)}
+@font-face{font-family:Bitter;font-weight:500;src:url(art/bitter-500.woff2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#14231f;color:#f4e7c8;font:500 16px/1.5 Bitter,Georgia,serif}
+main{display:grid;justify-content:center}
+#stage{display:block;width:100vw;height:100svh;border:0;padding:0;background:#1a0b05;cursor:pointer;touch-action:manipulation}
+canvas{display:block;width:100%;height:100%}
+aside{padding:24px 20px 40px;max-width:420px}
+h1{font:400 28px/1.1 Bevan,serif;margin:0 0 8px}p{margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.row button{min-height:44px;padding:8px 16px;border:2px solid #c9973b;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer}
+.row button[aria-pressed=true],.row #play{background:#c9973b;color:#2b2118}
+button:focus-visible,input:focus-visible{outline:3px solid #f0ce7f;outline-offset:3px}
+label{display:block}input{width:100%;height:44px;accent-color:#c9973b}
+output{font-variant-numeric:tabular-nums}
+@media(min-width:760px){main{grid-template-columns:auto minmax(0,360px);gap:40px;align-items:center;min-height:100vh}#stage{height:min(844px,96vh);width:auto;aspect-ratio:390/844;border-radius:28px;overflow:hidden}aside{padding:0 20px 0 0}}
+</style></head><body><main>
+<button id="stage" aria-label="Yellowstone badge ceremony. Tap to unveil or replay."><canvas id="c"></canvas></button>
+<aside><h1>Yellowstone</h1><p>Rough motion test. Tap the wall to unveil the badge.</p>
+<div class="row"><button id="play">Play</button><button id="slow" aria-pressed="false">Half speed</button><button id="calm" aria-pressed="false">Reduced motion</button></div>
+<label for="t">Step through: <output id="o">0.0 s</output></label><input id="t" type="range" min="0" max="8.6" step="0.01" value="0">
+<p id="say" aria-live="polite"></p></aside></main>
+<script src="art/box.js"></script>
+<script>
+{
+// All positions are pixels on the approved badge image (1122 x 1402). Times are seconds.
+const END=8.6,$=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d'),IM={};
+const names=Object.keys(BOX).filter(n=>!['WIN','MID'].includes(n)),heads='CDEFGH';
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,P=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,p)=>a+(b-a)*p;
+const settle=p=>1-(1-p)**4,pop=p=>p<=0?0:1+2.7*(p-1)**3+1.7*(p-1)**2,soft=p=>p*p*(3-2*p),drop=p=>p**2.4;
+const rnd=s=>{s=Math.sin(s*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const twos=t=>Math.floor(t*12+1e-6)/12;
+const path=l=>{const p=new Path2D;l.forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));p.closePath();return p};
+const WIN=path(BOX.WIN);
+const off=document.createElement('canvas');off.width=1122;off.height=1402;const ox=off.getContext('2d');
+const shade=document.createElement('canvas');shade.width=1222;shade.height=1502;
+const img=(n,dx=0,dy=0)=>x.drawImage(IM[n],BOX[n][0]+dx,BOX[n][1]+dy);
+const scaled=(n,px,py,sx,sy,rot=0,dx=0,dy=0)=>{x.save();x.translate(px+dx,py+dy);x.rotate(rot);x.scale(sx,sy);x.translate(-px,-py);img(n);x.restore()};
+const within=(p,f)=>{x.save();x.clip(p);f();x.restore()};
+// Dry-brush wipe: horizontal strips with ragged leading edges
+function brush(p,x0,x1,y0,y1,dir,seed,f){if(p<=0)return;if(p>=1)return f();const q=new Path2D,w=x1-x0,h=9;
+ for(let y=y0,i=0;y<y1;y+=h,i++){const lead=(rnd(i*3.3+seed)*.5+rnd(Math.floor(i/6)+seed)*.5)*170,l=cl(p*(w+170)-lead,0,w);if(dir>0)q.rect(x0,y,l,h+.6);else q.rect(x1-l,y,l,h+.6)}within(q,f)}
+function blob(cx,cy,rx,ry,seed,n=70,a=.09){const q=new Path2D;for(let i=0;i<=n;i++){const k=1+(rnd((i%n)+seed)-.5)*2*a,g=i/n*6.2832;q[i?'lineTo':'moveTo'](cx+Math.cos(g)*rx*k,cy+Math.sin(g)*ry*k)}return q}
+// Slide with weight: accelerates, hits at `hit`, tiny rebound
+function hit(t,a,h,dist,b=6){if(t<a)return dist;if(t<h)return dist*(1-drop(P(t,a,h)));const p=P(t,h,h+.14);return Math.sign(dist)*b*Math.sin(p*Math.PI)*(1-p)}
+const contacts=[[3.5,3],[3.75,2],[3.9,2],[4.17,5],[4.72,1.5],[4.9,3],[4.98,1],[5.08,1],[6.64,13]];
+
+function wall(w,h){x.fillStyle='#1a0b05';x.fillRect(0,0,w,h)}
+function glow(w,h,t){const a=soft(P(t,0,.4)),g=x.createRadialGradient(-w*.05,-h*.02,0,0,0,w*1.15);g.addColorStop(0,`rgba(190,112,42,${.75*a})`);g.addColorStop(.45,`rgba(110,58,22,${.42*a})`);g.addColorStop(1,'rgba(40,18,8,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+
+function bison(t){
+ if(t<2.5)return;
+ if(t<3.15){const s=twos(t-2.5),p=cl(s/.6),ph=s*12;return scaled('bison',830,960,1,1,[.02,-.004,-.02,.004][ph%4|0]*(p<1),mix(400,0,p),-[0,5,0,5][ph%4|0]*(p<1))}
+ let k='A';for(const[a,n]of[[5.55,'B'],[5.63,'C'],[5.72,'D'],[5.97,'E'],[6.05,'F'],[6.22,'G'],[6.3,'H'],[6.72,'C'],[6.85,'A']])if(t>=a)k=n;
+ const hop=-14*Math.sin(P(t,6.28,6.42)*Math.PI);
+ if(k==='A'){const e=t>5.38&&t<5.47;if(!e)return img('bison',0,hop);img('b_body');return scaled('b_headA',705,800,1,1,.025)}
+ const sq=k==='G'?.965:k==='F'?1.01:1;scaled('b_body',800,960,1,sq,0,0,hop);
+ if(k==='B')return scaled('b_headA',706,810,.84,1,-.02);
+ const[dx,dy]={C:[0,0],D:[2,0],E:[5,-3],F:[13,-11],G:[-14,26],H:[-2,9]}[k],s=.55*(k==='G'?1.07:1);
+ // slow breath in while held
+ const br=k==='F'?-5*P(t,6.05,6.22):0;
+ x.drawImage(IM['b_head'+k],546+dx+br*-1,738+dy+br+hop,440*s,500*s)}
+function dust(t){const u=t-6.2;if(u<0||u>.75)return;const s=twos(u)+.04;
+ for(let i=0;i<34;i++){const a=2.25+(rnd(i)-.5)*1.5,v=170+rnd(i+50)*420,d=v*(1-Math.exp(-s*5))/2.2,r=(5+rnd(i+9)*15)*Math.sin(cl(s/.75)*Math.PI*.86+.4);if(r<=0)continue;
+  x.fillStyle=['#f0cd7c','#e2ae4c','#fff0cf','#cf9440'][i%4];x.fill(blob(640+Math.cos(a)*d,915+Math.sin(a)*d*.75-s*20,r,r*.85,i,14,.13))}}
+function bead(t){if(t<2.2||t>3.2)return;
+ if(t<3.04){const g=pop(P(t,2.2,2.42))*(1-.25*P(t,2.96,3.04)),q=Math.sin(t*75)*.09*P(t,2.4,2.9)+Math.sin(t*41)*.05,r=15*g;if(r<=0)return;
+  x.save();x.translate(545+Math.sin(t*62)*1.6,632);x.scale(1+q,1-q);x.fillStyle='#173f55';x.beginPath();x.ellipse(0,-r*.8,r+2.5,r*1.12+2.5,0,0,7);x.fill();x.fillStyle='#2f9fa8';x.beginPath();x.ellipse(0,-r*.8,r,r*1.12,0,0,7);x.fill();x.fillStyle='#fff3d6';x.beginPath();x.ellipse(-r*.32,-r*1.25,r*.3,r*.42,.4,0,7);x.fill();x.restore()}
+ else{const p=P(twos(t-3.04),0,.16);puffs([[545,612-p*26,13*(1-p*.6)]],4)}}
+function puffs(l,seed){for(const[a,c]of[[0,'#9db3ba'],[1,'#f3e3c0']])l.forEach(([px,py,r],i)=>{x.fillStyle=c;x.fill(blob(px-a*r*.18,py-a*r*.2,r*(a?.86:1),r*(a?.82:1),seed+i*7,22,.07))})}
+function sputter(t){if(t<5.3||t>5.66)return;const f=Math.floor((t-5.3)*12+1e-6);
+ puffs([[[545,612,20],[552,598,15]],[[543,588,27],[563,572,22],[547,560,14]],[[560,585,25],[586,578,20]],[[588,606,17]],[[606,622,9]]][Math.min(f,4)],f*5)}
+function geyser(t){
+ if(t<6.86)return;
+ if(t<7.1){const p=P(t,6.86,7.1);return puffs([[545+Math.sin(t*80)*3,634-p*22,14+p*14],[530,636-p*8,9+p*8],[562,637-p*8,9+p*8]],Math.floor(t*12))}
+ const c=pop(P(t,7.1,7.36));
+ if(t<7.62)within(blob(523,460,82,212,2,40,.05),()=>{x.save();x.translate(0,642);x.scale(1,Math.max(.01,c));x.translate(0,-642);img('geyser');x.restore()});
+ [[430,440,125,7.18],[590,410,95,7.22],[410,300,140,7.26],[620,290,140,7.32],[540,200,165,7.4],[520,480,175,7.44]].forEach(([a,b,r,s],i)=>{const p=pop(P(t,s,s+.24));if(p<=0)return;within(blob(a,b,r*p,r*p,i*9,34,.07),()=>scaled('geyser',a,b,.8+.2*p,.8+.2*p))})}
+function trim(t){const p=soft(P(t,4.2,4.6));if(p<=0)return;if(p>=1)return img('trim');
+ const l=BOX.MID,n=l.length,half=[[559,1060]].concat(l.slice(0,n/2)),pts=half;ox.globalCompositeOperation='source-over';ox.clearRect(0,0,1122,1402);ox.lineWidth=60;ox.lineJoin='round';ox.strokeStyle='#000';
+ let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);ox.setLineDash([L*p,9999]);
+ for(const m of[0,1]){ox.beginPath();pts.forEach(([a,b],i)=>ox[i?'lineTo':'moveTo'](m?1118-a:a,b));ox.stroke()}
+ ox.setLineDash([]);ox.globalCompositeOperation='source-in';ox.drawImage(IM.trim,...BOX.trim);x.drawImage(off,0,0)}
+function name(p){if(p<=0)return;x.save();x.beginPath();x.rect(190,1080,740*p,180);x.clip();x.textAlign='center';x.fillStyle='#2b2118';x.font='76px Bevan';x.letterSpacing='2px';x.fillText('YELLOWSTONE',560,1172);x.font='700 31px Bitter';x.letterSpacing='4px';x.fillText('NATIONAL PARK  ·  № 01',561,1219);x.restore()}
+function glint(t){const p=P(t,6.7,7.1);if(p<=0||p>=1)return;ox.globalCompositeOperation='source-over';ox.clearRect(0,0,1122,1402);for(const n of['trim','stud0','stud1'])ox.drawImage(IM[n],...BOX[n]);
+ ox.lineWidth=11;ox.strokeStyle='#000';ox.strokeRect(137,1090,844,160);ox.globalCompositeOperation='source-in';const c=mix(-100,1250,p),g=ox.createLinearGradient(c-130,0,c+130,60);g.addColorStop(0,'rgba(255,240,190,0)');g.addColorStop(.5,'rgba(255,246,210,.95)');g.addColorStop(1,'rgba(255,240,190,0)');ox.fillStyle=g;ox.fillRect(0,0,1122,1402);x.globalCompositeOperation='screen';x.drawImage(off,0,0);x.globalCompositeOperation='source-over'}
+function sprig(r){x.strokeStyle=x.fillStyle='#4b7c57';x.lineWidth=r*.09;x.beginPath();x.moveTo(-r,0);x.quadraticCurveTo(0,-r*.2,r,0);x.stroke();for(let i=-3;i<4;i++)for(const s of[-1,1]){x.beginPath();x.ellipse(i*r*.27+r*.12,s*r*.2-r*.08,r*.27,r*.08,s*.75,0,7);x.fill()}}
+function shape(k,r,i,t){
+ if(k===0){x.globalAlpha=.8;puffs([[0,0,r],[r*.9,-r*.35,r*.75],[-r*.85,r*.1,r*.6]],i);x.globalAlpha=1;return}
+ if(k===1){x.fillStyle=i%2?'#1f8f9c':'#1f5f80';x.beginPath();x.moveTo(0,-r*1.3);x.bezierCurveTo(r*.9,0,r*.8,r,0,r);x.bezierCurveTo(-r*.8,r,-r*.9,0,0,-r*1.3);x.fill();x.fillStyle='#fff3d6';x.beginPath();x.ellipse(-r*.25,r*.25,r*.14,r*.3,.3,0,7);return x.fill()}
+ if(k===2){x.strokeStyle=['#f2b632','#e88b2e','#cc4f27'][i%3];x.lineWidth=r*.55;x.lineCap='butt';x.beginPath();for(let j=0;j<=14;j++){const u=j/14*2-1;x[j?'lineTo':'moveTo'](u*r*2.1,Math.sin(u*5+t*7+i)*r*.6)}return x.stroke()}
+ if(k===3)return sprig(r*1.7);
+ x.fillStyle='#e2b655';x.beginPath();for(let j=0;j<10;j++){const g=j*.6283-1.571,q=j%2?r*.45:r*1.05;x[j?'lineTo':'moveTo'](Math.cos(g)*q,Math.sin(g)*q)}x.fill()}
+const PART=[];[[0,12],[1,18],[2,12],[3,8],[4,6]].forEach(([k,n])=>{for(let i=0;i<n;i++)PART.push([k,PART.length])});
+function particles(t,front){const u0=t-7.08;if(u0<0||t>8.62)return;for(const[k,i]of PART){
+ const f=k>0&&i%3===0&&i%5!==4;if(f!==front)continue;const u=u0-rnd(i+3)*.34;if(u<0)continue;const sd=i%2?1:-1,low=i%5===4,wide=60+rnd(i+70)*330;
+ let ox0=560+sd*(low?470:wide),oy=low?1000+rnd(i+80)*200:60+wide*wide/900,a=-1.5708+sd*(rnd(i+20)*(low?.35:.9)-.1),v=(low?800:650)+rnd(i+30)*750;
+ const drag=[2.2,.5,2,2.6,.9][k],g=[-60,2300,900,620,2000][k],e=(1-Math.exp(-drag*u))/drag;
+ let px=ox0+Math.cos(a)*v*e+(k===3?Math.sin(u*7+i)*26:0),py=oy+Math.sin(a)*v*e+g*(u-e)/drag;
+ const life=f?.95:1.45,r=(k===0?26:19)*(.75+rnd(i+40)*.6)*(k===0?1+u*.9:1)*soft(P(u,0,.08))*(1-soft(P(u,life-.35,life)));
+ if(r<.6||py>1390)continue;x.save();x.translate(px,py);x.rotate(k===1?Math.atan2(Math.sin(a)*v+g*u,Math.cos(a)*v)-1.571+3.1416:k?rnd(i)*6+u*(rnd(i+60)-.5)*9:0);shape(k,r,i,u);x.restore()}}
+function lastSprig(t){if(t<7.75)return;const p=P(t,7.75,8.3),s=1-p;x.save();x.translate(655+Math.sin(p*9)*70*s,8-420*(1-p**1.3)+(p>=1?0:0));x.rotate(.2+Math.sin(p*11)*.7*s);x.translate(0,-6);sprig(34);x.restore()}
+
+function badge(t){
+ // paper drops in, lands, flutters
+ const pd=t<.8?null:mix(-1300,0,settle(P(t,.8,1.1)));if(pd===null)return;
+ const fl=Math.sin(P(t,1.05,1.3)*9.4)*.012*(1-P(t,1.05,1.3));
+ const done=P(t,7.7,7.85);
+ if(t>=3.2){x.globalAlpha=.75*P(t,4.1,4.3);const up=lift(t);x.drawImage(shade,-50+14+up*.6,-50+26-up*1.5);x.globalAlpha=1}
+ if(done<1){
+ scaled('paper',560,115,1,1+fl*2,fl,0,pd);
+ within(WIN,()=>{
+  brush(P(t,1.1,1.45),130,990,125,672,1,1,()=>img('sky'));
+  if(t>1.35)img('hills',0,mix(170,0,settle(P(t,1.35,1.7))));
+  brush(P(t,1.8,2.15),130,990,650,1055,-1,5,()=>img('ground'));
+  [0,1,2,4,3].forEach((n,i)=>{const s=1.55+i*.05,p=pop(P(t,s,s+.25)),b=BOX['pine'+n],w=IM['pine'+n];if(p>0)scaled('pine'+n,b[0]+w.width/2,b[1]+w.height,.6+.4*p,p)});
+  const mp=pop(P(t,1.98,2.2));
+  bead(t);sputter(t);geyser(t);
+  if(mp>0)scaled('mound',545,672,1,mp);
+  const sp=pop(P(t,2.02,2.32));if(sp>0)scaled('steam',505,668,1,sp*(1+.012*Math.sin(t*2.2)),0,Math.sin(t*1.3)*2.5);
+  const pp=settle(P(t,2.1,2.68));if(pp>0){const lim=new Path2D;lim.rect(0,0,1122,t<3.2?876:1100);within(lim,()=>within(blob(430,755,pp*760,pp*330,3,90,.07+.03*Math.sin(t*20)*(1-pp)),()=>img('scene')))}
+  const rt=new Path2D;rt.rect(345,850,700,220);brush(P(t,2.42,2.8),345,990,850,1055,-1,9,()=>within(rt,()=>img('fg')));
+  if(t>=3.2)img('scene');
+  bison(t);dust(t);
+  const lt=new Path2D;lt.rect(100,840,246,230);const lp=pop(P(t,2.8,3.12));if(lp>0&&t<3.2)within(lt,()=>img('fg',0,220*(1-lp)));
+ });
+ if(t>=3.2){img('w_bottom',0,hit(t,3.2,3.5,1500));if(t>=3.45)img('w_left',hit(t,3.45,3.75,-700),0);if(t>=3.6)img('w_right',hit(t,3.6,3.9,700),0);if(t>=3.85)img('w_top',0,hit(t,3.85,4.17,-1300,-5));trim(t);
+  [['c_tl',4.4],['c_tr',4.44],['c_sl',4.48],['c_sr',4.52],['c_pine',4.58]].forEach(([n,s])=>{const p=P(t,s,s+.14);if(p<=0)return;const b=BOX[n],w=IM[n],k=1+.09*Math.sin(p*Math.PI);x.globalAlpha=p;scaled(n,b[0]+w.width/2,b[1]+w.height/2,k,k);x.globalAlpha=1});
+  if(t>=4.65)img('plate',0,hit(t,4.65,4.9,900));
+  [['stud0',4.88,4.98,164],['stud1',4.98,5.08,951]].forEach(([n,a,b,cx])=>{const p=P(t,a,b);if(p>0){const k=mix(2.4,1,drop(p));scaled(n,cx,1168,k,k)}});}
+ }
+ if(done>0){x.globalAlpha=done;img('final');x.globalAlpha=1}
+ name(soft(P(t,4.95,5.2)));glint(t);lastSprig(t)}
+const lift=t=>t<6.4?0:t<6.55?10*soft(P(t,6.4,6.55)):t<6.64?10*(1-drop(P(t,6.55,6.64))):4*Math.sin(P(t,6.66,6.8)*Math.PI);
+const tilt=t=>{let d=t<5.1?0:t<5.2?3.4*drop(P(t,5.1,5.2)):3+.4*Math.cos((t-5.2)*30)*(1-P(t,5.2,5.4));if(t>=6.4)d=t<6.55?mix(3,-.6,soft(P(t,6.4,6.55))):mix(-.6,0,P(t,6.55,6.64));return d*Math.PI/180};
+
+let W=390,H=844,D=2;
+function size(){const r=$('stage').getBoundingClientRect();W=r.width||390;H=r.height||844;D=Math.min(window.devicePixelRatio||1,3);cv.width=W*D;cv.height=H*D}
+function render(t){
+ x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;wall(W,H);glow(W,H,t);
+ const s=Math.min((W-8)/997,.8*H/1379),bh=1379*s,top=Math.max(H*.06,(H-bh)*.4),cam=t<3.3?1+.06*soft(P(t,1.1,3.2)):t<5.2?mix(1.06,.955,soft(P(t,3.3,5.1))):mix(.955,1,drop(P(t,6.4,6.64)));
+ let sh=0;for(const[a,m]of contacts){const u=t-a;if(u>=0&&u<.16)sh+=m*Math.sin(u*90)*(1-u/.16)}
+ const rum=t>.4&&t<.85?Math.sin(t*95)*2*D/D:0;
+ x.save();x.translate(W/2,top+bh/2);x.scale(s*cam,s*cam);x.translate(-558.5,-698+sh+(t>4.17&&t<4.34?9*Math.sin(P(t,4.17,4.34)*Math.PI):0));
+ // peg
+ const pa=P(t,.1,.4);if(t<4.2){x.globalAlpha=pa;x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(571+rum,76,21,17,0,0,7);x.fill();const g=x.createRadialGradient(553+rum,53,2,560+rum,60,20);g.addColorStop(0,'#fff0bd');g.addColorStop(.4,'#cf9c40');g.addColorStop(1,'#6b4514');x.fillStyle=g;x.beginPath();x.arc(560+rum,60,19,0,7);x.fill();x.globalAlpha=1;
+  for(let i=0;i<4;i++){const u=t-.5-i*.07;if(u>0&&u<.6){x.fillStyle='#d9b070';x.beginPath();x.arc(545+i*11,82+u*u*900,4*(1-u/.6),0,7);x.fill()}}}
+ particles(t,false);
+ x.save();x.translate(560,480);x.rotate(tilt(t));x.translate(-560,-480-lift(t));badge(t);x.restore();
+ // dust line on impact
+ const iu=t-6.64;if(iu>0&&iu<.5)for(let i=0;i<22;i++){const sd=i%2?1:-1,q=rnd(i)*1;x.fillStyle='rgba(226,186,120,.8)';x.beginPath();x.arc(558+sd*(150+q*330+iu*260),1372-q*60+iu*40-Math.sin(iu*6)*14,(3+rnd(i+5)*7)*(1-iu/.5),0,7);x.fill()}
+ particles(t,true);x.restore();
+ const m=settle(P(t,7.3,7.5));if(m>0){x.globalAlpha=m;x.fillStyle='#f4e7c8';x.textAlign='center';const f=cl(W*.05,17,24);x.font=`500 ${f}px Bitter`;x.letterSpacing='0px';const y=Math.min(top+bh+f*2.3,H-f*2.2)+12*(1-m);x.fillText('You\u2019re right on time.',W/2,y);x.fillText('So was the geyser. Eventually.',W/2,y+f*1.4);x.globalAlpha=1}
+ if(t<=0){x.fillStyle='#f4e7c8';x.textAlign='center';x.font='500 19px Bitter';x.fillText('Tap to unveil',W/2,H*.52)}}
+// Reduced motion: three stills, cross-faded
+function calmRender(t){const a=[[0,3.19],[.8,5.85],[1.6,END]];let i=t>=1.6?2:t>=.8?1:0;render(a[i][1]);if(i&&t-a[i][0]<.3){x.setTransform(1,0,0,1,0,0);const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);render(a[i-1][1]);x.setTransform(1,0,0,1,0,0);x.globalAlpha=(t-a[i][0])/.3;x.drawImage(c,0,0);x.globalAlpha=1}}
+let t=0,run=false,last=0,slow=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const show=()=>{const e=calm?3:END;(calm&&t>0?calmRender:render)(t);$('t').max=e;$('t').value=t;$('o').textContent=t.toFixed(1)+' s'};
+function tick(n){if(!run)return;t+=Math.min((n-last)/1000,.05)*(slow?.5:1);last=n;const e=calm?3:END;if(t>=e){t=e;run=false;$('play').textContent='Play again';$('say').textContent='Yellowstone, badge 1, added to your wall.'}show();if(run)requestAnimationFrame(tick)}
+function play(){t=.001;run=true;last=performance.now();$('say').textContent='';requestAnimationFrame(tick)}
+window.seek=v=>{run=false;t=v;show()};
+Promise.all([...names.map(n=>[n,n]),...[...heads].map(k=>['b_head'+k,'b_head'+k])].map(([n,f])=>new Promise((r,j)=>{const i=new Image;i.onload=()=>{IM[n]=i;r()};i.onerror=j;i.src='art/'+f+'.webp'})).concat(document.fonts.load('76px Bevan'),document.fonts.load('700 31px Bitter'),document.fonts.load('500 20px Bitter'))).then(()=>{
+ const c=shade.getContext('2d');c.shadowColor='#000';c.shadowBlur=36;c.shadowOffsetX=3000;c.drawImage(IM.final,BOX.final[0]+50-3000,BOX.final[1]+50);
+ size();$('t').max=calm?3:END;$('calm').setAttribute('aria-pressed',calm);show();window.ready=true;
+ addEventListener('resize',()=>{size();show()});$('stage').onclick=$('play').onclick=play;
+ $('slow').onclick=e=>{slow=!slow;e.target.setAttribute('aria-pressed',slow)};$('calm').onclick=e=>{calm=!calm;run=false;t=0;e.target.setAttribute('aria-pressed',calm);show()};
+ $('t').oninput=e=>{run=false;t=+e.target.value;show()}}).catch(()=>{$('say').textContent='Some artwork did not load. Reload the page to try again.'})
+}
+</script></body></html>

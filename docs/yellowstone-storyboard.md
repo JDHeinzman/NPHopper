@@ -4,7 +4,7 @@ The motion plan for the approved badge. It adds no new style and no new objects 
 
 - **Approved art:** [`reference/yellowstone-badge-approved.png`](reference/yellowstone-badge-approved.png)
 - **Art status:** LOCKED by the human
-- **Storyboard status:** PROPOSED, awaiting approval
+- **Storyboard status:** story and delayed geyser APPROVED by the human; timing under review in the rough animation, `../prototypes/yellowstone-rough/`
 - **Replaces:** the earlier Yellowstone storyboards and beat sheets in the other documents
 
 Positions are pixels on the approved image (1122 × 1402), origin top left. Scale them with the artwork.
@@ -57,11 +57,12 @@ Each colour arrives like ink pulled across paper: a wipe with a rough, dry-brush
 | 1.55–2.00 | Pines | Grow upward from their roots, left group first, then right, 40 ms apart. The tall right-hand pine at x 945 comes last and overshoots |
 | 1.80–2.15 | Pale ground and geyser mound | Ink pulls right to left. The mound at (545, 645) pushes up with a small bump. Low steam curls at each side. **No eruption** |
 | 2.10–2.65 | Hot spring | Colour floods out from (430, 755): deep blue, teal, yellow, orange-red, 90 ms apart. The outer edge wobbles, then sets |
+| 2.20–3.20 | **The hint** | One teal water bead rises on the mound, trembles for most of a second, then pops into a tiny wisp of steam. It tells the user the geyser is holding back, not missing |
 | 2.45–2.80 | Gold grass | Sweeps in from the right |
 | 2.60–3.05 | Bison | Walks in from the right edge on `twos`, four steps, and stops in its approved pose |
 | 2.80–3.20 | Sagebrush, foreground grass, rock | Spring up in front, left to right. The grasshopper is already on its rock. No movement, no emphasis |
 
-At 3.2 the picture is complete except for an oddly empty patch of sky above the mound.
+At 3.2 the picture is complete except for the geyser, which has just shown it is trying.
 
 ### Phase 3: The frame assembles
 
@@ -154,15 +155,13 @@ It is a real animal having a small, private inconvenience. Never a cartoon.
 | Time | Move |
 |---|---|
 | 0.0–1.1 | Still, scale 1.00 |
-| 1.1–5.2 | One slow push in to 1.06 |
+| 1.1–3.2 | One slow push in to 1.06 |
+| 3.3–5.1 | Eases back to 0.955 as the frame closes, so the crooked badge stays fully on screen |
 | 5.2–6.4 | **Completely still**, so the joke lands |
 | 6.40–6.64 | Returns to 1.00, arriving on the impact |
-| 7.10–7.60 | Eases back to 0.92, opening space for the celebration |
-| 7.60–8.60 | Returns to 1.00 and rests |
+| 6.64–8.60 | Stays at 1.00. The badge does not shrink for the celebration or the message |
 
 During phase 2 only, layers drift apart slightly as the camera pushes: sky least, foreground most, 12 px at the maximum. The picture is flat again by 5.2, because the finished badge is a print and not a window.
-
-The step back to 0.92 is new to our motion rules. On a phone the badge nearly fills the width, so without it most of the celebration would be off screen.
 
 ---
 
@@ -262,7 +261,7 @@ Set on two lines, centred: **YELLOWSTONE** in Bevan, then **NATIONAL PARK · №
 
 1. **The approved image is one flat picture.** It cannot simply be cut up; the hidden areas in the table must be repainted. The bison heads are the largest job.
 2. **It is 1402 px tall.** That suits a rough animation. A sharper master is needed for the real app.
-3. **The badge is wider than our original plan.** The frame's proportions are about 0.72 to 1. At 94% of a 390 × 844 phone's width, it fills about **60%** of the screen height and not the two-thirds first requested. I recommend accepting this: it leaves room for the message. Reaching two-thirds would mean altering the approved frame.
+3. **Badge size.** The human wants roughly two-thirds of a standard phone screen. The badge now runs almost the full width of the screen: 62% of the height at 390 × 844, and 80% at 375 × 667. The frame's shape makes this the largest it can be without cropping. The unlock message sits beneath it after lock-in.
 4. **There is no emblem disc or number oval** on the approved frame. The pinecone and the second text line replace them.
 
 ---

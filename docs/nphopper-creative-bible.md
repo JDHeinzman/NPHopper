@@ -120,7 +120,8 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-015 | The "alive" detail stays subtle: one tiny figure or animal shifts slightly when a badge is reopened | LOCKED by the human |
 | D-016 | The hidden grasshopper is the signature on every badge | LOCKED by the human |
 | D-017 | The bison sneeze is Yellowstone's gag, and it straightens the crooked badge | LOCKED by the human |
-| D-018 | Yellowstone motion follows `yellowstone-storyboard.md`: the geyser is held back and completes the badge at the end | PROPOSED |
+| D-018 | Yellowstone motion follows `yellowstone-storyboard.md`: the geyser is held back and completes the badge at the end, with one trembling water bead as a hint | LOCKED by the human |
+| D-019 | The badge fills roughly two-thirds of a standard phone screen. The unlock message appears beneath it after lock-in and never shrinks it | LOCKED by the human |
 
 ### Open questions for the human
 

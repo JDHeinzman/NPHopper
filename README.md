@@ -2,7 +2,7 @@
 
 A personal national park passport. Reach a park and its portrait builds itself in front of you, then hangs on your wall for good.
 
-**Status:** creative foundation only. There is no application code yet.
+**Status:** creative foundation plus a rough [Yellowstone animation](prototypes/yellowstone-rough/). There is no application code yet.
 
 ## Start here
 
