@@ -2,10 +2,10 @@
   "parkName": "Everglades",
   "badgeNumber": 27,
   "region": "South Florida & Caribbean",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/everglades/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/south-florida-caribbean.md",
     "Storyboard flag: Miccosukee and Seminole people live here now: no patchwork patterns, no villages, no airboats. No open jaws and no danger. \"An inch at a time\" is a figure of speech; check the real flow before using it as a fact."

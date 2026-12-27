@@ -2,10 +2,10 @@
   "parkName": "Mesa Verde",
   "badgeNumber": 7,
   "region": "Colorado Plateau",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/mesa-verde/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Quiet mode, and Pueblo review before any artwork. Built by Ancestral Pueblo people whose descendants are living communities. No figures, kivas, pottery patterns or rock art. Never use \"abandoned\", \"vanished\" or \"ruins\". The humour never touches the dwellings.",

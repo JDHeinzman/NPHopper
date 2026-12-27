@@ -2,10 +2,10 @@
   "parkName": "Indiana Dunes",
   "badgeNumber": 61,
   "region": "Plains & Great Lakes",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/indiana-dunes/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: The cranes' stop here is confirmed; when they dance, and whether the city shows from the dunes, are to check. Miami and Potawatomi homeland. The steelworks on both sides are part of the view: leave them out rather than prettify them."

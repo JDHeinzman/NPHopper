@@ -2,10 +2,10 @@
   "parkName": "Rocky Mountain",
   "badgeNumber": 9,
   "region": "Rockies & Great Basin",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/rocky-mountain/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: Ute, Cheyenne and Arapaho connections; the road follows older travel routes, so never call it a discovery. Pikas are losing ground to warming, so no jokes about them disappearing. The haypile habit is confirmed."

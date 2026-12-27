@@ -2,11 +2,11 @@
 
 > **needs-cultural-review.** Neutral landscape only. THE CLIFF DWELLINGS ARE LEFT OUT. The storyboard centres on them, but the brief allows only neutral landscape until Pueblo review. Without them this badge does not show what the park protects, so treat it as a placeholder.
 
-- **Tool/model used:** none yet. No image has been generated.
-- **Date created:** prompt written 2026-12-27; image pending.
+- **Tool/model used:** Codex built-in image generation, using the attached Yellowstone reference image.
+- **Date created:** 2026-12-27.
 - **Reference images used:** `docs/reference/yellowstone-badge-approved.png`
-- **Manual edits:** none.
-- **Known limitations:** prompt is untested.
+- **Manual edits:** none; saved as a first-pass still.
+- **Known limitations:** generated still needs human review for frame consistency, small-size readability, anatomy, and storyboard alignment.
 
 ## Full generation prompt
 

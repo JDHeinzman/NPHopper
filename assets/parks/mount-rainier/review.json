@@ -2,10 +2,10 @@
   "parkName": "Mount Rainier",
   "badgeNumber": 4,
   "region": "Pacific Northwest",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/mount-rainier/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/pacific-northwest.md",
     "Storyboard flag: Marmots and wildflowers in the high meadows are confirmed. Nobody stands in the meadow, because trampling is a real problem here. Puyallup, Nisqually, Muckleshoot, Yakama and other tribes have ties to the mountain; its original name is under active discussion, so make no jokes about its name."

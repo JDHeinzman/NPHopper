@@ -2,10 +2,10 @@
   "parkName": "Chiricahua",
   "badgeNumber": 64,
   "region": "Desert Southwest",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/chiricahua/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/desert-southwest.md",
     "Storyboard flag: Chiricahua Apache homeland, taken by force: no Apache figures, dress, names or symbols, no forts, and no Old West. The rocks stay rocks. Nobody touches or pushes a column. Became the 64th park on October 20, 2026; recheck the plate name before printing.",

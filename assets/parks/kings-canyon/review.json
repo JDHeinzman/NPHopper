@@ -2,10 +2,10 @@
   "parkName": "Kings Canyon",
   "badgeNumber": 23,
   "region": "California",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/kings-canyon/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: No sequoias in this picture. They grow at Grant Grove, not on this canyon floor, so the first idea's sequoia trunk is now an incense cedar, confirmed. Dippers here are to check. Mono (Monache) and Yokuts connections, to check."

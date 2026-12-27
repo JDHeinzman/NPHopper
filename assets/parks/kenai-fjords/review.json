@@ -2,10 +2,10 @@
   "parkName": "Kenai Fjords",
   "badgeNumber": 45,
   "region": "Alaska",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/kenai-fjords/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: The orange belongs to the beak and feet, so keep it out of the scenery. Alutiiq (Sugpiaq) homeland. Do not print a count of glaciers without checking it."

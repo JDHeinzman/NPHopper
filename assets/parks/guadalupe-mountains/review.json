@@ -2,10 +2,10 @@
   "parkName": "Guadalupe Mountains",
   "badgeNumber": 36,
   "region": "Desert Southwest",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/guadalupe-mountains/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/desert-southwest.md",
     "Storyboard flag: Mescalero Apache (Nde) homeland with a history of violent removal; no Apache or stagecoach imagery. The salt flats nearby were the cause of a war, so leave them out. No standing at the cliff edge."

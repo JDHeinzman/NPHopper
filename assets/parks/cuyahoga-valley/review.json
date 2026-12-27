@@ -2,10 +2,10 @@
   "parkName": "Cuyahoga Valley",
   "badgeNumber": 56,
   "region": "Plains & Great Lakes",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/cuyahoga-valley/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: The joke names a recovery from serious pollution, so no burning-river jokes. Herons building with sticks are confirmed. Sewing here is plain running stitch and never imitates Native beadwork. The river's name and tribal connections are to check."

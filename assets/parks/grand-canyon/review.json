@@ -2,10 +2,10 @@
   "parkName": "Grand Canyon",
   "badgeNumber": 14,
   "region": "Colorado Plateau",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/grand-canyon/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Homeland of the Havasupai and ten other associated tribes, to check with the park's list; never say the canyon was discovered. Only the raven drops anything. Visitors must never throw objects, so no people in this scene. No falling jokes."

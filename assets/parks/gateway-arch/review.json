@@ -2,10 +2,10 @@
   "parkName": "Gateway Arch",
   "badgeNumber": 60,
   "region": "Plains & Great Lakes",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/gateway-arch/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: No wagons, settlers or explorers, and no \"gateway to the west\" wording. The arch marks an expansion that took Native land, and Dred and Harriet Scott sued for their freedom in the courthouse here. Leave the courthouse out of the picture and tell that history in the park fact. Osage and other connections, to check. The top section was in reality fitted by jacking the legs apart, to check."

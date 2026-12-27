@@ -2,10 +2,10 @@
   "parkName": "Shenandoah",
   "badgeNumber": 21,
   "region": "Appalachia & the East",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/shenandoah/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Families were forced off this land to make the park, and its facilities were once segregated: no abandoned-cabin charm. Monacan homeland, to check. Colour starting high and moving down is confirmed. The deer is never fed or approached."

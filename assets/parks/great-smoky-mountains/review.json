@@ -2,10 +2,10 @@
   "parkName": "Great Smoky Mountains",
   "badgeNumber": 20,
   "region": "Appalachia & the East",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/great-smoky-mountains/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Mother stays in view, so that the cub isn't alone or for petting. No people nearby and no picnic food. Homeland of the Cherokee, most of whom were forced out; the Eastern Band live beside the park today. The misty hills are never \"untouched\"."

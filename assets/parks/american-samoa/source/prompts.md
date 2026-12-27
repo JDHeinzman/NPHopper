@@ -2,11 +2,11 @@
 
 > **needs-cultural-review.** Neutral landscape only. Nothing removed from the scene; the frame is left uncarved until a Samoan artist is commissioned.
 
-- **Tool/model used:** none yet. No image has been generated.
-- **Date created:** prompt written 2026-12-27; image pending.
+- **Tool/model used:** Codex built-in image generation, using `docs/reference/yellowstone-badge-approved.png` as the visual reference.
+- **Date created:** prompt written 2026-12-27; image generated 2026-12-27.
 - **Reference images used:** `docs/reference/yellowstone-badge-approved.png`
 - **Manual edits:** none.
-- **Known limitations:** prompt is untested.
+- **Known limitations:** first-pass image; cultural review remains required before approval or animation.
 
 ## Full generation prompt
 

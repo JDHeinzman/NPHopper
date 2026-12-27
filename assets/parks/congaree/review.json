@@ -2,10 +2,10 @@
   "parkName": "Congaree",
   "badgeNumber": 57,
   "region": "Appalachia & the East",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/congaree/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Pulses last 300 milliseconds or more, and never more than three a second. The fireflies and their May to June season are confirmed. Nobody carries a light or catches one. People who escaped slavery sheltered in these swamps, to check: respect that and never call the place a wasteland."

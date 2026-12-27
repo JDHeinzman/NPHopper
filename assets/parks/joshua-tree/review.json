@@ -2,10 +2,10 @@
   "parkName": "Joshua Tree",
   "badgeNumber": 54,
   "region": "California",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/joshua-tree/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: The tree and moth depend on each other, to check. Climate change and fire threaten these trees, so no jokes about them vanishing. Nobody climbs or hangs anything on them. Serrano, Cahuilla, Chemehuevi and Mojave connections, to check."

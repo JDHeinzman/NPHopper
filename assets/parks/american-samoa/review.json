@@ -2,10 +2,10 @@
   "parkName": "National Park of American Samoa",
   "badgeNumber": 50,
   "region": "Pacific Islands",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/american-samoa/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/pacific-islands.md",
     "Storyboard flag: Samoan review before any artwork. The land is leased from villages who live here (confirmed). No siapo, tatau or imitation patterns, no people, no \"tropical paradise\" wording. Plate exception: \"National Park of\" above, \"American Samoa\" below. Use the ʻokina-style mark in peʻa correctly. Wing-wrapping in rain is to check. Flying foxes are never spooky.",

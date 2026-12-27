@@ -2,10 +2,10 @@
   "parkName": "Katmai",
   "badgeNumber": 44,
   "region": "Alaska",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/katmai/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: No people near the bear, and no roaring or teeth. The salmon slides back into the water unhurt. Alutiiq (Sugpiaq) homeland; the 1912 eruption forced villages to move, so no eruption jokes."

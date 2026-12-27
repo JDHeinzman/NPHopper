@@ -2,10 +2,10 @@
   "parkName": "Wind Cave",
   "badgeNumber": 6,
   "region": "Plains & Great Lakes",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/wind-cave/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: Sacred to the Lakota as the place where people emerged. Their name means \"breathing earth\", so the cave never breathes, speaks or does anything funny. The first idea did, and it has been replaced. All humour stays with the bird on the prairie. Never show the natural entrance or the story. Lakota review before artwork.",

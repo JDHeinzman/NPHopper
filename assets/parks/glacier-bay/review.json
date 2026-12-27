@@ -2,10 +2,10 @@
   "parkName": "Glacier Bay",
   "badgeNumber": 43,
   "region": "Alaska",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/glacier-bay/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: Homeland of the Huna Tlingit, who were driven out by the advancing ice and have since returned; the earlier message about ice leaving \"you\" a bay ignored that and is replaced. No formline design or totem poles. Ice loss is never a joke.",

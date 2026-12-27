@@ -2,10 +2,10 @@
   "parkName": "Isle Royale",
   "badgeNumber": 24,
   "region": "Plains & Great Lakes",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/isle-royale/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: Wolves have recovered while moose numbers have fallen sharply (2026 survey), so keep them far apart, print no population figures and make no hunting jokes. Ojibwe homeland, known as Minong, to check. No collecting of greenstones."

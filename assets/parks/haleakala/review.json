@@ -2,10 +2,10 @@
   "parkName": "Haleakalā",
   "badgeNumber": 29,
   "region": "Pacific Islands",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/haleakala/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/pacific-islands.md",
     "Storyboard flag: The summit is sacred to Native Hawaiians (confirmed), and people may be chanting at sunrise. The humour is only about being sleepy. The mountain and the sun are never characters; the old message broke this rule and has been replaced. Do not mention Māui. Nobody touches the silversword or leaves the railing. Hawaiian review before artwork.",

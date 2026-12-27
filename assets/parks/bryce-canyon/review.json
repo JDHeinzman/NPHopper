@@ -2,10 +2,10 @@
   "parkName": "Bryce Canyon",
   "badgeNumber": 17,
   "region": "Colorado Plateau",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/bryce-canyon/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: The hoodoos stay rocks. Paiute tradition holds that they are the Legend People, turned to stone by Coyote. No faces, no crowd or people jokes, no movement by the spires, and do not retell the story. Our first idea broke this rule and has been replaced. The pygmy nuthatch in winter is to check.",

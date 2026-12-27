@@ -2,10 +2,10 @@
   "parkName": "Hawaiʻi Volcanoes",
   "badgeNumber": 10,
   "region": "Pacific Islands",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/hawaii-volcanoes/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/pacific-islands.md",
     "Storyboard flag: The volcano is the home of Pele in living Hawaiian belief: never personify the lava, never show or name her in the art, and keep all humour with the goose. No ocean entry: recent eruptions have stayed at the summit (USGS, December 2026), so the first idea's lava reaching the sea has been removed. The glow is far from the bird. Taking rocks is wrong and is never a joke. Hawaiian review before artwork.",

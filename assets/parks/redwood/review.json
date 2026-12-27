@@ -2,10 +2,10 @@
   "parkName": "Redwood",
   "badgeNumber": 33,
   "region": "California",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/redwood/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: Yurok and Tolowa homelands. No logging jokes and no stumps. Never name or map the tallest tree, whose location is protected."
