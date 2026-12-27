@@ -27,8 +27,7 @@ So the geyser, the biggest thing in the picture, is **held back until the end**.
 |---|---|---|
 | 1.10–3.15 | Landscape builds | 0.05 s shorter |
 | 2.0–3.1 | Bison **walks** in: diagonal pairs of legs, hooves planted while they carry weight, slows and stops square. No bounce | Was a bobbing slide |
-| 2.2–3.0 | Water bead trembles **in place, attached to the vent**, then sinks back in | Never lifts off |
-| 2.9–3.4 | A thin wisp of steam curls out of the vent and thins away, rooted to it throughout | Replaces the loose puff |
+| 2.9–3.4 | A thin wisp of steam curls out of the vent and thins away, rooted to it throughout. This is the only early hint | Replaces the water bead, which read as a bubble |
 | 3.15–5.15 | Frame assembles, ends crooked | 0.10 s shorter |
 | 5.15–5.50 | Geyser sputters: a lumpy puff that rises, slumps sideways and shrinks back into the vent. It never detaches | Earlier, rooted |
 | 5.40–5.57 | Head turns | Earlier |
@@ -81,7 +80,7 @@ Each colour arrives like ink pulled across paper: a wipe with a rough, dry-brush
 | 1.55–2.00 | Pines | Grow upward from their roots, left group first, then right, 40 ms apart. The tall right-hand pine at x 945 comes last and overshoots |
 | 1.80–2.15 | Pale ground and geyser mound | Ink pulls right to left. The mound at (545, 645) pushes up with a small bump. Low steam curls at each side. **No eruption** |
 | 2.10–2.65 | Hot spring | Colour floods out from (430, 755): deep blue, teal, yellow, orange-red, 90 ms apart. The outer edge wobbles, then sets |
-| 2.20–3.20 | **The hint** | One teal water bead swells on the vent, trembles in place, sinks back, and leaves a tiny wisp of steam. It never detaches. It tells the user the geyser is holding back, not missing |
+| 2.90–3.40 | **The hint** | One tiny wisp of steam curls out of the vent and thins away. It never detaches. There is no water bead or bubble. It tells the user the geyser is holding back, not missing |
 | 2.45–2.80 | Gold grass | Sweeps in from the right |
 | 2.60–3.05 | Bison | Walks in from the right edge on `twos`, four steps, and stops in its approved pose |
 | 2.80–3.20 | Sagebrush, foreground grass, rock | Spring up in front, left to right. The grasshopper is already on its rock. No movement, no emphasis |

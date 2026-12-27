@@ -120,9 +120,10 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-015 | The "alive" detail stays subtle: one tiny figure or animal shifts slightly when a badge is reopened | LOCKED by the human |
 | D-016 | The hidden grasshopper is the signature on every badge | LOCKED by the human |
 | D-017 | The bison sneeze is Yellowstone's gag, and it straightens the crooked badge | LOCKED by the human |
-| D-018 | Yellowstone motion follows `yellowstone-storyboard.md`: the geyser is held back and completes the badge at the end, with one trembling water bead as a hint | LOCKED by the human |
+| D-018 | Yellowstone motion follows `yellowstone-storyboard.md`: the geyser is held back and completes the badge at the end, with one small early hint (now steam only, see D-022) | LOCKED by the human |
 | D-019 | The badge fills roughly two-thirds of a standard phone screen. The unlock message appears beneath it after lock-in and never shrinks it | LOCKED by the human |
 | D-020 | Yellowstone story and timing approved for the rough prototype, with a 0.40 s bison look. Artwork and bison motion are not yet production-ready | LOCKED by the human |
+| D-022 | The Yellowstone water bead is removed because it read as a bubble. The only early hint is a thin wisp of steam attached to the vent | LOCKED by the human |
 | D-021 | Yellowstone motion is final. Ready for Codex to reproduce with final artwork and sound, following `yellowstone-codex-handoff.md`. Nothing may float free above the vent before the eruption. Replaces the motion part of D-020 | LOCKED by the human |
 
 ### Open questions for the human

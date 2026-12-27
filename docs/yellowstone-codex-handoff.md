@@ -26,7 +26,7 @@ Where older documents disagree, the approved image, the video and the timing tab
 
 - **Look at the user:** 0.40 s, from 5.57 to 5.97, with nothing else moving.
 - **Landing:** 6.64 s. Heaviest moment in picture and sound. One settle, then stillness, then one glint from 6.84 to 7.12.
-- **Vent:** the water bead, the wisp and the failed sputter all stay attached to the vent. No free-floating bubble or puff above it at any time before the eruption at 7.10.
+- **Vent:** the wisp and the failed sputter both stay attached to the vent. No water bead, bubble or loose puff on or above it at any time before the eruption at 7.10.
 - **Geyser:** not visible until the end. It completes the badge.
 - **Badge size:** nearly the full width of the phone, about two-thirds of the height. It never shrinks for the message.
 - **Nameplate:** live text, never part of the artwork. Never covered.
