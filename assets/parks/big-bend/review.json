@@ -2,16 +2,29 @@
   "parkName": "Big Bend",
   "badgeNumber": 26,
   "region": "Desert Southwest",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/big-bend/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/desert-southwest.md",
     "Storyboard flag: A real bird, never a cartoon one: no speed lines, no sound effects, no coyote. The river is an international border, so no walls, patrols or crossing jokes. Jumano, Mescalero Apache, Chisos and Comanche connections, to check."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.78,
+    "frameOffset": [
+      0,
+      -3
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "carve",
     "seconds": 8.6,
     "awaitingCulturalReview": false

@@ -112,7 +112,7 @@ export async function createCeremony(cv,{park,base='./',still=null,sound=true,re
  size();show();
  return{park,status,get duration(){return dur()},get time(){return t},get running(){return run},
   play(){if(status==='missing-art')return false;hush();if(snd&&!reduced)try{ac||=new AudioContext;ac.resume();amb=bed(ac,ac.destination,ac.currentTime,park.bed,END_REAL/speed)}catch{}t=.001;landed=false;run=true;last=performance.now();requestAnimationFrame(tick);return true},
-  seek(v){run=false;hush();t=cl(v,0,dur());show()},skip(){hush();t=reduced?1.6:Math.max(t,cue(6.3,1,0))},resize(){size();show()},
+  seek(v){run=false;hush();t=cl(v,0,dur());show()},seekCue(v){this.seek(cue(v,1,0))},skip(){hush();t=reduced?1.6:Math.max(t,cue(6.3,1,0))},resize(){size();show()},
   finish(){run=false;hush();t=dur();show()},stop(){run=false;hush()},
   set({sound:a,reducedMotion:b,speed:c}={}){if(a!==undefined){snd=a;if(!a)hush()}if(b!==undefined){reduced=b;run=false;t=0;show()}if(c)speed=c},
   destroy(){run=false;hush();ac?.close()},

@@ -2,16 +2,29 @@
   "parkName": "Black Canyon of the Gunnison",
   "badgeNumber": 55,
   "region": "Rockies & Great Basin",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/black-canyon-of-the-gunnison/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: Ute homelands, to check. The stripes are pegmatite and the Painted Wall is 2,250 feet, both confirmed. Never print an exact number of sunlight minutes; no reliable source was found. No falling or fear-of-heights jokes. The name is the longest in the set and needs two lines on the plate."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.73,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "first-pass, own scene",
     "buildStyle": "carve",
     "seconds": 8.6,
     "awaitingCulturalReview": false

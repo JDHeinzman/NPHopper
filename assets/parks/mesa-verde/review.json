@@ -2,17 +2,30 @@
   "parkName": "Mesa Verde",
   "badgeNumber": 7,
   "region": "Colorado Plateau",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "needs-cultural-review",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/mesa-verde/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Quiet mode, and Pueblo review before any artwork. Built by Ancestral Pueblo people whose descendants are living communities. No figures, kivas, pottery patterns or rock art. Never use \"abandoned\", \"vanished\" or \"ruins\". The humour never touches the dwellings.",
     "Changed from the storyboard for this pass: THE CLIFF DWELLINGS ARE LEFT OUT. The storyboard centres on them, but the brief allows only neutral landscape until Pueblo review. Without them this badge does not show what the park protects, so treat it as a placeholder."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.82,
+    "frameOffset": [
+      -3,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "stack",
     "seconds": 8.6,
     "awaitingCulturalReview": true

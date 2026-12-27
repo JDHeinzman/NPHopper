@@ -1,0 +1,198 @@
+{
+"joke": "The moose lifts its head out of the pond wearing a lily pad, and has not noticed.",
+"changed": "The antler lifts at the landing rather than touching the trim, because the moose stands well inside the picture.",
+"built": 2.8,
+"layers": [
+{
+"id": "moose",
+"img": "moose",
+"at": [
+699,
+702
+],
+"pivot": [
+836,
+885
+],
+"in": {
+"style": "right",
+"t": [
+2.2,
+2.85
+]
+}
+},
+{
+"id": "head",
+"img": "head",
+"at": [
+632,
+633
+],
+"pivot": [
+735,
+762
+],
+"keys": [
+[
+4.5,
+{}
+],
+[
+4.8,
+{
+"r": -20,
+"y": 26
+}
+],
+[
+5.25,
+{}
+],
+[
+5.6,
+{
+"r": 3,
+"y": -6
+},
+"snap"
+],
+[
+6.1,
+{}
+],
+[
+6.32,
+{
+"r": 8,
+"y": -10
+},
+"snap"
+],
+[
+6.7,
+{}
+],
+[
+6.95,
+{
+"r": 0,
+"y": 0
+}
+]
+],
+"twos": 1,
+"parent": "moose"
+},
+{
+"id": "p2",
+"prop": "oval",
+"at": [
+712,
+640
+],
+"size": 46,
+"color": "#5f8f5c",
+"pivot": [
+712,
+640
+],
+"keys": [
+[
+5,
+{
+"sy": 0.26,
+"r": -6
+}
+],
+[
+6.7,
+{}
+],
+[
+6.95,
+{
+"x": -120,
+"y": 150,
+"r": -60
+},
+"drop"
+]
+],
+"from": 4.95,
+"until": 6.95,
+"parent": "head"
+},
+{
+"id": "peaks",
+"img": "peaks",
+"at": [
+132,
+202
+],
+"pivot": [
+558,
+603
+],
+"in": {
+"style": "rise",
+"t": [
+7.0,
+7.5
+],
+"d": 420
+},
+"clip": [
+[
+118,
+100
+],
+[
+1000,
+100
+],
+[
+1000,
+594
+],
+[
+118,
+594
+]
+],
+"late": 1
+}
+],
+"reveal": [
+{
+"style": "down",
+"box": [
+118,
+692,
+1000,
+1062
+],
+"t": [
+7.05,
+7.6
+]
+}
+],
+"sounds": [
+[
+4.85,
+"plop",
+0.4
+],
+[
+5.5,
+"splash",
+0.3
+],
+[
+6.3,
+"creak",
+0.4
+]
+]
+}

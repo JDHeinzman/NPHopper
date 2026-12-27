@@ -12,6 +12,7 @@ for p in P:
     rows.append(f"| {p['number']:02} | {p['name']} | {'yes' if still else '**no**'} | {s} | {p['rig']} | {r['animation']['seconds']} s | {'**needs review**' if cultural else ''} | {'open' if r['factReviewStatus'] == 'open-items' else ''} | {'; '.join(r.get('stillChecks', {}).get('needsCleanup', []))} |")
 n = lambda k: [p['name'] for p in P if k(p, json.load(open(f"{ROOT}/assets/parks/{p['slug']}/review.json")))]
 cult, fact = n(lambda p, r: r['animation']['awaitingCulturalReview']), n(lambda p, r: r['factReviewStatus'] == 'open-items')
+app = open(f'{ROOT}/app.js').read(); wired = sum(os.path.exists(f"{ROOT}/prototypes/animations/{p['slug']}/still.webp") for p in P) if 'player/ceremony.js' in app else 0
 stills = sum('**no**' not in r for r in rows)
 open(f'{ROOT}/docs/animation-status.md', 'w').write(f"""# Animation status
 
@@ -21,7 +22,7 @@ Written by `tools/animations/status.py`. Do not edit by hand.
 |---|---|
 | Stills in the repository | **{stills} of 64** |
 | Parks with their own story animated | **{sum(p['scene'] != 'still' for p in P)} of 64** |
-| Parks wired into the app | **0.** The passport app is not in the repository |
+| Parks wired into the app | **{wired} of 64** |
 | Awaiting cultural review | {len(cult)}: {', '.join(cult)} |
 | Open factual questions | {len(fact)}: {', '.join(fact)} |
 

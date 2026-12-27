@@ -41,7 +41,8 @@ def main():
         words = [w.strip() for w in f('Celebration kit').split(',')]; bed, gag, end = SND[n]; R = rig[no]
         kit = [pick(w, pal, i) for i, w in enumerate(words[:3])] + [dict(shape='star', count=6, color=GOLD)]
         c = CONTACT[R]; build = [[round(1.25 + 1.7 * i / c, 2), RIG[R], .22] for i in range(c)]
-        snd = FRAME + build + ([[6.1, gag, .5]] if scene == 'layers' and gag != 'none' else []) + [[6.64, 'thunk', .6 if n == 7 else 1], [6.9, 'chime', .22], [7.1, end, .4]]
+        own = json.load(open(d + '/scene.json'))['sounds'] if scene == 'layers' else []
+        snd = FRAME + build + own + [[6.64, 'thunk', .6 if n == 7 else 1], [6.9, 'chime', .22], [7.1, end, .4]]
         p = dict(slug=slug, number=n, name=name, region=region, plate=plate, plateLine=f'NATIONAL PARK · № {no}', message=f('Unlock message').strip('"'), tier=tier, rig=R, quiet=n == 7, palette=pal, scene=scene, kit=kit, keepsake=0, bed=bed, sounds=sorted(snd))
         if no == '50': p.update(eyebrow='NATIONAL PARK OF')
         if no == '01':

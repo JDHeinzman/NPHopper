@@ -2,16 +2,29 @@
   "parkName": "Glacier",
   "badgeNumber": 8,
   "region": "Rockies & Great Basin",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/glacier/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: Blackfeet, Salish and Kootenai homelands; no tribal imagery. The bus is an original design with no real operator's livery. It stops well short of the goat, and nobody feeds or approaches it. The picture combines the lake and the high pass, where goats are usually seen; reviewer to accept."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.84,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "first-pass, own scene",
     "buildStyle": "freeze",
     "seconds": 8.6,
     "awaitingCulturalReview": false

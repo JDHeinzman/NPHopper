@@ -1,0 +1,117 @@
+{
+"joke": "A shooting star crosses. A long pause. The very old tree slowly turns to look at where it was.",
+"changed": "",
+"built": 2.8,
+"layers": [
+{
+"id": "tree",
+"img": "tree",
+"at": [
+134,
+216
+],
+"pivot": [
+250,
+860
+],
+"in": {
+"style": "pop",
+"t": [
+1.9,
+2.7
+]
+},
+"keys": [
+[
+5.65,
+{}
+],
+[
+6.32,
+{
+"r": 2.6
+}
+],
+[
+6.75,
+{}
+],
+[
+7.0,
+{
+"r": 0
+}
+]
+]
+},
+{
+"id": "star",
+"img": "star",
+"at": [
+819,
+404
+],
+"pivot": [
+893,
+494
+],
+"keys": [
+[
+5.05,
+{
+"x": 80,
+"y": -190,
+"a": 1
+}
+],
+[
+5.42,
+{
+"x": -560,
+"y": 130,
+"a": 1
+},
+"lin"
+],
+[
+5.5,
+{
+"a": 0
+}
+]
+],
+"from": 5.05,
+"until": 5.5
+}
+],
+"reveal": [
+{
+"style": "iris",
+"at": [
+250,
+520
+],
+"t": [
+7.0,
+7.65
+]
+}
+],
+"sounds": [
+[
+5.1,
+"chime",
+0.15
+],
+[
+5.8,
+"creak",
+0.6
+],
+[
+6.15,
+"creak",
+0.5
+]
+]
+}

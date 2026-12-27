@@ -2,16 +2,29 @@
   "parkName": "Hot Springs",
   "badgeNumber": 16,
   "region": "Appalachia & the East",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/hot-springs/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: The bathhouses here were segregated, and most of the attendants were African American (confirmed): no servants, no nostalgia, no \"good old days\", and tell that story in the park fact. The spring water is very hot, so this is a cool fountain. Invent the building. Quapaw, Caddo and Osage connections, to check."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.84,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "pour",
     "seconds": 8.6,
     "awaitingCulturalReview": false

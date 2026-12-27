@@ -2,16 +2,29 @@
   "parkName": "Theodore Roosevelt",
   "badgeNumber": 39,
   "region": "Plains & Great Lakes",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/theodore-roosevelt/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: No portrait, quotation or caricature of Roosevelt, and no ranch brands. Mandan, Hidatsa, Arikara and Lakota connections, to check. Use South Unit scenery only: the horses live there, while the cannonball stones in our first idea are in the North Unit, so they have been removed. The herd's future has been in dispute. Congress passed a bill to protect it in December 2026; check whether it was signed, and keep the badge out of the argument. The foal is never hurt."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.81,
+    "frameOffset": [
+      -3,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "drift",
     "seconds": 8.6,
     "awaitingCulturalReview": false

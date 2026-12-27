@@ -2,16 +2,29 @@
   "parkName": "Virgin Islands",
   "badgeNumber": 28,
   "region": "South Florida & Caribbean",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/virgin-islands/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/south-florida-caribbean.md",
     "Storyboard flag: Taíno carvings and the ruins of sugar estates worked by enslaved people are here: leave both out of the picture and never call the islands a paradise without a past. The pelican is never fed."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.83,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "unfold",
     "seconds": 7.6,
     "awaitingCulturalReview": false

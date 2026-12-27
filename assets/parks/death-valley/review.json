@@ -2,16 +2,29 @@
   "parkName": "Death Valley",
   "badgeNumber": 53,
   "region": "California",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/death-valley/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: The picture is Racetrack Playa only. The salt flats at Badwater are a different place, so no salt; the first idea mixed them. The stones really do move, pushed by thin ice and wind, confirmed. Nobody moves a stone or walks on wet mud. Timbisha Shoshone homeland."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.87,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "drift",
     "seconds": 7.6,
     "awaitingCulturalReview": false

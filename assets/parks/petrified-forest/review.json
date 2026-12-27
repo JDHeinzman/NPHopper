@@ -2,16 +2,29 @@
   "parkName": "Petrified Forest",
   "badgeNumber": 30,
   "region": "Colorado Plateau",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/petrified-forest/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Taking petrified wood is illegal, so nothing in the scene picks up or pockets a piece. Hopi, Zuni and Navajo connections, to check; no rock art. The reptile's shape needs a fossil reference."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.86,
+    "frameOffset": [
+      -3,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "freeze",
     "seconds": 8.6,
     "awaitingCulturalReview": false

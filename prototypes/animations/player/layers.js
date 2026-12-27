@@ -1,20 +1,23 @@
-// Data-driven scenes for parks whose still has been cut into pieces. Reads <park>/scene.json. All times are cue times.
-// { "base":"background.webp",            optional; hidden areas repainted. Without it the finished still is used
-//   "layers":[{ "img":"goat.webp" | "frames":["goat-1.webp",...], "at":[x,y], "pivot":[x,y],
-//     "in":{"style":"brush|rise|fall|left|right|pop","t":[1.4,1.9]},
-//     "keys":[[5.3,{"x":0,"y":0,"r":0,"sx":1,"sy":1,"a":1}],...],   eased between keys
-//     "show":[[0,0],[5.6,1]],             which frame, from when
-//     "from":5.3,"until":7.1,"twos":true }] }
-import {P,mix,settle,pop,soft,drop,twos,brush,load,layer} from './util.js';
+// Data-driven scenes for parks whose still has been cut into pieces. Reads <park>/scene.json, made by tools/animations/cut.py.
+// All times are cue times. "before.webp" is the still without its held-back feature or moving parts; the finished still replaces it at the end.
+import {P,mix,settle,pop,soft,drop,twos,brush,blob,path,within,load,rnd} from './util.js';
 import {rigs} from './rigs.js';
-const REST={x:0,y:0,r:0,sx:1,sy:1,a:1};
-export function pose(keys,t){if(!keys?.length)return REST;const full=[];let c=REST;for(const[k,v]of keys)full.push([k,c={...c,...v}]);if(t<=full[0][0])return full[0][1];for(let i=1;i<full.length;i++)if(t<=full[i][0]){const p=soft(P(t,full[i-1][0],full[i][0])),o={};for(const n in REST)o[n]=mix(full[i-1][1][n],full[i][1][n],p);return o}return full.at(-1)[1]}
+import {S} from './particles.js';
+const REST={x:0,y:0,r:0,sx:1,sy:1,a:1},EASE={soft,drop,snap:p=>p<.35?0:settle((p-.35)/.65),lin:p=>p,hold:p=>p<1?0:1,out:settle,arc:p=>p};
+// keys: [time, changes, ease]. "arc" also lifts the piece by h at the middle of the move, for jumps
+export function pose(keys,t){if(!keys?.length)return REST;let a=null,c=REST;for(const[k,v,e]of keys){const n={...c,...v};delete n.h;if(t<=k){if(!a)return n;const p=P(t,a[0],k),q=(EASE[e]||soft)(p),o={};for(const m in REST)o[m]=mix(a[1][m],n[m],q);if(v.h)o.y-=v.h*4*p*(1-p);return o}a=[k,n];c=n}return c}
 export async function layeredScene({x,flat,base,park}){
- const def=await(await fetch(base+'scene.json')).json(),bg=def.base?await load(base+def.base):flat;
- const L=await Promise.all(def.layers.map(async l=>({...l,im:await Promise.all((l.frames||[l.img]).map(n=>load(base+n)))})));
- return{picture(t){
-  rigs[park.rig](x,()=>x.drawImage(bg,0,0,1122,1402),P(t,1.1,2.9),park.number);
-  for(const l of L){if(t<(l.from??0)||t>=(l.until??99))continue;const u=l.twos?twos(t):t;let n=0;for(const[a,f]of l.show||[])if(t>=a)n=f;const im=l.im[n],[a,b]=l.at,[px,py]=l.pivot||[a+im.width/2,b+im.height],k=pose(l.keys,u),e=l.in?P(u,...l.in.t):1;if(e<=0||k.a<=0)continue;
-   const s=l.in?.style,z=s==='pop'?pop(e):1,dx=s==='left'?-900*(1-settle(e)):s==='right'?900*(1-settle(e)):0,dy=s==='rise'?(1070-b)*(1-settle(e)):s==='fall'?-(b+im.height)*(1-drop(e)):0;
-   const paint=()=>{x.save();x.globalAlpha*=k.a;x.translate(px+k.x+dx,py+k.y+dy);x.rotate(k.r*Math.PI/180);x.scale(k.sx*z,k.sy*z);x.translate(-px,-py);x.drawImage(im,a,b);x.restore()};
-   s==='brush'?brush(x,e,a,a+im.width,b,b+im.height,1,a,paint):paint()}}}}
+ const def=await(await fetch(base+'scene.json')).json(),bg=await load(base+'before.webp'),PATHS=new Map,clip=l=>PATHS.get(l)||(PATHS.set(l,path(l)),PATHS.get(l));
+ const im={};await Promise.all([...new Set(def.layers.filter(l=>l.img).map(l=>l.img))].map(async n=>im[n]=await load(base+n+'.webp')));
+ const by=Object.fromEntries(def.layers.map(l=>[l.id,l]));
+ const place=(l,t)=>{const u=l.twos?twos(t):t,k=pose(l.keys,u),[px,py]=l.pivot;if(l.parent)place(by[l.parent],t);let dx=0,dy=0,z=1;if(l.in){const e=P(u,l.in.t[0],l.in.t[1]),s=l.in.style;z=s==='pop'?pop(e):1;dx=s==='left'?-900*(1-settle(e)):s==='right'?900*(1-settle(e)):0;dy=s==='rise'?(l.in.d||500)*(1-settle(e)):s==='fall'?-1000*(1-drop(e)):0}
+  x.globalAlpha*=Math.max(0,k.a);x.translate(px+k.x+dx,py+k.y+dy);x.rotate(k.r*Math.PI/180);x.scale(k.sx*z,k.sy*z);x.translate(-px,-py)};
+ const paint=(l,t)=>{if(t<(l.from??l.in?.t[0]??0)||t>=(l.until??99))return;x.save();if(l.clip)x.clip(clip(l.clip));place(l,t);if(l.img)x.drawImage(im[l.img],...l.at);else{x.translate(...l.at);S[l.prop].d(x,l.size,l.seed||1,t,l.color,l.light||park.palette.light)}x.restore()};
+ const uncover=(r,t)=>{const p=P(t,r.t[0],r.t[1]);if(p<=0)return;const show=()=>x.drawImage(flat,0,0),go=()=>{const k=r.style,[a,b,c,d]=r.box||[118,112,1000,1062];
+   if(k==='iris')within(x,blob(r.at[0],r.at[1],settle(p)*(r.rx||1000),settle(p)*(r.ry||1000),3,80,.06),show);
+   else if(k==='pour')rigs.pour(x,show,p,park.number);
+   else if(k==='left'||k==='right')brush(x,soft(p),a,c,b,d,k==='left'?1:-1,park.number,show);
+   else{const h=(d-b)*soft(p)*1.06,q=new Path2D;const y=k==='up'?d-h:b+h,e=k==='up'?d:b;q.moveTo(a,e);for(let i=0;i<=30;i++)q.lineTo(a+(c-a)*i/30,y+(rnd(i+park.number)-.5)*22);q.lineTo(c,e);q.closePath();within(x,q,show)}};
+  if(r.clip)within(x,clip(r.clip),go);else go()};
+ return{picture(t){rigs[park.rig](x,()=>x.drawImage(bg,0,0,1122,1402),P(t,1.1,def.built||2.8),park.number);
+  for(const l of def.layers)if(!l.late)paint(l,t);for(const r of def.reveal)uncover(r,t);for(const l of def.layers)if(l.late)paint(l,t)}}}

@@ -2,16 +2,29 @@
   "parkName": "Yosemite",
   "badgeNumber": 3,
   "region": "California",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/yosemite/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: Avoid the famous Ansel Adams and Tunnel View compositions. The falls really do dry up late in some years, to check. The hiker is far back from the base. Miwok (Ahwahneechee) homeland with a painful removal history: never call the valley untouched or discovered."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.84,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "pour",
     "seconds": 8.6,
     "awaitingCulturalReview": false

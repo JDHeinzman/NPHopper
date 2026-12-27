@@ -2,16 +2,29 @@
   "parkName": "Channel Islands",
   "badgeNumber": 40,
   "region": "California",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/channel-islands/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: Foxes live on San Miguel, Santa Rosa and Santa Cruz but not Anacapa, so leave out Anacapa's arch and lighthouse; the first idea mixed them. Chumash homeland, to check; no plank canoes or rock art as decoration. Nobody feeds the fox."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.79,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "rise",
     "seconds": 8.6,
     "awaitingCulturalReview": false

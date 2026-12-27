@@ -2,16 +2,29 @@
   "parkName": "Zion",
   "badgeNumber": 15,
   "region": "Colorado Plateau",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "not-yet-reviewed",
-  "imagePath": null,
+  "imagePath": "assets/parks/zion/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Flash floods kill people here: the water stays calm and shallow, and there are no jokes about being swept away. The first idea did that and has been replaced. Southern Paiute homeland. The hiker is tiny, faceless and sensibly dressed."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.78,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "drip",
     "seconds": 8.6,
     "awaitingCulturalReview": false

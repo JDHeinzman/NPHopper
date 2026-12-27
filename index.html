@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14231f" />
+    <title>NPHopper — The Long Wall</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#top"><span>✦</span> NP<span>Hopper</span></a>
+      <div class="header-actions"><span class="status-dot"></span><span>Personal wall</span><button id="checkInButton">Check in now <b>↗</b></button></div>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div><p class="kicker">Your national park collection</p><h1>The Long Wall</h1><p class="lede">Every place you wander becomes a little portrait to hang here.</p></div>
+        <div class="progress-card"><span>Collection</span><strong><b id="earnedCount">0</b> / 64</strong><div class="progress-track"><i id="progressFill"></i></div><small id="progressCopy">Your first story is waiting.</small></div>
+      </section>
+
+      <section class="controls" aria-label="Wall controls"><div class="region-tabs"><button class="selected">All parks</button><button>Earned</button><button>Been before</button></div><label>Sort <select id="sortSelect"><option value="number">Badge number</option><option value="name">Park name</option></select></label></section>
+      <section class="wall" id="wall" aria-live="polite"></section>
+    </main>
+
+    <footer><span>Made for the long way around.</span><span>64 hooks · 1 hidden hopper in every badge</span></footer>
+
+    <div class="checkin-sheet" id="checkinSheet" aria-hidden="true"><div class="sheet-backdrop"></div><div class="sheet-card"><button class="close-sheet" id="closeSheet" aria-label="Close">×</button><div class="sheet-lamp">✦</div><p class="kicker">A new arrival</p><h2>Where are you wandering?</h2><p>Choose a park to preview the first NPHopper ceremony. Real location check-in comes next; this keeps the magic testable today.</p><div class="park-choice" id="yellowstoneChoice"><span class="mini-badge">01</span><span><strong>Yellowstone</strong><small>Wyoming · Montana · Idaho</small></span><b>→</b></div><button class="sheet-secondary" id="useLocationButton">Use my location</button><small class="location-note" id="locationNote">Location permission is only requested when you choose it.</small></div></div>
+
+    <div class="ceremony" id="ceremony" role="dialog" aria-modal="true" aria-labelledby="ceremonyName" aria-hidden="true">
+      <div class="ceremony-frame">
+        <button class="close-ceremony" id="closeCeremony" aria-label="Close ceremony">×</button>
+        <div class="ceremony-stage"><canvas id="ceremonyCanvas" aria-hidden="true"></canvas><img id="ceremonyBadge" alt="" /></div>
+        <div class="ceremony-copy"><p class="kicker" id="ceremonyNumber">Badge 01</p><h2 id="ceremonyName">Yellowstone</h2><p id="ceremonyMessage"></p></div>
+        <div class="ceremony-actions"><button id="replayButton" class="quiet-button">Skip</button><button id="claimBadge" class="claim-button">Hang it on the wall →</button><button id="soundButton" class="quiet-button" aria-pressed="true">Sound on</button></div>
+        <p class="unseen" id="ceremonySay" aria-live="polite"></p>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

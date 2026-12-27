@@ -2,16 +2,29 @@
   "parkName": "New River Gorge",
   "badgeNumber": 63,
   "region": "Appalachia & the East",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/new-river-gorge/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Everyone wears a helmet and life jacket, and nobody falls in. No jumping from the bridge. Many Black workers died building a tunnel nearby, and mining shaped the gorge: no miner or hillbilly humour. The river's age is debated, so the park fact says \"thought to be\". Tribal connections to check."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.8,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "stitch",
     "seconds": 8.6,
     "awaitingCulturalReview": false

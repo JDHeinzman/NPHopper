@@ -2,16 +2,29 @@
   "parkName": "Great Basin",
   "badgeNumber": 49,
   "region": "Rockies & Great Basin",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/great-basin/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: No stumps, cutting or ring-counting jokes: a tree of record age was cut down here in 1964 (date to check). Western Shoshone, Goshute and Southern Paiute connections, to check; no rock art. The tree gets no face; only its branches move. Cave shields are confirmed. Do not print a shield count, because sources disagree."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.78,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "first-pass, own scene",
     "buildStyle": "carve",
     "seconds": 8.6,
     "awaitingCulturalReview": false

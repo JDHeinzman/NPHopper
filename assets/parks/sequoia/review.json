@@ -2,16 +2,29 @@
   "parkName": "Sequoia",
   "badgeNumber": 2,
   "region": "California",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/sequoia/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: Mono (Monache), Yokuts and other tribal connections, to check. Wildfire has killed many giant sequoias, so no fire jokes. No drive-through or cut-tree images. The hiker stays off the roots."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.83,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "carve",
     "seconds": 7.6,
     "awaitingCulturalReview": false

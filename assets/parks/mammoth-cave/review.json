@@ -2,16 +2,29 @@
   "parkName": "Mammoth Cave",
   "badgeNumber": 25,
   "region": "Appalachia & the East",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/mammoth-cave/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Enslaved men, Stephen Bishop among them, explored and guided here: name that in the park fact, never as a joke, and never show a figure with the lantern. Human remains have been found in the cave, so no skeletons or ghosts. Check the current mapped length before printing."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.77,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "base motion only: silly moment not animated",
     "buildStyle": "carve",
     "seconds": 8.6,
     "awaitingCulturalReview": false

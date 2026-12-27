@@ -2,16 +2,29 @@
   "parkName": "Grand Teton",
   "badgeNumber": 18,
   "region": "Rockies & Great Basin",
-  "status": "awaiting-image",
+  "status": "first-pass",
   "culturalReviewStatus": "follow-storyboard-flag",
   "factReviewStatus": "open-items",
-  "imagePath": null,
+  "imagePath": "assets/parks/grand-teton/source/approved-still.png",
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: Shoshone, Bannock and other tribal homelands, to check with the park's own list. Never joke about the origin of the name. The missing foothills are confirmed: a fault lifted the range. Use the real skyline, simplified, not three generic triangles."
   ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.82,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
   "animation": {
-    "status": "blocked: still not in repository",
+    "status": "first-pass, own scene",
     "buildStyle": "unfold",
     "seconds": 8.6,
     "awaitingCulturalReview": false

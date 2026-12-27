@@ -24,7 +24,9 @@ def window(p, s):
 def main():
     os.makedirs(OUT, exist_ok=True); items = []; missing = []
     for j in glob.glob(f'{SRC}/*/review.json'):
-        r = json.load(open(j)); p = os.path.join(os.path.dirname(j), 'source/approved-still.png')
+        with open(j, encoding='utf-8') as fh:
+            r = json.load(fh)
+        p = os.path.join(os.path.dirname(j), 'source/approved-still.png')
         (items if os.path.exists(p) else missing).append((r, p))
     items.sort(key=lambda t: t[0]['badgeNumber']); print(len(items), 'stills,', len(missing), 'missing')
     if not items: return
@@ -40,5 +42,6 @@ def main():
     for (a, x), (b, y) in itertools.combinations(feats.items(), 2):
         pairs.append(dict(a=a, b=b, colourDistance=round(float(np.sqrt(((x[0] - y[0]) ** 2).sum(-1)).mean()), 1), shapeMatch=round(float((x[1] * y[1]).mean()), 2)))
     pairs.sort(key=lambda q: q['colourDistance'] - 40 * q['shapeMatch'])
-    json.dump(dict(stills=len(items), missing=sorted(r['parkName'] for r, _ in missing), closestPairs=pairs[:20], lowContrastAtSmallSize=weak), open(f'{OUT}/auto-checks.json', 'w'), indent=2, ensure_ascii=False)
+    with open(f'{OUT}/auto-checks.json', 'w', encoding='utf-8') as fh:
+        json.dump(dict(stills=len(items), missing=sorted(r['parkName'] for r, _ in missing), closestPairs=pairs[:20], lowContrastAtSmallSize=weak), fh, indent=2, ensure_ascii=False)
 if __name__ == '__main__': main()

@@ -3,7 +3,7 @@ import {soft,P,rnd,cl,path,blob} from './util.js';
 const poly=(x,l)=>{x.beginPath();l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath();x.fill()};
 export function puffs(x,l,seed,cols=['#9db3ba','#f3e3c0']){for(const[a,c]of[[0,cols[0]],[1,cols[1]]])l.forEach(([px,py,r],i)=>{x.fillStyle=c;x.fill(blob(px-a*r*.18,py-a*r*.2,r*(a?.86:1),r*(a?.82:1),seed+i*7,22,.07))})}
 export function sprig(x,r,c='#4b7c57'){x.strokeStyle=x.fillStyle=c;x.lineWidth=r*.09;x.beginPath();x.moveTo(-r,0);x.quadraticCurveTo(0,-r*.2,r,0);x.stroke();for(let i=-3;i<4;i++)for(const s of[-1,1]){x.beginPath();x.ellipse(i*r*.27+r*.12,s*r*.2-r*.08,r*.27,r*.08,s*.75,0,7);x.fill()}}
-const S={ // draw(x,r,i,u,colour,light) ; motion: drag, gravity, size
+export const S={ // draw(x,r,i,u,colour,light) ; motion: drag, gravity, size
  steam:{d:(x,r,i)=>{x.globalAlpha*=.8;puffs(x,[[0,0,r],[r*.9,-r*.35,r*.75],[-r*.85,r*.1,r*.6]],i)},m:[2.2,-60,26],grow:1},
  bead:{d:(x,r,i)=>{x.fillStyle=i%2?'#1f8f9c':'#1f5f80';drip(x,r);x.fillStyle='#fff3d6';x.beginPath();x.ellipse(-r*.25,r*.25,r*.14,r*.3,.3,0,7);x.fill()},m:[.5,2300,19],aim:1},
  ringRibbon:{d:(x,r,i,u)=>ribbon(x,r,i,u,['#f2b632','#e88b2e','#cc4f27'][i%3]),m:[2,900,19]},
@@ -24,6 +24,20 @@ const S={ // draw(x,r,i,u,colour,light) ; motion: drag, gravity, size
  cone:{d:(x,r,i,u,c,l)=>{x.fillStyle=c;x.beginPath();x.ellipse(0,0,r*.75,r*1.15,0,0,7);x.fill();x.strokeStyle=l;x.lineWidth=r*.12;for(const k of[-.5,0,.5]){x.beginPath();x.moveTo(-r*.6,r*k);x.quadraticCurveTo(0,r*(k+.35),r*.6,r*k);x.stroke()}},m:[.7,2200,16]},
  fish:{d:(x,r,i,u,c,l)=>{x.fillStyle=c;x.beginPath();x.ellipse(0,0,r*1.1,r*.6,0,0,7);x.fill();poly(x,[[-r*.8,0],[-r*1.7,-r*.6],[-r*1.7,r*.6]]);x.fillStyle=l;x.fillRect(r*.5,-r*.25,r*.2,r*.2)},m:[1.2,1700,16]},
  bat:{d:(x,r,i,u,c)=>{x.fillStyle=c;const f=Math.sin(u*22+i)*.35;poly(x,[[0,r*.3],[-r*.9,-r*(.5+f)],[-r*1.8,r*.1],[-r*.9,0],[-r*.25,-r*.35],[r*.25,-r*.35],[r*.9,0],[r*1.8,r*.1],[r*.9,-r*(.5+f)]])},m:[2,-160,17],still:1},
+ // props used inside scenes
+ oval:{d:(x,r,i,u,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(0,0,r,r,0,0,7);x.fill()},m:[1,1000,16]},
+ ring:{d:(x,r,i,u,c)=>{x.strokeStyle=c;x.lineWidth=r*.09;x.beginPath();x.ellipse(0,0,r,r*.36,0,0,7);x.stroke();x.lineWidth=r*.04;x.beginPath();x.ellipse(0,0,r*.8,r*.28,0,0,7);x.stroke()},m:[1,1000,16]},
+ beam:{d:(x,r,i,u,c)=>{const g=x.createLinearGradient(0,-r*7,0,r*.9);g.addColorStop(0,'rgba(255,240,200,0)');g.addColorStop(.5,c);g.addColorStop(1,c);x.fillStyle=g;x.globalAlpha*=.4;x.beginPath();x.moveTo(-r*.3,-r*7);x.lineTo(r*.3,-r*7);x.lineTo(r*.85,r*.75);x.quadraticCurveTo(0,r*1.15,-r*.85,r*.75);x.fill()},m:[1,1000,16]},
+ shade:{d:(x,r,i,u,c)=>{x.globalAlpha*=.3;x.fillStyle=c;for(const k of[1,.86,.7]){x.fill(blob(0,0,r*k,r*k*.5,i,50,.08))}},m:[1,1000,16]},
+ fog:{d:(x,r,i,u,c,l)=>{for(const[g,o]of[[c,0],[l,-r*.09]]){x.fillStyle=g;for(let j=-4;j<=4;j++)x.fill(blob(j*r*.24,o+Math.abs(j)*r*.035,r*(.25-.018*Math.abs(j)),r*(.19-.02*Math.abs(j)),i+j+9,30,.05))}},m:[1,1000,16]},
+ umbrella:{d:(x,r,i,u,c,l)=>{x.strokeStyle='#26343f';x.lineWidth=r*.08;x.beginPath();x.moveTo(0,-r*.7);x.lineTo(0,r*.9);x.stroke();x.fillStyle=c;x.beginPath();x.moveTo(-r,0);x.quadraticCurveTo(-r*.8,-r*.95,0,-r);x.quadraticCurveTo(r*.8,-r*.95,r,0);for(const a of[.5,0,-.5]){x.quadraticCurveTo(r*(a+.25),-r*.2,r*(a),0)}x.quadraticCurveTo(-r*.75,-r*.2,-r,0);x.fill();x.fillStyle=l;x.globalAlpha*=.35;poly(x,[[-r*.18,-r*.95],[r*.18,-r*.95],[r*.4,-r*.05],[-r*.4,-r*.05]])},m:[1,1000,16]},
+ splat:{d:(x,r,i,u,c,l)=>{x.fillStyle=c;x.fill(blob(0,0,r,r*.9,i,16,.24));for(const[a,b,k]of[[-.55,1,.17],[.1,1.35,.2],[.6,.95,.15]]){x.beginPath();x.ellipse(r*a,r*b*.75,r*k,r*b*.5,0,0,7);x.fill()}x.fillStyle=l;x.globalAlpha*=.5;x.fill(blob(-r*.3,-r*.35,r*.3,r*.14,i+4,14,.15))},m:[1,1000,16]},
+ flower:{d:(x,r,i,u,c,l)=>{x.strokeStyle='#4f6b3c';x.lineWidth=r*.16;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(r*.3,r*1.2,-r*.2,r*2.1);x.stroke();x.fillStyle=c;for(let j=0;j<5;j++){x.save();x.rotate(j*1.2566);x.fill(blob(0,-r*.62,r*.4,r*.5,i+j,14,.06));x.restore()}x.fillStyle=l;x.beginPath();x.arc(0,0,r*.26,0,7);x.fill()},m:[1,1000,16]},
+ hat:{d:(x,r,i,u,c,l)=>{x.fillStyle=c;x.beginPath();x.ellipse(0,0,r,r*.3,0,0,7);x.fill();x.beginPath();x.moveTo(-r*.55,0);x.quadraticCurveTo(-r*.5,-r*.85,0,-r*.75);x.quadraticCurveTo(r*.5,-r*.85,r*.55,0);x.fill();x.fillStyle=l;x.fillRect(-r*.54,-r*.22,r*1.08,r*.16)},m:[1,1000,16]},
+ stick:{d:(x,r,i,u,c)=>{x.strokeStyle=c;x.lineCap='round';x.lineWidth=r*.09;x.beginPath();x.moveTo(-r,r*.04);x.lineTo(-r*.2,-r*.05);x.lineTo(r,r*.03);x.moveTo(r*.4,-r*.02);x.lineTo(r*.62,-r*.2);x.moveTo(-r*.5,0);x.lineTo(-r*.66,-r*.17);x.stroke()},m:[1,1000,16]},
+ mapSheet:{d:(x,r,i,u,c,l)=>{x.fillStyle=c;x.fillRect(-r,-r*.62,r*2,r*1.24);x.strokeStyle='rgba(60,50,40,.35)';x.lineWidth=r*.03;for(const a of[-.5,0,.5]){x.beginPath();x.moveTo(r*a,-r*.62);x.lineTo(r*a,r*.62);x.stroke()}x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.stroke()},m:[1,1000,16]},
+ splash:{d:(x,r,i,u,c,l)=>{for(const[g,k]of[[c,1],[l,.7]]){x.fillStyle=g;for(let j=-4;j<=4;j++){const h=r*(1.15-Math.abs(j)*.17+rnd(i+j+5)*.3)*k;x.beginPath();x.moveTo(j*r*.13-r*.1,0);x.quadraticCurveTo(j*r*.24,-h*.6,j*r*.3,-h);x.quadraticCurveTo(j*r*.2+r*.08,-h*.5,j*r*.13+r*.1,0);x.fill()}}},m:[1,1000,16]},
+ block:{d:(x,r,i,u,c,l)=>{x.fillStyle=c;x.fillRect(-r,-r*.7,r*2,r*1.4);x.strokeStyle=l;x.lineWidth=r*.12;x.strokeRect(-r*.94,-r*.64,r*1.88,r*1.28);x.beginPath();x.arc(0,-r*.7,r*.35,3.14,6.29);x.stroke()},m:[1,1000,16]},
  stone:{d:(x,r,i,u,c,l)=>{x.fillStyle=c;x.fill(blob(0,0,r,r*.72,i,18,.08))},m:[.8,2200,16]}
 };
 function drip(x,r){x.beginPath();x.moveTo(0,-r*1.3);x.bezierCurveTo(r*.9,0,r*.8,r,0,r);x.bezierCurveTo(-r*.8,r,-r*.9,0,0,-r*1.3);x.fill()}
