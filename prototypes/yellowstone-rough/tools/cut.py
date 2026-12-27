@@ -54,14 +54,15 @@ dark=(v<95)&(yy<735)
 f32=I.astype(np.float32)
 row=np.array([np.median(I[y][sky[y]],0) if y<505 and sky[y].sum()>20 else [np.nan]*3 for y in range(H)])
 g=np.where(~np.isnan(row[:,0]))[0];row=np.stack([np.interp(range(H),g,row[g,c]) for c in range(3)],1);row=cv2.GaussianBlur(row.astype(np.float32).reshape(H,1,3),(1,81),0)
-tx=I[205:290,680:800].astype(np.float32);tx-=tx.mean((0,1));tt=np.hstack([tx,tx[:,::-1]]*6);tt=np.vstack([tt,tt[::-1]]*9)[:H,:W]
-tt=np.clip(tt,-14,14);blue=np.clip(np.broadcast_to(row,(H,W,3))+tt,0,255)
+tx=I[205:290,680:800].astype(np.float32);tx-=cv2.GaussianBlur(tx,(0,0),7);tt=np.hstack([tx,tx[:,::-1]]*6);tt=np.vstack([tt,tt[::-1]]*9)[:H,:W]
+tt=np.clip(tt,-9,9);blue=np.clip(np.broadcast_to(row,(H,W,3))+tt,0,255)
 gey=poly([(375,140),(670,140),(670,400),(608,440),(606,642),(438,642),(438,470),(395,460),(375,340)])
 cloudkeep=(xx<404)&(yy>372)&(yy<420)&(s<110)   # real clouds left of plume stay
+dist=cv2.distanceTransform(WIN,cv2.DIST_L2,5);blue=blue*(1-.42*np.exp(-dist/7.))[...,None]
 skym=np.zeros((H,W),np.uint8);skym[(gey>0)&~sky&~cloudkeep]=255
 skym=cv2.dilate(skym,np.ones((9,9)));skym[(yy>505)|((xx<137))]=255
 treesky=((yy>405)&((xx<262)|(xx>880))&dark)|((yy>405)&((xx<262)|(xx>880))&(h<20)&(s>80)&(v<220));treesky=cv2.dilate(cv2.morphologyEx(treesky.astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((9,9))),np.ones((7,7)))
-P1=blend(I,blue,cv2.max(skym,treesky),1.5)
+P1=blend(I,blue,cv2.max(skym,treesky),3)
 # hills + distant tree line as opaque band with silhouette alpha
 hill=I.copy()
 hill[500:662,434:612]=0
@@ -72,8 +73,8 @@ hill[500:662,134:262]=I[500:662,262:390][:, ::-1];hill[500:662,858:984]=I[500:66
 tree=I[585:655,686:800] ; tr=np.hstack([I[575:640,140:236],I[575:640,140:236][:,::-1]]*6)[:, :W]
 stm=((yy>545)&(yy<665)&(v>120)&(s<120))
 tb=hill.copy();tb[600:665]=tr[:65];hh=cv2.cvtColor(hill,cv2.COLOR_BGR2HSV)
-sm=((hh[...,2]>105)&(yy>546)&(yy<665)).astype(np.uint8)*255;sm=cv2.dilate(sm,np.ones((5,5)));sm[yy>598]=255;sm[(yy<546)]=0;sm[(yy>560)&(xx>370)&(xx<700)]=255
-tr[(cv2.cvtColor(tr,cv2.COLOR_BGR2HSV)[...,2]>70)]=(38,46,30);tb[600:665]=tr[:65];tb[546:600]=np.hstack([I[546:600,700:760],I[546:600,700:760][:,::-1]]*10)[:, :W]
+sm=((hh[...,2]>105)&(yy>546)&(yy<665)).astype(np.uint8)*255;sm=cv2.dilate(sm,np.ones((5,5)));sm[yy>574]=255;sm[(yy<546)]=0;sm[(yy>560)&(xx>370)&(xx<700)]=255
+tr[(cv2.cvtColor(tr,cv2.COLOR_BGR2HSV)[...,2]>70)]=(38,46,30);TT=I[552:664,768:812].copy();TT[(TT[...,2]>75)&(TT[...,2].astype(int)>TT[...,0]+15)]=(40,48,32);TT=np.hstack([TT,TT[:,::-1]]*13)[:, :W];tb[552:664]=np.where(((cv2.cvtColor(TT,cv2.COLOR_BGR2GRAY)<78)|(np.arange(112)[:,None]>42))[...,None],TT,tb[552:664]);tb[546:575]=np.hstack([I[546:575,700:760],I[546:575,700:760][:,::-1]]*10)[:, :W]
 hill=blend(hill,tb,sm,1)
 T=I[552:664,768:812].copy();T[(T[...,2]>75)&(T[...,2].astype(int)>T[...,0]+15)]=(40,48,32);T=np.hstack([T,T[:,::-1],T,T[:,::-1],T,T[:,::-1]])
 c0=hill.copy();c0[536:570,380:660]=np.clip(np.array([88,72,52])+tt[536:570,380:660],0,255);cc=cv2.cvtColor(T,cv2.COLOR_BGR2GRAY)
@@ -115,8 +116,8 @@ fill[690:905,ax:740]=I[690:905][:,134+(740-np.arange(ax,740))]
 _m=np.zeros((H,W),np.uint8);_m[805:,:]=255;_alt=fill.copy();_alt[690:905,ax:740]=I[690:905][:,ax-1-np.arange(740-ax)];fill=blend(fill,_alt,_m,7)
 fill[690:905,740:984]=ground[690:905,740:984]
 wob=cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),7);wob/=wob.std()
-em=((((xx-430)/292.)**2+((yy-768)/82.)**2)>1+.07*wob)&(xx>610);fill=blend(fill,ground,em.astype(np.uint8)*255,1.2)
-em=em|((yy<722)&(xx>640))|(xx>694);rim=((((xx-430)/292.)**2+((yy-768)/82.)**2)>.9+.07*wob)&~em&(xx>610)&(yy>722);fill=blend(fill,np.clip(np.array([48,88,205])+tt*.8,0,255).astype(np.uint8)*np.ones((H,W,1),np.uint8),rim.astype(np.uint8)*255,1)
+em=((((xx-430)/292.)**2+((yy-768)/82.)**2)>1+.018*wob)&(xx>610);fill=blend(fill,ground,em.astype(np.uint8)*255,1.2)
+rim=((((xx-430)/292.)**2+((yy-768)/82.)**2)>.86+.018*wob)&~em&(xx>610)&(yy>700);fill=blend(fill,np.clip(np.array([48,88,205])+tt*.8,0,255).astype(np.uint8)*np.ones((H,W,1),np.uint8),rim.astype(np.uint8)*255,1)
 fill=blend(fill,fill,hole)
 yl=np.vstack([I[905:945,440:600]]);yl=np.hstack([yl,yl[:,::-1],yl]);fill[905:945,560:984]=yl[:, :424]
 fill[945:985,560:984]=np.hstack([I[945:985,330:560][:,::-1],I[945:985,330:560]])[:, :424]
@@ -134,13 +135,24 @@ bis=cv2.GaussianBlur(bis,(0,0),.8);save('bison',I,bis)
 hd=poly([(590,750),(660,745),(692,765),(704,790),(706,830),(700,872),(690,930),(590,930)])
 save('b_body',I,cv2.min(bis,255-hd))
 save('b_headA',I,cv2.min(bis,cv2.dilate(hd,np.ones((9,9)))))
+# legs: 0 front far, 1 front near, 2 hind near, 3 hind far
+L=[poly([(712,870),(766,870),(764,975),(700,975)]),poly([(764,870),(816,870),(816,975),(764,975)]),poly([(868,848),(926,848),(924,972),(866,972)]),poly([(920,848),(966,848),(972,972),(924,972)])]
+for i,m in enumerate(L):save('leg%d'%i,I,cv2.min(bis,m))
+low=poly([(690,912),(812,912),(812,980),(690,980)])|poly([(862,890),(975,890),(975,980),(862,980)]);tail=poly([(958,840),(980,840),(980,930),(958,930)])
+save('torso',I,cv2.min(bis,255-cv2.subtract(low,tail)))
 # geyser
 ge=np.zeros((H,W),np.uint8);ge[(gey>0)&~sky&~cloudkeep&((yy<515)|((v>140)&(s<110)))]=255
 ge=cv2.morphologyEx(ge,cv2.MORPH_CLOSE,np.ones((7,7)));n,l,st,_=cv2.connectedComponentsWithStats(ge);ge=np.where(l==1+np.argmax(st[1:,4]),255,0).astype(np.uint8)
 save('geyser',I,cv2.GaussianBlur(ge,(0,0),.8))
 stl=((yy>540)&(yy<668)&(v>140)&(s<105)&(((xx>228)&(xx<450))|((xx>600)&(xx<782)))).astype(np.uint8)*255
 stl=cv2.morphologyEx(stl,cv2.MORPH_CLOSE,np.ones((7,7)));stl=cv2.morphologyEx(stl,cv2.MORPH_OPEN,np.ones((5,5)));stl[(yy<575)&(xx<380)]=0;stl[(xx>405)&(xx<460)&(yy<638)&((xx-404)**2+(yy-586)**2>38**2)&((xx-424)**2+(yy-572)**2>27**2)&((xx-428)**2+(yy-606)**2>24**2)]=0
-save('steam',I,cv2.GaussianBlur(stl,(0,0),.8))
+stI=I.copy();stl2=stl.copy();q0=stl>0;CR=tuple(float(c) for c in np.median(I[q0&(v>210)],0));GY=tuple(float(c) for c in np.median(I[q0&(v<195)],0))
+for cx,cy,q in[(610,612,17),(603,633,13),(624,592,15),(452,625,13),(438,634,12)]:
+  for rr,off,col in((q,1.5,GY),(q*.8,-2.5,CR)):
+    a=np.linspace(0,6.283,26)[:-1];k=1+rng.uniform(-.13,.13,25);p=np.stack([cx+off+np.cos(a)*rr*k,cy+off+np.sin(a)*rr*k],1).astype(np.int32)
+    cv2.fillPoly(stI,[p],col,cv2.LINE_AA);cv2.fillPoly(stl2,[p],255)
+gg=(stl2>0)&(stl==0);stI[gg]=np.clip(stI[gg]+tt[gg],0,255);stl=np.where(yy<664,stl2,0).astype(np.uint8)
+save('steam',stI,cv2.GaussianBlur(stl,(0,0),.8))
 save('sky',P1,cv2.min(WIN,np.where(yy<670,255,0).astype(np.uint8)))
 pp=I[1105:1235,190:925];pp=np.vstack([pp,pp[::-1]]*5);pp=np.hstack([pp,pp[:,::-1]]);pa=np.zeros_like(I);pa[100:1100,100:1100]=pp[:1000,:1000];save('paper',pa,TO)
 save('final',I,OUT)

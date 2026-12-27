@@ -38,7 +38,7 @@ def head(yaw=0,pitch=0,eye=1,nos=1,swing=0,seed=3):
   # eyes
   for sd in(-1,1):
     k=.7 if sd*yaw>0 else 1;x=sd*28+fx*.55;y=ey+3
-    s.append(f'<ellipse cx="{x}" cy="{y}" rx="{12*k}" ry="9.5" fill="#a8582f"/><ellipse cx="{x}" cy="{y}" rx="{8*k}" ry="6.4" fill="{D}"/>')
+    s.append(f'<ellipse cx="{x}" cy="{y}" rx="{10.5*k}" ry="8.4" fill="#8a4526"/><ellipse cx="{x}" cy="{y}" rx="{8*k}" ry="6.4" fill="{D}"/>')
     if eye>.3:
       s.append(f'<ellipse cx="{x}" cy="{y+.5}" rx="{5.8*k}" ry="{5.6*eye}" fill="#9c5c2c"/><ellipse cx="{x}" cy="{y+.5}" rx="{3.6*k}" ry="{4.6*eye}" fill="#120a09"/><circle cx="{x-1.8}" cy="{y-1.6*eye}" r="1.9" fill="#fff0d0"/><path d="M{x-10*k},{y-5.5*eye+1} Q{x},{y-6.5*eye-2} {x+10*k},{y-5.5*eye+2} L{x+9*k},{y-9} L{x-9*k},{y-9}Z" fill="{M}"/>')
     else:s.append(f'<path d="M{x-8*k},{y-1} Q{x},{y+5} {x+8*k},{y-1}" stroke="{HI}" stroke-width="2.4" fill="none" stroke-linecap="round"/>')

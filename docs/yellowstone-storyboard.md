@@ -4,7 +4,7 @@ The motion plan for the approved badge. It adds no new style and no new objects 
 
 - **Approved art:** [`reference/yellowstone-badge-approved.png`](reference/yellowstone-badge-approved.png)
 - **Art status:** LOCKED by the human
-- **Storyboard status:** story and delayed geyser APPROVED by the human; timing under review in the rough animation, `../prototypes/yellowstone-rough/`
+- **Storyboard status:** story and timing APPROVED by the human; bison artwork and motion need a final polish. See the rough animation, `../prototypes/yellowstone-rough/`
 - **Replaces:** the earlier Yellowstone storyboards and beat sheets in the other documents
 
 Positions are pixels on the approved image (1122 × 1402), origin top left. Scale them with the artwork.
@@ -19,7 +19,30 @@ So the geyser, the biggest thing in the picture, is **held back until the end**.
 
 ---
 
-## Timing
+## Approved timing (second pass)
+
+**This table wins wherever the beat-by-beat section below differs.** Phases 1 to 6 now start at 0, 1.10, 3.15, 5.15, 6.40 and 7.10.
+
+| Time | Beat | Change from the first pass |
+|---|---|---|
+| 1.10–3.15 | Landscape builds | 0.05 s shorter |
+| 2.0–3.1 | Bison **walks** in: diagonal pairs of legs, hooves planted while they carry weight, slows and stops square. No bounce | Was a bobbing slide |
+| 2.2–3.15 | Water bead trembles, then pops to steam | Kept |
+| 3.15–5.15 | Frame assembles, ends crooked | 0.10 s shorter |
+| 5.15–5.40 | Geyser sputters | Earlier |
+| 5.40–5.57 | Head turns | Earlier |
+| **5.57–5.97** | **The look, held 0.40 s** | Was 0.25 s |
+| 5.97–6.40 | Breath in, sneeze at 6.22, follow-through | – |
+| 6.40–6.55 | Sneeze heaves the badge off the wall and levels it; its shadow drops away beneath | Bigger lift |
+| **6.64** | **Landing.** Slams home. The deepest, loudest sound by a wide margin, the largest shake, dust along the whole lower edge. Every other contact is now smaller | Much heavier |
+| 6.64–6.84 | One brief settle, then completely still | – |
+| 6.84–7.12 | One narrow brass glint, left to right, with nothing else competing | Was overlapping the settle |
+| 7.00–7.10 | Mound begins to swell | Later |
+| 7.10–8.60 | Eruption and celebration | – |
+
+The gag phase is 1.25 s here. That is an approved exception to the 1.1 s limit in the animation system.
+
+## First-pass timing, kept for history
 
 | Phase | Time | Length |
 |---|---|---|

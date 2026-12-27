@@ -122,6 +122,7 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-017 | The bison sneeze is Yellowstone's gag, and it straightens the crooked badge | LOCKED by the human |
 | D-018 | Yellowstone motion follows `yellowstone-storyboard.md`: the geyser is held back and completes the badge at the end, with one trembling water bead as a hint | LOCKED by the human |
 | D-019 | The badge fills roughly two-thirds of a standard phone screen. The unlock message appears beneath it after lock-in and never shrinks it | LOCKED by the human |
+| D-020 | Yellowstone story and timing approved for the rough prototype, with a 0.40 s bison look. Artwork and bison motion are not yet production-ready | LOCKED by the human |
 
 ### Open questions for the human
 
