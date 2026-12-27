@@ -9,6 +9,7 @@ The creative brief for all 64 parks. One block per park, always in the same fiel
 - **Work from one block.** A park's block plus the shared docs is the complete brief for that badge.
 - **Change it here first.** If artwork should differ from the block, edit the block, then the art.
 - **Never renumber.** The № is a permanent catalog number: order of establishment as a national park, ties broken alphabetically. The next park designated becomes № 65, wherever it is.
+- **Storyboards lead.** Once a park has a storyboard in [`storyboards/`](storyboards/README.md), its block here is the short summary. Keep both in step.
 - **Do not add fields to one park only.** Add to all 64 or none.
 
 ### Fields
@@ -39,7 +40,8 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 | Carlsbad Caverns, Mammoth Cave, Wind Cave | Gold columns and bats, lantern in a smooth tunnel, honeycomb lattice |
 | Redwood, Sequoia, Olympic, Congaree | Height, girth, moss, water |
 | Great Sand Dunes, White Sands, Kobuk Valley, Indiana Dunes | S-curve and creek, white on lilac, spruce and caribou, grass and lake |
-| Badlands, Theodore Roosevelt | Sharp rose stripes, soft olive hills with horses |
+| Badlands, Theodore Roosevelt | Sharp stripes at dusk and still, round olive hills in golden light and moving |
+| Great Basin, Wind Cave | Vertical tree at night with a small cave, wide sunny prairie with a large cave |
 | Saguaro, Joshua Tree | Striped sunset, boulders at dusk |
 | Biscayne, Virgin Islands, Dry Tortugas, American Samoa | Underwater roots, crescent bay, hexagon fort, split-level ridge and reef |
 | Glacier Bay, Kenai Fjords, Glacier | Ice wall, puffin, coloured pebbles |
@@ -618,18 +620,19 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 - **Plate:** `BLACK CANYON / OF THE GUNNISON` (class X2)
 - **Primary motif:** Two black cliffs almost touching, with a thin slot of light between them
 - **Secondary motif:** Pale pink rock veins running across the dark wall like lightning
-- **Palette:** Sky `#6E7F93` · Light `#E9E4DA` · Mid `#4A4F5C` · Deep `#14161C` · Pop `#E58FA0`
+- **Palette:** Sky `#C5D3D8` · Light `#F0E4CC` · Mid `#474B59` · Deep `#13151C` · Pop `#E8879C`
 - **Landscape language:** Near-total darkness split by a bright vertical crack and a river spark below
-- **Wildlife or plant:** Peregrine falcon diving
+- **Wildlife or plant:** Peregrine falcon on a ledge
 - **Atmosphere:** One narrow sunbeam that crosses and leaves
-- **Silly moment:** The sunbeam arrives, checks its watch-like shadow on the wall, and hurries off
-- **Construction (carve):** A dark slab is struck once; the crack runs from crest to plate and pink veins flash across
-- **Celebration kit:** Pink mineral sparks, black stone chips, light slivers
+- **Silly moment:** A sunbeam reaches a falcon, which spreads its wings to enjoy it. The beam leaves. The falcon shuffles after it, and its third step lands the badge
+- **Construction (carve):** A dark slab is struck once and a crack runs from top to bottom. The pink veins are held back and glow at the end
+- **Celebration kit:** Pink mineral chips, black stone flakes, light slivers
 - **Unlock message:** "Deep, dark, narrow. You looked anyway."
 - **Park fact:** The Painted Wall, at about 2,250 feet, is the tallest cliff in Colorado.
 - **Crest variation:** facet
 - **Complexity:** Tier 2, standard (8.6 s)
-- **Hidden hopper:** On a pink vein, glinting
+- **Hidden hopper:** On the ledge, a pale outline in the shade
+- **Review flag:** Ute homelands, to check. No exact sunlight minutes, and no falling jokes
 
 ### № 08 Glacier
 
@@ -637,19 +640,19 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 
 - **Plate:** `GLACIER` (class S1)
 - **Primary motif:** A long blue lake with coloured pebbles in the shallows
-- **Secondary motif:** A vintage-style red touring bus on a cliff road
-- **Palette:** Sky `#9CC3DB` · Light `#F6F6EE` · Mid `#3E7CA3` · Deep `#1B2B3C` · Pop `#D94F3D`
-- **Landscape language:** Lake stones in red, green and blue in front; layered cliffs and small ice patches behind
+- **Secondary motif:** The nose of a vintage-style red touring bus on a stone-walled road
+- **Palette:** Sky `#A9D6DA` · Light `#F7F1DC` · Mid `#3F86A0` · Deep `#1C2E3D` · Pop `#DB5A40`
+- **Landscape language:** Deep V of dark cliffs, lake stones growing larger toward the viewer
 - **Wildlife or plant:** Mountain goat kid
-- **Atmosphere:** Quick weather: sun, flurry, sun
-- **Silly moment:** The red bus is stopped by a goat kid that sits down in the road and will not discuss it
-- **Construction (freeze):** Pebbles roll into a mosaic, water freezes clear across them, and a cliff road draws itself across the wall
-- **Celebration kit:** Coloured pebbles, beargrass tufts, snowflakes
+- **Atmosphere:** Cold, still morning
+- **Silly moment:** A goat kid sits, then lies down, in front of a red bus. The bus politely backs up, bumps the frame and lands the badge
+- **Construction (freeze):** Cliffs lock into a V and frost turns the lake white. The colour is held back until the ice clears at the end
+- **Celebration kit:** Painted pebbles, beargrass tufts, snowflakes
 - **Unlock message:** "A goat blocked traffic in your honor."
 - **Park fact:** Going-to-the-Sun Road crosses the Continental Divide at Logan Pass, 6,646 feet up.
 - **Crest variation:** gable
 - **Complexity:** Tier 2, standard (8.6 s)
-- **Hidden hopper:** On the bus's spare tire
+- **Hidden hopper:** On top of the stone wall
 - **Review flag:** Bus must be an original design with no operator livery. Blackfeet, Salish and Kootenai homelands.
 
 ### № 18 Grand Teton
@@ -658,19 +661,19 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 
 - **Plate:** `GRAND TETON` (class L1)
 - **Primary motif:** Three steep blue peaks rising straight from a flat sage plain, no foothills
-- **Secondary motif:** A moose standing in a reflecting pond
-- **Palette:** Sky `#F7B9A0` · Light `#FFF3E4` · Mid `#7A8FBF` · Deep `#27304A` · Pop `#E3A72F`
+- **Secondary motif:** A still pond covered in lily pads
+- **Palette:** Sky `#EFA58E` · Light `#FFF0DA` · Mid `#7583B4` · Deep `#232C47` · Pop `#E0A530`
 - **Landscape language:** Hard horizontal plain against hard vertical peaks
-- **Wildlife or plant:** Moose with water plants on its antlers
-- **Atmosphere:** Dawn pink sliding down the peaks
-- **Silly moment:** The moose lifts its head from the pond wearing a full lily pad as a hat, unaware
-- **Construction (unfold):** A flat card lies across the bottom; the peaks hinge straight up out of it like a pop-up book
-- **Celebration kit:** Aspen leaves, lily pads, water drops
+- **Wildlife or plant:** Bull moose with summer velvet antlers
+- **Atmosphere:** Pink dawn
+- **Silly moment:** A moose raises its head wearing a lily pad, and its antler lifts the crooked badge level without it noticing
+- **Construction (unfold):** A flat card of sky, plain and pond slides in. The pond reflects peaks that are not there until they hinge up at the end
+- **Celebration kit:** Lily pads, aspen leaves, pond drops
 - **Unlock message:** "No foothills. No warning. Just Tetons."
 - **Park fact:** The peaks rise abruptly, without foothills, because of a fault along their base.
 - **Crest variation:** gable
 - **Complexity:** Tier 2, standard (8.6 s)
-- **Hidden hopper:** On the moose's left antler
+- **Hidden hopper:** On a lily pad near the reeds
 
 ### № 49 Great Basin
 
@@ -679,18 +682,19 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 - **Plate:** `GREAT BASIN` (class M1)
 - **Primary motif:** A twisted bristlecone pine under a star-crowded sky
 - **Secondary motif:** Cave shield formations hidden under the tree's roots
-- **Palette:** Sky `#2C2F5B` · Light `#F3EAD2` · Mid `#A5764C` · Deep `#1B1830` · Pop `#E7C65B`
+- **Palette:** Sky `#2F3566` · Light `#F5E8C8` · Mid `#A8703F` · Deep `#17142B` · Pop `#EBC25A`
 - **Landscape language:** Cross-section: night sky, high ridge and tree, marble cave beneath
 - **Wildlife or plant:** Bristlecone pine
 - **Atmosphere:** Milky Way and very thin cold air
-- **Silly moment:** A shooting star passes, the ancient tree slowly turns to look, and has missed it by several minutes
-- **Construction (carve):** Dry wood grain is carved in twisting strokes from root to tip while stars punch through behind
-- **Celebration kit:** Stars, wood curls, cave crystals
+- **Silly moment:** A shooting star passes. Much later the ancient tree slowly turns to look, and its weight swings the badge level
+- **Construction (carve):** Dry wood is carved in twisting strokes from root to tip and the cave opens below. The Milky Way is held back until the end
+- **Celebration kit:** Stars, wood curls, pale crystal chips
 - **Unlock message:** "That tree is older than nearly everything."
 - **Park fact:** Bristlecone pines in the Great Basin region can live for more than 4,000 years.
 - **Crest variation:** horizon
 - **Complexity:** Tier 2, standard (8.6 s)
-- **Hidden hopper:** In the bristlecone's bare branches, lit by a star
+- **Hidden hopper:** On a bare branch, outlined by starlight
+- **Review flag:** No stump, cutting or ring-counting jokes. No rock art. Western Shoshone, Goshute and Southern Paiute connections, to check
 
 ### № 58 Great Sand Dunes
 
@@ -699,18 +703,19 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 - **Plate:** `GREAT / SAND DUNES` (class T2)
 - **Primary motif:** A sharp S-curved dune crest, half in light and half in shadow
 - **Secondary motif:** A shallow creek pulsing in small waves across the base
-- **Palette:** Sky `#A7C4DD` · Light `#FFF4DB` · Mid `#DDAE6A` · Deep `#3C3440` · Pop `#5B8A72`
-- **Landscape language:** Dunes in front of snowy mountains with a strip of cottonwoods
-- **Wildlife or plant:** Kangaroo rat
-- **Atmosphere:** Wind lifting a plume off the dune crest
-- **Silly moment:** A tiny sledder whooshes down the dune, stops with a puff, and the kangaroo rat holds up its paws for a score
-- **Construction (drift):** Wind sweeps sand in layered passes until one clean ridge line snaps into focus
-- **Celebration kit:** Sand glitter, creek ripples, cottonwood leaves
+- **Palette:** Sky `#F0DDB0` · Light `#FFF4DC` · Mid `#D1913F` · Deep `#46305A` · Pop `#5BA79C`
+- **Landscape language:** One crest, gold on one side and violet on the other, with a low general mountain line behind
+- **Wildlife or plant:** Ord's kangaroo rat, prairie sunflowers
+- **Atmosphere:** Very early light
+- **Silly moment:** A sledder slides a very short way and stops. The kangaroo rat clears half the picture in one leap, and its landing lands the badge
+- **Construction (drift):** Wind sweeps sand in layered passes until one clean ridge line snaps into focus. The creek is held back and arrives in waves at the end
+- **Celebration kit:** Sand sparkle, sunflower petals, creek ripples
 - **Unlock message:** "There is sand in your shoes until spring."
 - **Park fact:** These are the tallest sand dunes in North America, at roughly 740 feet.
 - **Crest variation:** mesa
 - **Complexity:** Tier 2, standard (8.6 s)
-- **Hidden hopper:** Riding the front of the sled
+- **Hidden hopper:** On a sunflower stem
+- **Review flag:** Ute, Jicarilla Apache, Navajo and Pueblo connections, to check. A nearby peak is sacred to the Navajo: keep the mountains general and out of the joke
 - **Date note:** Sources give 13 or 24 September 2004; the number is the same either way.
 
 ### № 09 Rocky Mountain
@@ -719,19 +724,19 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 
 - **Plate:** `ROCKY / MOUNTAIN` (class T2)
 - **Primary motif:** A high road winding above the treeline through alpine tundra
-- **Secondary motif:** A bull elk's antlers
-- **Palette:** Sky `#8DB6E1` · Light `#FAF6EA` · Mid `#6E8B5B` · Deep `#28343B` · Pop `#D98E32`
+- **Secondary motif:** A thunderhead building into the arch
+- **Palette:** Sky `#86A394` · Light `#F6EBCF` · Mid `#B78A3C` · Deep `#26323A` · Pop `#E0708F`
 - **Landscape language:** Rolling tundra on top of the world; the peaks are eye level, not above
 - **Wildlife or plant:** Pika with a mouthful of flowers
-- **Atmosphere:** Afternoon thunderhead building
-- **Silly moment:** The pika runs across with flowers, drops one, comes back for it, and drops another
-- **Construction (stack):** Layers stack by altitude: aspen, spruce, treeline, tundra, sky, each with a wooden click
-- **Celebration kit:** Aspen coins, tundra flowers, rain beads
+- **Atmosphere:** Grey-green light before a storm
+- **Silly moment:** A pika adds a huge bouquet to its pile, one flower slides off, and putting it back with great care lands the badge
+- **Construction (stack):** Layers stack by altitude: aspen, spruce, treeline, tundra, cloud. The road is held back and draws itself at the end
+- **Celebration kit:** Tundra flowers, aspen leaves, raindrops
 - **Unlock message:** "The air is thin and the pikas are busy."
 - **Park fact:** Trail Ridge Road climbs to 12,183 feet, well above the treeline.
 - **Crest variation:** gable
 - **Complexity:** Tier 1, simple (7.6 s)
-- **Hidden hopper:** In the pika's flower bundle
+- **Hidden hopper:** In the flower pile, on a stem
 
 ### № 01 Yellowstone
 
@@ -751,7 +756,7 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 - **Park fact:** Established in 1872, Yellowstone is widely regarded as the world's first national park.
 - **Crest variation:** arch
 - **Complexity:** Tier 2, standard (8.6 s)
-- **Hidden hopper:** On the bison's hump
+- **Hidden hopper:** On the rock at lower left
 
 ## Colorado Plateau (8 parks)
 
@@ -1053,19 +1058,20 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 
 - **Plate:** `BADLANDS` (class M1)
 - **Primary motif:** Sharp banded buttes in rose, cream and grey
-- **Secondary motif:** A black-footed ferret popping up from a burrow
-- **Palette:** Sky `#C7D7E8` · Light `#FFF5E5` · Mid `#D9A08F` · Deep `#4B3140` · Pop `#C9B037`
+- **Secondary motif:** Prairie dog burrows in a neat row
+- **Palette:** Sky `#8E6F97` · Light `#FBEAD0` · Mid `#D48A78` · Deep `#39233A` · Pop `#D3B23C`
 - **Landscape language:** Eroded spires dropping straight into flat prairie grass
-- **Wildlife or plant:** Black-footed ferret, prairie dog, prairie grass
-- **Atmosphere:** Far-off lightning in a purple storm
-- **Silly moment:** Prairie dogs pop up one after another; the last one to pop up is a ferret, and everyone goes back down
-- **Construction (carve):** Rain-lines scratch down a plain block, peeling it into stripes and fins
-- **Celebration kit:** Banded paper strips, grass seed, storm glints
+- **Wildlife or plant:** Black-tailed prairie dogs, black-footed ferret, prairie grass
+- **Atmosphere:** Plum dusk with one low band of gold
+- **Silly moment:** Prairie dogs pop up one after another; the fifth head is a ferret. Everyone drops at once and the jolt lands the badge
+- **Construction (carve):** Rain-lines scrape a plain block into blank spires. The stripes are held back and slide across at the end
+- **Celebration kit:** Striped paper strips, grass seed, gold flecks
 - **Unlock message:** "Badly named. Very good lands."
 - **Park fact:** Endangered black-footed ferrets live wild on the prairie here.
 - **Crest variation:** mesa
 - **Complexity:** Tier 2, standard (8.6 s)
-- **Hidden hopper:** In the prairie dog line-up
+- **Hidden hopper:** Beside the last burrow
+- **Review flag:** Lakota homeland. The South Unit is Oglala Lakota land with sacred sites: never show or mention Stronghold Table. Use North Unit scenery only. Never show a chase
 
 ### № 56 Cuyahoga Valley
 
@@ -1153,21 +1159,21 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 `theodore-roosevelt` · North Dakota · established as a national park 1978-11-10
 
 - **Plate:** `THEODORE / ROOSEVELT` (class T2)
-- **Primary motif:** A herd of wild horses running along a river-bottom ridge
-- **Secondary motif:** Round cannonball concretions resting on the clay
-- **Palette:** Sky `#EBC58F` · Light `#FFF5DD` · Mid `#A8895C` · Deep `#3B2D29` · Pop `#5A86AD`
+- **Primary motif:** A long grassy ridge with a herd of wild horses pouring over it
+- **Secondary motif:** A bend of the Little Missouri River lined with cottonwoods
+- **Palette:** Sky `#E8B65C` · Light `#FFF1D0` · Mid `#8C8A4A` · Deep `#3A2A24` · Pop `#5B93B5`
 - **Landscape language:** Olive and tan badlands with a cottonwood river; softer than Badlands
-- **Wildlife or plant:** Wild horses, bison, cottonwood
+- **Wildlife or plant:** Wild horses, one foal, cottonwood
 - **Atmosphere:** Wind moving through long grass in waves
-- **Silly moment:** A foal gallops ahead, trips over a cannonball stone, and acts as if it meant to
-- **Construction (drift):** Wind combs the grass sideways and the hills roll into place behind it, stones rolling after
+- **Silly moment:** A foal gallops in, tangles its own legs, sits down hard and starts eating as if that was the plan. The rumble of the herd shakes the badge level
+- **Construction (drift):** Wind combs the grass sideways and the hills roll into place behind it. The herd is held back and crests the ridge at the end
 - **Celebration kit:** Grass seed heads, cottonwood fluff, hoof dust
 - **Unlock message:** "Wide open. Take a deep breath."
 - **Park fact:** Roosevelt ranched in these badlands in the 1880s, and it shaped his view of conservation.
 - **Crest variation:** horizon
 - **Complexity:** Tier 2, standard (8.6 s)
-- **Hidden hopper:** On the biggest cannonball stone
-- **Review flag:** No portrait or caricature of Roosevelt.
+- **Hidden hopper:** On a tall grass stem near the foal
+- **Review flag:** No portrait or caricature of Roosevelt. Horses live only in the South Unit, so use South Unit scenery and no cannonball stones. Tribal connections to check
 
 ### № 37 Voyageurs
 

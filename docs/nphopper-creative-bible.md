@@ -124,6 +124,9 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-019 | The badge fills roughly two-thirds of a standard phone screen. The unlock message appears beneath it after lock-in and never shrinks it | LOCKED by the human |
 | D-020 | Yellowstone story and timing approved for the rough prototype, with a 0.40 s bison look. Artwork and bison motion are not yet production-ready | LOCKED by the human |
 | D-022 | The Yellowstone water bead is removed because it read as a bubble. The only early hint is a thin wisp of steam attached to the vent | LOCKED by the human |
+| D-023 | One frame outline for all 64 parks, exactly as approved for Yellowstone. Only the carved ornament and sprigs change. Would replace the nine crest shapes in D-003 | PROPOSED |
+| D-024 | Every park holds back one feature that completes the badge after the landing. Storyboards live in `storyboards/`, in regional batches | PROPOSED |
+| D-025 | Claude storyboards, Codex makes production prompts and assets, Antigravity batch-tests | LOCKED by the human |
 | D-021 | Yellowstone motion is final. Ready for Codex to reproduce with final artwork and sound, following `yellowstone-codex-handoff.md`. Nothing may float free above the vent before the eruption. Replaces the motion part of D-020 | LOCKED by the human |
 
 ### Open questions for the human
