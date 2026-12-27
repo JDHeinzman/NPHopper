@@ -1,0 +1,13 @@
+{
+  "parkName": "Arches",
+  "badgeNumber": 34,
+  "region": "Colorado Plateau",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "open-items",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/colorado-plateau.md",
+    "Storyboard flag: Do not copy the license-plate view of Delicate Arch; draw an invented arch. Nobody stands on or under it. Ute, Paiute and other tribal connections, to check; no rock art."
+  ]
+}

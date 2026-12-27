@@ -1,0 +1,13 @@
+{
+  "parkName": "Crater Lake",
+  "badgeNumber": 5,
+  "region": "Pacific Northwest",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "not-yet-reviewed",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/pacific-northwest.md",
+    "Storyboard flag: Klamath homeland; the lake is sacred and part of a living account of its making. Never show or hint at a battle, spirits or monsters, and keep the joke with the bird. Whitebark pine is a threatened species."
+  ]
+}

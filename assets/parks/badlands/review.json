@@ -1,0 +1,13 @@
+{
+  "parkName": "Badlands",
+  "badgeNumber": 38,
+  "region": "Plains & Great Lakes",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "not-yet-reviewed",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/plains-great-lakes.md",
+    "Storyboard flag: Lakota homeland. The South Unit is Oglala Lakota land with sacred sites: do not show or mention Stronghold Table, the Ghost Dance or the old gunnery range. Use North Unit scenery only. Ferrets are endangered, live wild here and are active after sunset, all confirmed, so this badge stays at dusk. They do hunt prairie dogs: end the joke on the ducking and never show a chase."
+  ]
+}

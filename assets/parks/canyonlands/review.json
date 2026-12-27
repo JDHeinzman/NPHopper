@@ -1,0 +1,13 @@
+{
+  "parkName": "Canyonlands",
+  "badgeNumber": 31,
+  "region": "Colorado Plateau",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "open-items",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/colorado-plateau.md",
+    "Storyboard flag: The rivers rise calmly; no flood and no animal in danger. Ute, Navajo, Hopi and other tribal connections, to check; no rock art and no granaries."
+  ]
+}

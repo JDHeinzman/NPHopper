@@ -1,0 +1,13 @@
+{
+  "parkName": "Wrangell–St. Elias",
+  "badgeNumber": 48,
+  "region": "Alaska",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "open-items",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/alaska.md",
+    "Storyboard flag: Ahtna, Eyak, Upper Tanana and Tlingit homelands; the copper was Ahtna before it was mined, so do not call it a discovery. Simplify the mill rather than tracing the real one. Its number of storeys is to check."
+  ]
+}

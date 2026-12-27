@@ -1,0 +1,13 @@
+{
+  "parkName": "North Cascades",
+  "badgeNumber": 32,
+  "region": "Pacific Northwest",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "open-items",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/pacific-northwest.md",
+    "Storyboard flag: Upper Skagit, Nlaka'pamux and other tribal and First Nations connections, to check. The glacier count is shrinking, so do not print a number without checking it. The goats stay sure-footed and never slip."
+  ]
+}

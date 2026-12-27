@@ -1,0 +1,13 @@
+{
+  "parkName": "Acadia",
+  "badgeNumber": 13,
+  "region": "Appalachia & the East",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "not-yet-reviewed",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/appalachia-east.md",
+    "Storyboard flag: Live lobsters are dark greenish brown, not red, so keep this one natural. Invent the lighthouse; do not trace Bass Harbor Head. Wabanaki homeland. Seeing the first sunrise is only true for part of the year."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parkName": "Yellowstone",
+  "badgeNumber": 1,
+  "region": "Rockies & Great Basin",
+  "status": "approved",
+  "culturalReviewStatus": "not-flagged",
+  "factReviewStatus": "not-checked-in-this-phase",
+  "imagePath": "assets/parks/yellowstone/source/approved-still.png",
+  "notes": [
+    "Exact copy of the human-approved reference image."
+  ]
+}

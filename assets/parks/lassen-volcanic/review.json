@@ -1,0 +1,13 @@
+{
+  "parkName": "Lassen Volcanic",
+  "badgeNumber": 11,
+  "region": "California",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "open-items",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/california.md",
+    "Storyboard flag: Visitors have been badly burned here, so nobody is ever off the boardwalk and there are no jokes about hot mud touching anyone. No loose bubbles: mud stays attached to its pot until it splats. Atsugewi, Yana, Yahi and Maidu connections, to check."
+  ]
+}

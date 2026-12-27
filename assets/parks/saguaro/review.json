@@ -1,0 +1,13 @@
+{
+  "parkName": "Saguaro",
+  "badgeNumber": 52,
+  "region": "Desert Southwest",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "open-items",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/desert-southwest.md",
+    "Storyboard flag: Saguaros are honored as relatives by the Tohono Oʼodham, so the joke stays with the bird and the cactus never gets a face or a personality. No waving, no cowboy hats. The age of the first arm is to check."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "parkName": "Capitol Reef",
+  "badgeNumber": 35,
+  "region": "Colorado Plateau",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "not-yet-reviewed",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/colorado-plateau.md",
+    "Storyboard flag: Fremont petroglyphs are here: never reproduce or imitate them. The orchards and the fruit pies are confirmed. The orchards were planted by Mormon settlers on land with a much longer Native history, so avoid calling it empty or first settled."
+  ]
+}

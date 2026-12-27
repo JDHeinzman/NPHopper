@@ -1,0 +1,31 @@
+# Big Bend: still prompt record
+
+- **Tool/model used:** none yet. No image has been generated.
+- **Date created:** prompt written 2026-12-27; image pending.
+- **Reference images used:** `docs/reference/yellowstone-badge-approved.png`
+- **Manual edits:** none.
+- **Known limitations:** prompt is untested.
+
+## Full generation prompt
+
+```text
+One framed museum-relic badge, shown straight on, matching the attached reference image. Same carved walnut frame outline, same thin aged-brass inner trim, same empty cream nameplate with two brass studs below the picture, same dark warm backdrop and soft light from the upper left. Keep the whole frame in view with a little backdrop on every side.
+
+The picture inside is a flat vintage screen print with gouache texture: a few flat ink colours, large simple shapes, rough printed edges, slightly uneven ink, subtle paper grain. Crisp silhouettes that still read at the size of a passport stamp. No gradients, no photographic detail, no glossy 3D inside the picture.
+
+Scene: High canyon walls close in on the left. The bend swings out of them, comes toward us along the bottom and curves away to the right. Ocotillo stands like whips at lower right. The sky is deep violet above a red line of light. The roadrunner is large when it arrives in front.
+
+Show the finished moment. Where it differs from the layout above, the finished moment wins: The river slides round the bend and fills it with red sky, and the first stars come out above.
+
+Landscape: A dry riverbed sweeping in one enormous U between limestone walls. Blocky dark mountains along the horizon.
+
+Wildlife and plants: A greater roadrunner, with ocotillo in red bloom.
+
+Colours, used flat: Sky #4B4A86 · Light #F9EBCF · Mid #B9774A · Deep #1F2036 · Pop #E8553F. Sky, Light, Mid, Deep and Pop are roles, and Pop is a small accent.
+
+Frame carving, the only part of the frame that changes: Ocotillo flower spray with two thorny stems. Shallow relief in the same walnut, one small ornament at top centre with sprigs, and matching sprigs at the bottom.
+
+Hidden detail: one very small, still, natural grasshopper. On an ocotillo tip.
+
+The nameplate stays completely blank. No letters, numbers, words, signatures, logos, arrowhead emblems or badges of any agency anywhere. No cartoon faces, outlines or big eyes, no clothing or props on animals, no loose floating bubbles. Animals have correct real-life anatomy: right number of legs, natural proportions, natural colours. Any people are tiny, seen from behind or far off, without facial features, in a safe place and well away from animals. Do not copy the reference picture's geyser, pool or bison.
+```

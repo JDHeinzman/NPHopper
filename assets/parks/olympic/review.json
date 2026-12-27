@@ -1,0 +1,13 @@
+{
+  "parkName": "Olympic",
+  "badgeNumber": 22,
+  "region": "Pacific Northwest",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "open-items",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/pacific-northwest.md",
+    "Storyboard flag: Hoh, Quinault, Quileute, Makah, Lower Elwha Klallam and other tribes live here today; check with the park's list. No canoes, carving styles or legends, and nothing drawn from films set nearby. Slugs and mossy maples in the rainforest are confirmed."
+  ]
+}

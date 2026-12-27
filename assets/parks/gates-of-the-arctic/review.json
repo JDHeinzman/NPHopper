@@ -1,0 +1,13 @@
+{
+  "parkName": "Gates of the Arctic",
+  "badgeNumber": 42,
+  "region": "Alaska",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "not-yet-reviewed",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/alaska.md",
+    "Storyboard flag: Nunamiut Iñupiat and Koyukon people live here now, so never call it empty or untouched, and no travel or hunting gear as decoration. The hiker and wolf are far apart and ignore each other."
+  ]
+}

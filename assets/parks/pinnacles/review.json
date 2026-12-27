@@ -1,0 +1,13 @@
+{
+  "parkName": "Pinnacles",
+  "badgeNumber": 59,
+  "region": "California",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "follow-storyboard-flag",
+  "factReviewStatus": "open-items",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/california.md",
+    "Storyboard flag: Condors are critically endangered and many wear wing tags; decide with a reviewer whether to show one. No lead, shooting or vulture jokes. The wingspan needs checking against the park page. Chalone and Amah Mutsun connections, to check."
+  ]
+}

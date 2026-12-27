@@ -1,0 +1,14 @@
+{
+  "parkName": "Glacier Bay",
+  "badgeNumber": 43,
+  "region": "Alaska",
+  "status": "awaiting-image",
+  "culturalReviewStatus": "needs-cultural-review",
+  "factReviewStatus": "not-yet-reviewed",
+  "imagePath": null,
+  "notes": [
+    "Storyboard: docs/storyboards/alaska.md",
+    "Storyboard flag: Homeland of the Huna Tlingit, who were driven out by the advancing ice and have since returned; the earlier message about ice leaving \"you\" a bay ignored that and is replaced. No formline design or totem poles. Ice loss is never a joke.",
+    "Changed from the storyboard for this pass: The storyboard's whale-fluke carving is replaced with kelp, so that it cannot be mistaken for Northwest Coast carving."
+  ]
+}
