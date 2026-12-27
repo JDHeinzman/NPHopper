@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/pacific-northwest.md",
     "Storyboard flag: Upper Skagit, Nlaka'pamux and other tribal and First Nations connections, to check. The glacier count is shrinking, so do not print a number without checking it. The goats stay sure-footed and never slip."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "carve",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

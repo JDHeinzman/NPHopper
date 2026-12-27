@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/desert-southwest.md",
     "Storyboard flag: A real bird, never a cartoon one: no speed lines, no sound effects, no coyote. The river is an international border, so no walls, patrols or crossing jokes. Jumano, Mescalero Apache, Chisos and Comanche connections, to check."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "carve",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

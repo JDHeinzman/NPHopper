@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: The rivers rise calmly; no flood and no animal in danger. Ute, Navajo, Hopi and other tribal connections, to check; no rock art and no granaries."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "carve",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

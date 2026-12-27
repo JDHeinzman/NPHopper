@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/desert-southwest.md",
     "Storyboard flag: Mescalero Apache (Nde) homeland with a history of violent removal; no Apache or stagecoach imagery. The salt flats nearby were the cause of a war, so leave them out. No standing at the cliff edge."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "rise",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

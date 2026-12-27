@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Live lobsters are dark greenish brown, not red, so keep this one natural. Invent the lighthouse; do not trace Bass Harbor Head. Wabanaki homeland. Seeing the first sunrise is only true for part of the year."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "stack",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

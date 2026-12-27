@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: Foxes live on San Miguel, Santa Rosa and Santa Cruz but not Anacapa, so leave out Anacapa's arch and lighthouse; the first idea mixed them. Chumash homeland, to check; no plank canoes or rock art as decoration. Nobody feeds the fox."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "rise",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

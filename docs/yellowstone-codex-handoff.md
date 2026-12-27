@@ -11,6 +11,8 @@
 
 Where older documents disagree, the approved image, the video and the timing table win.
 
+**Update:** Yellowstone now runs in the shared player, [`../prototypes/animations/`](../prototypes/animations/README.md). Put final art in `yellowstone/art/` there. The motion is unchanged, except that leftover celebration pieces fade out before the end.
+
 ## Do in this order
 
 | # | Work | Done when |

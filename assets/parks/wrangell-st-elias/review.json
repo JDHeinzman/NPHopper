@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: Ahtna, Eyak, Upper Tanana and Tlingit homelands; the copper was Ahtna before it was mined, so do not call it a discovery. Simplify the mill rather than tracing the real one. Its number of storeys is to check."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "stack",
+    "seconds": 9.6,
+    "awaitingCulturalReview": false
+  }
 }

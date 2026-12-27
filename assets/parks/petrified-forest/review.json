@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Taking petrified wood is illegal, so nothing in the scene picks up or pockets a piece. Hopi, Zuni and Navajo connections, to check; no rock art. The reptile's shape needs a fossil reference."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "freeze",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

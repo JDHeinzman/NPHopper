@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: Ute, Jicarilla Apache, Navajo and Pueblo connections, to check. A nearby peak is sacred to the Navajo, so keep the mountains general and never part of a joke. The creek's waves and sand sledding are confirmed. Say \"roughly 740 feet\" for the dunes. Kangaroo rats are mostly active at night, hence the very early light. The establishment date (13 or 24 September 2004) still needs settling."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "drift",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

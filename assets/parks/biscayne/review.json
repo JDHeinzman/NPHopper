@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/south-florida-caribbean.md",
     "Storyboard flag: No loose bubbles anywhere. Boats injure manatees, so the bump is soft and there's never a boat in the scene. Nobody touches the animals or the coral. Coral here is badly bleached, so no jokes about its colour. Tequesta, Seminole and Miccosukee connections, to check."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "drift",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

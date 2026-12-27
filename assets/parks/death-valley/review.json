@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: The picture is Racetrack Playa only. The salt flats at Badwater are a different place, so no salt; the first idea mixed them. The stones really do move, pushed by thin ice and wind, confirmed. Nobody moves a stone or walks on wet mud. Timbisha Shoshone homeland."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "drift",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

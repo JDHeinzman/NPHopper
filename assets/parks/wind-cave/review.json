@@ -10,5 +10,11 @@
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: Sacred to the Lakota as the place where people emerged. Their name means \"breathing earth\", so the cave never breathes, speaks or does anything funny. The first idea did, and it has been replaced. All humour stays with the bird on the prairie. Never show the natural entrance or the story. Lakota review before artwork.",
     "Changed from the storyboard for this pass: The cave's natural entrance is not shown."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "unfold",
+    "seconds": 8.6,
+    "awaitingCulturalReview": true
+  }
 }

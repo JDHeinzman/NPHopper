@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Fremont petroglyphs are here: never reproduce or imitate them. The orchards and the fruit pies are confirmed. The orchards were planted by Mormon settlers on land with a much longer Native history, so avoid calling it empty or first settled."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "unfold",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

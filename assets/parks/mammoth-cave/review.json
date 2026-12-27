@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Enslaved men, Stephen Bishop among them, explored and guided here: name that in the park fact, never as a joke, and never show a figure with the lantern. Human remains have been found in the cave, so no skeletons or ghosts. Check the current mapped length before printing."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "carve",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

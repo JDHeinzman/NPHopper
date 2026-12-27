@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/south-florida-caribbean.md",
     "Storyboard flag: The fort was built partly by enslaved people and later held prisoners, so the joke stays on the beach and no figures appear at the fort. The turtle stays in the water, well away from the traveller. An invented plane with no operator's name."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "stack",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

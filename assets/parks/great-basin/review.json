@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: No stumps, cutting or ring-counting jokes: a tree of record age was cut down here in 1964 (date to check). Western Shoshone, Goshute and Southern Paiute connections, to check; no rock art. The tree gets no face; only its branches move. Cave shields are confirmed. Do not print a shield count, because sources disagree."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "carve",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

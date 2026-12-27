@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Families were forced off this land to make the park, and its facilities were once segregated: no abandoned-cabin charm. Monacan homeland, to check. Colour starting high and moving down is confirmed. The deer is never fed or approached."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "stitch",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

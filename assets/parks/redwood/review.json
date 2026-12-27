@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: Yurok and Tolowa homelands. No logging jokes and no stumps. Never name or map the tallest tree, whose location is protected."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "rise",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

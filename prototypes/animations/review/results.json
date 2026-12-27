@@ -1,0 +1,522 @@
+{
+ "standIn": false,
+ "results": [
+  {
+   "slug": "yellowstone",
+   "number": 1,
+   "region": "Rockies & Great Basin",
+   "status": "ceremony",
+   "duration": 8.6,
+   "steadyEnd": true,
+   "loudestAt": 6.65,
+   "landing": 6.64,
+   "peak": 0.96,
+   "calm": 3,
+   "errors": []
+  },
+  {
+   "slug": "sequoia",
+   "number": 2,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "yosemite",
+   "number": 3,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "mount-rainier",
+   "number": 4,
+   "region": "Pacific Northwest",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "crater-lake",
+   "number": 5,
+   "region": "Pacific Northwest",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "wind-cave",
+   "number": 6,
+   "region": "Plains & Great Lakes",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "mesa-verde",
+   "number": 7,
+   "region": "Colorado Plateau",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "glacier",
+   "number": 8,
+   "region": "Rockies & Great Basin",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "rocky-mountain",
+   "number": 9,
+   "region": "Rockies & Great Basin",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "hawaii-volcanoes",
+   "number": 10,
+   "region": "Pacific Islands",
+   "status": "missing-art",
+   "duration": 9.6,
+   "errors": []
+  },
+  {
+   "slug": "lassen-volcanic",
+   "number": 11,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "denali",
+   "number": 12,
+   "region": "Alaska",
+   "status": "missing-art",
+   "duration": 9.6,
+   "errors": []
+  },
+  {
+   "slug": "acadia",
+   "number": 13,
+   "region": "Appalachia & the East",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "grand-canyon",
+   "number": 14,
+   "region": "Colorado Plateau",
+   "status": "missing-art",
+   "duration": 9.6,
+   "errors": []
+  },
+  {
+   "slug": "zion",
+   "number": 15,
+   "region": "Colorado Plateau",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "hot-springs",
+   "number": 16,
+   "region": "Appalachia & the East",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "bryce-canyon",
+   "number": 17,
+   "region": "Colorado Plateau",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "grand-teton",
+   "number": 18,
+   "region": "Rockies & Great Basin",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "carlsbad-caverns",
+   "number": 19,
+   "region": "Desert Southwest",
+   "status": "missing-art",
+   "duration": 9.6,
+   "errors": []
+  },
+  {
+   "slug": "great-smoky-mountains",
+   "number": 20,
+   "region": "Appalachia & the East",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "shenandoah",
+   "number": 21,
+   "region": "Appalachia & the East",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "olympic",
+   "number": 22,
+   "region": "Pacific Northwest",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "kings-canyon",
+   "number": 23,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "isle-royale",
+   "number": 24,
+   "region": "Plains & Great Lakes",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "mammoth-cave",
+   "number": 25,
+   "region": "Appalachia & the East",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "big-bend",
+   "number": 26,
+   "region": "Desert Southwest",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "everglades",
+   "number": 27,
+   "region": "South Florida & Caribbean",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "virgin-islands",
+   "number": 28,
+   "region": "South Florida & Caribbean",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "haleakala",
+   "number": 29,
+   "region": "Pacific Islands",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "petrified-forest",
+   "number": 30,
+   "region": "Colorado Plateau",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "canyonlands",
+   "number": 31,
+   "region": "Colorado Plateau",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "north-cascades",
+   "number": 32,
+   "region": "Pacific Northwest",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "redwood",
+   "number": 33,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "arches",
+   "number": 34,
+   "region": "Colorado Plateau",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "capitol-reef",
+   "number": 35,
+   "region": "Colorado Plateau",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "guadalupe-mountains",
+   "number": 36,
+   "region": "Desert Southwest",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "voyageurs",
+   "number": 37,
+   "region": "Plains & Great Lakes",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "badlands",
+   "number": 38,
+   "region": "Plains & Great Lakes",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "theodore-roosevelt",
+   "number": 39,
+   "region": "Plains & Great Lakes",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "channel-islands",
+   "number": 40,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "biscayne",
+   "number": 41,
+   "region": "South Florida & Caribbean",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "gates-of-the-arctic",
+   "number": 42,
+   "region": "Alaska",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "glacier-bay",
+   "number": 43,
+   "region": "Alaska",
+   "status": "missing-art",
+   "duration": 9.6,
+   "errors": []
+  },
+  {
+   "slug": "katmai",
+   "number": 44,
+   "region": "Alaska",
+   "status": "missing-art",
+   "duration": 9.6,
+   "errors": []
+  },
+  {
+   "slug": "kenai-fjords",
+   "number": 45,
+   "region": "Alaska",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "kobuk-valley",
+   "number": 46,
+   "region": "Alaska",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "lake-clark",
+   "number": 47,
+   "region": "Alaska",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "wrangell-st-elias",
+   "number": 48,
+   "region": "Alaska",
+   "status": "missing-art",
+   "duration": 9.6,
+   "errors": []
+  },
+  {
+   "slug": "great-basin",
+   "number": 49,
+   "region": "Rockies & Great Basin",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "american-samoa",
+   "number": 50,
+   "region": "Pacific Islands",
+   "status": "missing-art",
+   "duration": 9.6,
+   "errors": []
+  },
+  {
+   "slug": "dry-tortugas",
+   "number": 51,
+   "region": "South Florida & Caribbean",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "saguaro",
+   "number": 52,
+   "region": "Desert Southwest",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "death-valley",
+   "number": 53,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "joshua-tree",
+   "number": 54,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "black-canyon-of-the-gunnison",
+   "number": 55,
+   "region": "Rockies & Great Basin",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "cuyahoga-valley",
+   "number": 56,
+   "region": "Plains & Great Lakes",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "congaree",
+   "number": 57,
+   "region": "Appalachia & the East",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "great-sand-dunes",
+   "number": 58,
+   "region": "Rockies & Great Basin",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "pinnacles",
+   "number": 59,
+   "region": "California",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "gateway-arch",
+   "number": 60,
+   "region": "Plains & Great Lakes",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "indiana-dunes",
+   "number": 61,
+   "region": "Plains & Great Lakes",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "white-sands",
+   "number": 62,
+   "region": "Desert Southwest",
+   "status": "missing-art",
+   "duration": 7.6,
+   "errors": []
+  },
+  {
+   "slug": "new-river-gorge",
+   "number": 63,
+   "region": "Appalachia & the East",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  },
+  {
+   "slug": "chiricahua",
+   "number": 64,
+   "region": "Desert Southwest",
+   "status": "missing-art",
+   "duration": 8.6,
+   "errors": []
+  }
+ ]
+}

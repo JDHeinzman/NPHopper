@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: Blackfeet, Salish and Kootenai homelands; no tribal imagery. The bus is an original design with no real operator's livery. It stops well short of the goat, and nobody feeds or approaches it. The picture combines the lake and the high pass, where goats are usually seen; reviewer to accept."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "freeze",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

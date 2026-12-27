@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/pacific-northwest.md",
     "Storyboard flag: Marmots and wildflowers in the high meadows are confirmed. Nobody stands in the meadow, because trampling is a real problem here. Puyallup, Nisqually, Muckleshoot, Yakama and other tribes have ties to the mountain; its original name is under active discussion, so make no jokes about its name."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "grow",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

@@ -10,5 +10,11 @@
     "Storyboard: docs/storyboards/desert-southwest.md",
     "Storyboard flag: Chiricahua Apache homeland, taken by force: no Apache figures, dress, names or symbols, no forts, and no Old West. The rocks stay rocks. Nobody touches or pushes a column. Became the 64th park on October 20, 2026; recheck the plate name before printing.",
     "Changed from the storyboard for this pass: The storyboard's balanced-rock carving is replaced with oak. Check for accidental faces or figures in the columns."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "stack",
+    "seconds": 8.6,
+    "awaitingCulturalReview": true
+  }
 }

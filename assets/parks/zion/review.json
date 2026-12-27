@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Flash floods kill people here: the water stays calm and shallow, and there are no jokes about being swept away. The first idea did that and has been replaced. Southern Paiute homeland. The hiker is tiny, faceless and sensibly dressed."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "drip",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

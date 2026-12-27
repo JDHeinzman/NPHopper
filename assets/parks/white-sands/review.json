@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/desert-southwest.md",
     "Storyboard flag: The lightest touch causes the usual heavy landing, and that contrast is the joke, so do not soften the thunk. Mescalero Apache and Pueblo connections, to check. Fossil human footprints found here are important: never use them as decoration. A missile range surrounds the park; leave it out."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "drift",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

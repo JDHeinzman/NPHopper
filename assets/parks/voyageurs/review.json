@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: Ojibwe homeland. The canoe is plain, with no decoration, no makers and no fur-trade figures. The share of the park that is water is to check."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "stitch",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

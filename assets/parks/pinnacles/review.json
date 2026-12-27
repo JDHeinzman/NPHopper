@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: Condors are critically endangered and many wear wing tags; decide with a reviewer whether to show one. No lead, shooting or vulture jokes. The wingspan needs checking against the park page. Chalone and Amah Mutsun connections, to check."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "stack",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

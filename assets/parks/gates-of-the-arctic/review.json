@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: Nunamiut Iñupiat and Koyukon people live here now, so never call it empty or untouched, and no travel or hunting gear as decoration. The hiker and wolf are far apart and ignore each other."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "unfold",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

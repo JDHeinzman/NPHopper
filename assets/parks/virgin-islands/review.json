@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/south-florida-caribbean.md",
     "Storyboard flag: Taíno carvings and the ruins of sugar estates worked by enslaved people are here: leave both out of the picture and never call the islands a paradise without a past. The pelican is never fed."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "unfold",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

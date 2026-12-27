@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: Iñupiaq homeland where people still hunt caribou. Do not show Onion Portage or its people as decoration. Herd numbers have fallen, so print no herd size."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "drift",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

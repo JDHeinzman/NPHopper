@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: The bathhouses here were segregated, and most of the attendants were African American (confirmed): no servants, no nostalgia, no \"good old days\", and tell that story in the park fact. The spring water is very hot, so this is a cool fountain. Invent the building. Quapaw, Caddo and Osage connections, to check."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "pour",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

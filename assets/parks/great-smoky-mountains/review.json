@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Mother stays in view, so that the cub isn't alone or for petting. No people nearby and no picnic food. Homeland of the Cherokee, most of whom were forced out; the Eastern Band live beside the park today. The misty hills are never \"untouched\"."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "unfold",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

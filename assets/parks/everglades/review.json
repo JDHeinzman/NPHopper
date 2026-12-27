@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/south-florida-caribbean.md",
     "Storyboard flag: Miccosukee and Seminole people live here now: no patchwork patterns, no villages, no airboats. No open jaws and no danger. \"An inch at a time\" is a figure of speech; check the real flow before using it as a fact."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "grow",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

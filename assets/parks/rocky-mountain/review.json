@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/rockies-great-basin.md",
     "Storyboard flag: Ute, Cheyenne and Arapaho connections; the road follows older travel routes, so never call it a discovery. Pikas are losing ground to warming, so no jokes about them disappearing. The haypile habit is confirmed."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "stack",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: The mountain's official name has been changed by the federal government while the park is still Denali: use only the park name and stay out of it. Dena'ina, Koyukon and other Dene homelands. Many visitors never see the summit; print no percentage."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "rise",
+    "seconds": 9.6,
+    "awaitingCulturalReview": false
+  }
 }

@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: Mono (Monache), Yokuts and other tribal connections, to check. Wildfire has killed many giant sequoias, so no fire jokes. No drive-through or cut-tree images. The hiker stays off the roots."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "carve",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

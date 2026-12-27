@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/california.md",
     "Storyboard flag: No sequoias in this picture. They grow at Grant Grove, not on this canyon floor, so the first idea's sequoia trunk is now an incense cedar, confirmed. Dippers here are to check. Mono (Monache) and Yokuts connections, to check."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "carve",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

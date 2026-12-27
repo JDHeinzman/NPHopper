@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: No people near the bear, and no roaring or teeth. The salmon slides back into the water unhurt. Alutiiq (Sugpiaq) homeland; the 1912 eruption forced villages to move, so no eruption jokes."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "pour",
+    "seconds": 9.6,
+    "awaitingCulturalReview": false
+  }
 }

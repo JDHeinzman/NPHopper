@@ -10,5 +10,11 @@
     "Storyboard: docs/storyboards/pacific-islands.md",
     "Storyboard flag: Samoan review before any artwork. The land is leased from villages who live here (confirmed). No siapo, tatau or imitation patterns, no people, no \"tropical paradise\" wording. Plate exception: \"National Park of\" above, \"American Samoa\" below. Use the ʻokina-style mark in peʻa correctly. Wing-wrapping in rain is to check. Flying foxes are never spooky.",
     "Changed from the storyboard for this pass: Nothing removed from the scene; the frame is left uncarved until a Samoan artist is commissioned."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "grow",
+    "seconds": 9.6,
+    "awaitingCulturalReview": true
+  }
 }

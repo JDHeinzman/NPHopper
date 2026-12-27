@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/desert-southwest.md",
     "Storyboard flag: Bats are never spooky, bloody or Halloween-like. They leave in the warm months only, to check. The bat colony's size varies widely by source, so print no number. Mescalero Apache, Zuni and other connections, to check."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "drip",
+    "seconds": 9.6,
+    "awaitingCulturalReview": false
+  }
 }

@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/alaska.md",
     "Storyboard flag: The orange belongs to the beak and feet, so keep it out of the scenery. Alutiiq (Sugpiaq) homeland. Do not print a count of glaciers without checking it."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "freeze",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

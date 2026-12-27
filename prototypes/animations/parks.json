@@ -1,0 +1,7918 @@
+[
+ {
+  "slug": "yellowstone",
+  "number": 1,
+  "name": "Yellowstone",
+  "region": "Rockies & Great Basin",
+  "plate": [
+   "YELLOWSTONE"
+  ],
+  "plateLine": "NATIONAL PARK  ·  № 01",
+  "message": "You're right on time. So was the geyser. Eventually.",
+  "tier": "standard",
+  "rig": "pour",
+  "quiet": false,
+  "palette": {
+   "sky": "#BFE0E2",
+   "light": "#FFF3D6",
+   "mid": "#E88B2E",
+   "deep": "#2D2A32",
+   "pop": "#1F9AA6"
+  },
+  "scene": "custom",
+  "kit": [
+   {
+    "shape": "steam",
+    "count": 12,
+    "color": "#4b7c57"
+   },
+   {
+    "shape": "bead",
+    "count": 18,
+    "color": "#4b7c57"
+   },
+   {
+    "shape": "ringRibbon",
+    "count": 12,
+    "color": "#4b7c57"
+   },
+   {
+    "shape": "sprig",
+    "count": 8,
+    "color": "#4b7c57"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#4b7c57"
+   }
+  ],
+  "keepsake": 3,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    2.08,
+    "step",
+    0.3
+   ],
+   [
+    2.32,
+    "step",
+    0.3
+   ],
+   [
+    2.56,
+    "step",
+    0.3
+   ],
+   [
+    2.82,
+    "step",
+    0.3
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    4.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.98,
+    "tick",
+    0.4
+   ],
+   [
+    5.08,
+    "tick",
+    0.4
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    5.34,
+    "puff",
+    0.35
+   ],
+   [
+    6.22,
+    "sneeze",
+    0.6
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "whoosh",
+    0.5
+   ]
+  ],
+  "lines": [
+   "You’re right on time.",
+   "So was the geyser. Eventually."
+  ],
+  "review": {
+   "cultural": "not-flagged",
+   "fact": "not-checked-in-this-phase"
+  }
+ },
+ {
+  "slug": "sequoia",
+  "number": 2,
+  "name": "Sequoia",
+  "region": "California",
+  "plate": [
+   "SEQUOIA"
+  ],
+  "plateLine": "NATIONAL PARK · № 02",
+  "message": "A few thousand years old and still showing up.",
+  "tier": "simple",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#E8B45E",
+   "light": "#FFF6E0",
+   "mid": "#B4532A",
+   "deep": "#38231A",
+   "pop": "#6F9A4E"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#a9774a"
+   },
+   {
+    "shape": "cone",
+    "count": 14,
+    "color": "#a86a3c"
+   },
+   {
+    "shape": "spark",
+    "count": 10,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the rings",
+   "sillyMoment": "A squirrel with a cone runs behind the trunk from the left. We wait for it to come out on the right. We wait. We wait. It appears at last, exhausted, and drops the cone. That lands the badge.",
+   "sillySound": "knock"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "yosemite",
+  "number": 3,
+  "name": "Yosemite",
+  "region": "California",
+  "plate": [
+   "YOSEMITE"
+  ],
+  "plateLine": "NATIONAL PARK · № 03",
+  "message": "Granite, water, light. That is the whole trick.",
+  "tier": "standard",
+  "rig": "pour",
+  "quiet": false,
+  "palette": {
+   "sky": "#5F8FB8",
+   "light": "#FFF4E2",
+   "mid": "#9AA0A6",
+   "deep": "#2A3140",
+   "pop": "#E0A24A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#a9774a"
+   },
+   {
+    "shape": "chip",
+    "count": 10,
+    "color": "#FFF4E2"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "rain",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "splash",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the waterfall",
+   "sillyMoment": "A hiker in a raincoat opens a large umbrella and stands beneath the dry cliff. Nothing. They hold out a hand. Nothing. They look at the deer. The deer looks back. They close the umbrella, and the click lands the badge.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "mount-rainier",
+  "number": 4,
+  "name": "Mount Rainier",
+  "region": "Pacific Northwest",
+  "plate": [
+   "MOUNT RAINIER"
+  ],
+  "plateLine": "NATIONAL PARK · № 04",
+  "message": "The wildflowers stood up for you.",
+  "tier": "standard",
+  "rig": "grow",
+  "quiet": false,
+  "palette": {
+   "sky": "#F0B9C4",
+   "light": "#FFF8EE",
+   "mid": "#6FA06B",
+   "deep": "#24383A",
+   "pop": "#A27BCB"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#5c86c4"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#6FA06B"
+   },
+   {
+    "shape": "glint",
+    "count": 10,
+    "color": "#fff0c4"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "flutter",
+    0.22
+   ],
+   [
+    1.82,
+    "flutter",
+    0.22
+   ],
+   [
+    2.38,
+    "flutter",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the bloom",
+   "sillyMoment": "The marmot stands tall and whistles. Every stem in the meadow ducks. The marmot sees everything ducking, decides that something must be wrong, and flops flat on its belly. That lands the badge.",
+   "sillySound": "chirp"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "crater-lake",
+  "number": 5,
+  "name": "Crater Lake",
+  "region": "Pacific Northwest",
+  "plate": [
+   "CRATER LAKE"
+  ],
+  "plateLine": "NATIONAL PARK · № 05",
+  "message": "That blue is real. We asked.",
+  "tier": "simple",
+  "rig": "pour",
+  "quiet": false,
+  "palette": {
+   "sky": "#D4E3E6",
+   "light": "#F8F5EA",
+   "mid": "#2457A6",
+   "deep": "#10203F",
+   "pop": "#E9A23B"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "drop",
+    "count": 14,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "berry",
+    "count": 14,
+    "color": "#2457A6"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "splash",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the island",
+   "sillyMoment": "The nutcracker drops a pine nut. It falls a very long way. Plip. A ring spreads. And spreads. And gets taller. The ring reaches the rim and lands the badge. The bird looks at its other pine nut.",
+   "sillySound": "plop"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "wind-cave",
+  "number": 6,
+  "name": "Wind Cave",
+  "region": "Plains & Great Lakes",
+  "plate": [
+   "WIND CAVE"
+  ],
+  "plateLine": "NATIONAL PARK · № 06",
+  "message": "A prairie upstairs. A honeycomb downstairs.",
+  "tier": "standard",
+  "rig": "unfold",
+  "quiet": false,
+  "palette": {
+   "sky": "#8FC3DC",
+   "light": "#FFF4DA",
+   "mid": "#A8643F",
+   "deep": "#2A1C1A",
+   "pop": "#4F92AB"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "strip",
+    "count": 14,
+    "color": "#4F92AB"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "feather",
+    "count": 10,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the honeycomb",
+   "sillyMoment": "The meadowlark opens its beak to sing. The wind blows from behind and every feather flips over its head. It turns round. The wind turns too. Flip. It turns back, narrows its eyes and leans. It plants both feet, and that lands the badge. It sings one note.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "needs-cultural-review",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "mesa-verde",
+  "number": 7,
+  "name": "Mesa Verde",
+  "region": "Colorado Plateau",
+  "plate": [
+   "MESA VERDE"
+  ],
+  "plateLine": "NATIONAL PARK · № 07",
+  "message": "Many hands built this. Walk gently.",
+  "tier": "standard",
+  "rig": "stack",
+  "quiet": true,
+  "palette": {
+   "sky": "#D9BC8A",
+   "light": "#FBF1DA",
+   "mid": "#A9714B",
+   "deep": "#35241F",
+   "pop": "#6E8F5E"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "berry",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "spark",
+    "count": 10,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "knock",
+    0.22
+   ],
+   [
+    1.49,
+    "knock",
+    0.22
+   ],
+   [
+    1.74,
+    "knock",
+    0.22
+   ],
+   [
+    1.98,
+    "knock",
+    0.22
+   ],
+   [
+    2.22,
+    "knock",
+    0.22
+   ],
+   [
+    2.46,
+    "knock",
+    0.22
+   ],
+   [
+    2.71,
+    "knock",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    0.6
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the evening light",
+   "sillyMoment": "Up on the mesa top, the turkey struts along the rim with tremendous importance. It meets a pinecone. It stops, considers, and walks all the way around it. Quiet mode: the badge settles level on its own, softly.",
+   "sillySound": "none"
+  },
+  "review": {
+   "cultural": "needs-cultural-review",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "glacier",
+  "number": 8,
+  "name": "Glacier",
+  "region": "Rockies & Great Basin",
+  "plate": [
+   "GLACIER"
+  ],
+  "plateLine": "NATIONAL PARK · № 08",
+  "message": "A goat blocked traffic in your honor.",
+  "tier": "standard",
+  "rig": "freeze",
+  "quiet": false,
+  "palette": {
+   "sky": "#A9D6DA",
+   "light": "#F7F1DC",
+   "mid": "#3F86A0",
+   "deep": "#1C2E3D",
+   "pop": "#DB5A40"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#DB5A40"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.59,
+    "tick",
+    0.22
+   ],
+   [
+    1.93,
+    "tick",
+    0.22
+   ],
+   [
+    2.27,
+    "tick",
+    0.22
+   ],
+   [
+    2.61,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "plop",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the colour",
+   "sillyMoment": "The bus rolls in. The goat kid sits down in the road. The bus waits. The goat lies down. Very politely, the bus backs up and bumps the frame's right rail. The bump lands the badge.",
+   "sillySound": "creak"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "rocky-mountain",
+  "number": 9,
+  "name": "Rocky Mountain",
+  "region": "Rockies & Great Basin",
+  "plate": [
+   "ROCKY",
+   "MOUNTAIN"
+  ],
+  "plateLine": "NATIONAL PARK · № 09",
+  "message": "The air is thin and the pikas are busy.",
+  "tier": "simple",
+  "rig": "stack",
+  "quiet": false,
+  "palette": {
+   "sky": "#86A394",
+   "light": "#F6EBCF",
+   "mid": "#B78A3C",
+   "deep": "#26323A",
+   "pop": "#E0708F"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#E0708F"
+   },
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#B78A3C"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "knock",
+    0.22
+   ],
+   [
+    1.49,
+    "knock",
+    0.22
+   ],
+   [
+    1.74,
+    "knock",
+    0.22
+   ],
+   [
+    1.98,
+    "knock",
+    0.22
+   ],
+   [
+    2.22,
+    "knock",
+    0.22
+   ],
+   [
+    2.46,
+    "knock",
+    0.22
+   ],
+   [
+    2.71,
+    "knock",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the road",
+   "sillyMoment": "The pika dashes in with a bouquet bigger than its head and adds it to the pile. One flower slides off. It stares at the flower, then puts it back with enormous care. That one flower lands the badge.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "hawaii-volcanoes",
+  "number": 10,
+  "name": "Hawaiʻi Volcanoes",
+  "region": "Pacific Islands",
+  "plate": [
+   "HAWAIʻI",
+   "VOLCANOES"
+  ],
+  "plateLine": "NATIONAL PARK · № 10",
+  "message": "The ground here is newer than you are.",
+  "tier": "complex",
+  "rig": "pour",
+  "quiet": false,
+  "palette": {
+   "sky": "#55243A",
+   "light": "#FFE3B0",
+   "mid": "#6E5B62",
+   "deep": "#1A1216",
+   "pop": "#FF8A1C"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "spark",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "night",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "splash",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the glow",
+   "sillyMoment": "A nēnē walks in across the old, cold rock. She stops. She looks at it with one eye, then the other. She taps it with one foot. She waits. She taps again, firmly. Approved. That lands the badge. She sits down.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "needs-cultural-review",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "lassen-volcanic",
+  "number": 11,
+  "name": "Lassen Volcanic",
+  "region": "California",
+  "plate": [
+   "LASSEN",
+   "VOLCANIC"
+  ],
+  "plateLine": "NATIONAL PARK · № 11",
+  "message": "It bubbles. It burbles. You belong.",
+  "tier": "standard",
+  "rig": "drip",
+  "quiet": false,
+  "palette": {
+   "sky": "#B4D2B2",
+   "light": "#FBF4DC",
+   "mid": "#D8A03D",
+   "deep": "#3B2A20",
+   "pop": "#4FA3A3"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#a9774a"
+   },
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "chip",
+    "count": 10,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "plop",
+    0.22
+   ],
+   [
+    1.59,
+    "plop",
+    0.22
+   ],
+   [
+    1.93,
+    "plop",
+    0.22
+   ],
+   [
+    2.27,
+    "plop",
+    0.22
+   ],
+   [
+    2.61,
+    "plop",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the volcano",
+   "sillyMoment": "The big pot heaves. Blup. It heaves again and spits a fat blob straight at us, which sticks to the inside of the picture. We all look at it. It slides down, very slowly, and drops off the bottom. That lands the badge.",
+   "sillySound": "plop"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "denali",
+  "number": 12,
+  "name": "Denali",
+  "region": "Alaska",
+  "plate": [
+   "DENALI"
+  ],
+  "plateLine": "NATIONAL PARK · № 12",
+  "message": "The mountain came out. Not everyone gets that.",
+  "tier": "complex",
+  "rig": "rise",
+  "quiet": false,
+  "palette": {
+   "sky": "#F2AF88",
+   "light": "#FFF1DD",
+   "mid": "#7F93B8",
+   "deep": "#1F2A44",
+   "pop": "#D9482E"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#D9482E"
+   },
+   {
+    "shape": "berry",
+    "count": 14,
+    "color": "#5c86c4"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "scrape",
+    0.22
+   ],
+   [
+    1.82,
+    "scrape",
+    0.22
+   ],
+   [
+    2.38,
+    "scrape",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "whoosh",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the mountain",
+   "sillyMoment": "The cloud lifts an inch. There's something enormous behind it. The cloud notices us looking and drops like a stage curtain, which lands the badge. The caribou carries on eating.",
+   "sillySound": "gust"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "acadia",
+  "number": 13,
+  "name": "Acadia",
+  "region": "Appalachia & the East",
+  "plate": [
+   "ACADIA"
+  ],
+  "plateLine": "NATIONAL PARK · № 13",
+  "message": "First light, coast to coast. Good morning.",
+  "tier": "simple",
+  "rig": "stack",
+  "quiet": false,
+  "palette": {
+   "sky": "#F8CCBE",
+   "light": "#FFF5E4",
+   "mid": "#6D8FA0",
+   "deep": "#26313F",
+   "pop": "#D9483B"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "drop",
+    "count": 14,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "berry",
+    "count": 14,
+    "color": "#5c86c4"
+   },
+   {
+    "shape": "needle",
+    "count": 10,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "surf",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "knock",
+    0.22
+   ],
+   [
+    1.49,
+    "knock",
+    0.22
+   ],
+   [
+    1.74,
+    "knock",
+    0.22
+   ],
+   [
+    1.98,
+    "knock",
+    0.22
+   ],
+   [
+    2.22,
+    "knock",
+    0.22
+   ],
+   [
+    2.46,
+    "knock",
+    0.22
+   ],
+   [
+    2.71,
+    "knock",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chirp",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the colour of the stone",
+   "sillyMoment": "A big wave hits the ledge and covers everything in white. It drains away. On the top step stands a lobster, as surprised as we are. Nobody moves. A second wave slaps the stone and lands the badge. The step is empty again.",
+   "sillySound": "splash"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "grand-canyon",
+  "number": 14,
+  "name": "Grand Canyon",
+  "region": "Colorado Plateau",
+  "plate": [
+   "GRAND CANYON"
+  ],
+  "plateLine": "NATIONAL PARK · № 14",
+  "message": "It is bigger than that. Yes, still bigger.",
+  "tier": "complex",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#F2A877",
+   "light": "#FFEFD8",
+   "mid": "#B8503C",
+   "deep": "#3A1F2B",
+   "pop": "#4C86AE"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "strip",
+    "count": 14,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "feather",
+    "count": 14,
+    "color": "#8d7a72"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the depth",
+   "sillyMoment": "The raven nudges a pebble over the edge. It leans out to listen. Nothing. It leans further. Nothing. It gives up and turns away. Far below: clack. That tiny sound lands the badge.",
+   "sillySound": "knock"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "zion",
+  "number": 15,
+  "name": "Zion",
+  "region": "Colorado Plateau",
+  "plate": [
+   "ZION"
+  ],
+  "plateLine": "NATIONAL PARK · № 15",
+  "message": "The river is the trail. Bring dry socks.",
+  "tier": "standard",
+  "rig": "drip",
+  "quiet": false,
+  "palette": {
+   "sky": "#8FD0D3",
+   "light": "#FFF1DC",
+   "mid": "#C7583B",
+   "deep": "#40211E",
+   "pop": "#4F9D69"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#4F9D69"
+   },
+   {
+    "shape": "drop",
+    "count": 14,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "plop",
+    0.22
+   ],
+   [
+    1.59,
+    "plop",
+    0.22
+   ],
+   [
+    1.93,
+    "plop",
+    0.22
+   ],
+   [
+    2.27,
+    "plop",
+    0.22
+   ],
+   [
+    2.61,
+    "plop",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the hanging gardens",
+   "sillyMoment": "A drip lands on the hiker's hat. They step left. A drip lands on the hat. They step right. Drip. They look up, sigh, and sit down on a boulder, which lands the badge. Drip.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "hot-springs",
+  "number": 16,
+  "name": "Hot Springs",
+  "region": "Appalachia & the East",
+  "plate": [
+   "HOT SPRINGS"
+  ],
+  "plateLine": "NATIONAL PARK · № 16",
+  "message": "You've earned a soak.",
+  "tier": "standard",
+  "rig": "pour",
+  "quiet": false,
+  "palette": {
+   "sky": "#A3A0C8",
+   "light": "#FFF8EA",
+   "mid": "#6FA7A5",
+   "deep": "#3A2E36",
+   "pop": "#C76B4A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "strip",
+    "count": 14,
+    "color": "#C76B4A"
+   },
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "petal",
+    "count": 10,
+    "color": "#FFF8EA"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "splash",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the lights",
+   "sillyMoment": "A wren lands on the fountain's rim. It dips one toe. No. It hops round and dips the other toe. No. It walks away. It stops. It turns, runs and jumps in with everything it has, and the splash lands the badge. Water goes everywhere.",
+   "sillySound": "splash"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "bryce-canyon",
+  "number": 17,
+  "name": "Bryce Canyon",
+  "region": "Colorado Plateau",
+  "plate": [
+   "BRYCE CANYON"
+  ],
+  "plateLine": "NATIONAL PARK · № 17",
+  "message": "Orange rock, white snow, perfect timing.",
+  "tier": "standard",
+  "rig": "drip",
+  "quiet": false,
+  "palette": {
+   "sky": "#E8C3CB",
+   "light": "#FFF3E2",
+   "mid": "#E9803F",
+   "deep": "#4F2530",
+   "pop": "#7C9BC4"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "chip",
+    "count": 10,
+    "color": "#FFF3E2"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "plop",
+    0.22
+   ],
+   [
+    1.59,
+    "plop",
+    0.22
+   ],
+   [
+    1.93,
+    "plop",
+    0.22
+   ],
+   [
+    2.27,
+    "plop",
+    0.22
+   ],
+   [
+    2.61,
+    "plop",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the sunrise glow",
+   "sillyMoment": "The nuthatch lands on a snowy cap. The snow slides off onto the next ledge, which slides onto the next, and the next, all the way down the basin. A long pause. One last tiny plop lands the badge. The nuthatch leaves.",
+   "sillySound": "plop"
+  },
+  "review": {
+   "cultural": "needs-cultural-review",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "grand-teton",
+  "number": 18,
+  "name": "Grand Teton",
+  "region": "Rockies & Great Basin",
+  "plate": [
+   "GRAND TETON"
+  ],
+  "plateLine": "NATIONAL PARK · № 18",
+  "message": "No foothills. No warning. Just Tetons.",
+  "tier": "standard",
+  "rig": "unfold",
+  "quiet": false,
+  "palette": {
+   "sky": "#EFA58E",
+   "light": "#FFF0DA",
+   "mid": "#7583B4",
+   "deep": "#232C47",
+   "pop": "#E0A530"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#E0A530"
+   },
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#7583B4"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the mountains",
+   "sillyMoment": "The moose lifts its head from the pond wearing a lily pad as a hat. It chews. As it raises its head, one antler catches the crooked brass trim and lifts the whole badge level. The badge drops into place. The moose keeps chewing.",
+   "sillySound": "knock"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "carlsbad-caverns",
+  "number": 19,
+  "name": "Carlsbad Caverns",
+  "region": "Desert Southwest",
+  "plate": [
+   "CARLSBAD",
+   "CAVERNS"
+  ],
+  "plateLine": "NATIONAL PARK · № 19",
+  "message": "Mind your head. Mind the bats.",
+  "tier": "complex",
+  "rig": "drip",
+  "quiet": false,
+  "palette": {
+   "sky": "#E0784F",
+   "light": "#F7E7C6",
+   "mid": "#A67C52",
+   "deep": "#191320",
+   "pop": "#6C5BA7"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "bat",
+    "count": 14,
+    "color": "#8a6f8c"
+   },
+   {
+    "shape": "spark",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "glint",
+    "count": 10,
+    "color": "#fff0c4"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "cave",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "plop",
+    0.22
+   ],
+   [
+    1.59,
+    "plop",
+    0.22
+   ],
+   [
+    1.93,
+    "plop",
+    0.22
+   ],
+   [
+    2.27,
+    "plop",
+    0.22
+   ],
+   [
+    2.61,
+    "plop",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the gold",
+   "sillyMoment": "The bats form a perfect spiral, all turning the same way. One turns the other way. It dodges, dodges, dodges. It stops in mid-air and looks around. It swings about and drops into line, and that lands the badge.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "great-smoky-mountains",
+  "number": 20,
+  "name": "Great Smoky Mountains",
+  "region": "Appalachia & the East",
+  "plate": [
+   "GREAT SMOKY",
+   "MOUNTAINS"
+  ],
+  "plateLine": "NATIONAL PARK · № 20",
+  "message": "The smoke is just the trees breathing.",
+  "tier": "standard",
+  "rig": "unfold",
+  "quiet": false,
+  "palette": {
+   "sky": "#BFD2DE",
+   "light": "#F7F3E6",
+   "mid": "#5F88A8",
+   "deep": "#2A3350",
+   "pop": "#D9573F"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#5F88A8"
+   },
+   {
+    "shape": "fish",
+    "count": 10,
+    "color": "#F7F3E6"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the furthest ridges",
+   "sillyMoment": "A cub climbs the tulip tree to the very top and leans on the frame, which is how the badge came to be crooked. It freezes. It looks at us. It looks at the frame. With one careful paw it pushes the badge straight. It climbs down as if nothing had happened.",
+   "sillySound": "creak"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "shenandoah",
+  "number": 21,
+  "name": "Shenandoah",
+  "region": "Appalachia & the East",
+  "plate": [
+   "SHENANDOAH"
+  ],
+  "plateLine": "NATIONAL PARK · № 21",
+  "message": "Drive slow. The leaves insist.",
+  "tier": "simple",
+  "rig": "stitch",
+  "quiet": false,
+  "palette": {
+   "sky": "#F0B95E",
+   "light": "#FFF5DE",
+   "mid": "#C8642E",
+   "deep": "#3A2B25",
+   "pop": "#5C7FA3"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "berry",
+    "count": 14,
+    "color": "#C8642E"
+   },
+   {
+    "shape": "ribbon",
+    "count": 10,
+    "color": "#FFF5DE"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the autumn colour",
+   "sillyMoment": "The red leaf will not fall. A breeze tries. It holds on. A stronger breeze tries. It holds on. The deer looks up to see what's going on. The leaf lets go, takes its time, and settles on the deer's nose. That lands the badge.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "olympic",
+  "number": 22,
+  "name": "Olympic",
+  "region": "Pacific Northwest",
+  "plate": [
+   "OLYMPIC"
+  ],
+  "plateLine": "NATIONAL PARK · № 22",
+  "message": "Rainforest, coast, and snow. Pick three.",
+  "tier": "standard",
+  "rig": "grow",
+  "quiet": false,
+  "palette": {
+   "sky": "#A9B987",
+   "light": "#F1F3DC",
+   "mid": "#4E7F45",
+   "deep": "#1B2D22",
+   "pop": "#E3C23A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "rain",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "flutter",
+    0.22
+   ],
+   [
+    1.82,
+    "flutter",
+    0.22
+   ],
+   [
+    2.38,
+    "flutter",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the coast",
+   "sillyMoment": "The slug sets out across the log. We wait. It has moved the width of one finger. It stretches one feeler out toward the brass trim. It touches it. That lands the badge. The slug looks extremely proud.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "kings-canyon",
+  "number": 23,
+  "name": "Kings Canyon",
+  "region": "California",
+  "plate": [
+   "KINGS CANYON"
+  ],
+  "plateLine": "NATIONAL PARK · № 23",
+  "message": "Down here, even the echo is tall.",
+  "tier": "standard",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#B9A9D0",
+   "light": "#F6F1DF",
+   "mid": "#7D8E7A",
+   "deep": "#26302E",
+   "pop": "#C8553D"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#C8553D"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the light",
+   "sillyMoment": "One dipper bobs. The other bobs back. The first bobs again, to be polite. So does the second. Faster. Neither can stop first. They both freeze. One last bob lands the badge.",
+   "sillySound": "plop"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "isle-royale",
+  "number": 24,
+  "name": "Isle Royale",
+  "region": "Plains & Great Lakes",
+  "plate": [
+   "ISLE ROYALE"
+  ],
+  "plateLine": "NATIONAL PARK · № 24",
+  "message": "Hard to reach. Harder to leave.",
+  "tier": "standard",
+  "rig": "rise",
+  "quiet": false,
+  "palette": {
+   "sky": "#8AA0A3",
+   "light": "#EFF3E9",
+   "mid": "#3F6B5C",
+   "deep": "#162A2E",
+   "pop": "#E9B44C"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "stone",
+    "count": 10,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "scrape",
+    0.22
+   ],
+   [
+    1.82,
+    "scrape",
+    0.22
+   ],
+   [
+    2.38,
+    "scrape",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the island",
+   "sillyMoment": "The fog parts. A moose is swimming, far away. Fog. It parts. The moose is halfway here. Fog. It parts. The moose is right in front of us, dripping, chewing a water plant. It puts one hoof on the shore, and that lands the badge.",
+   "sillySound": "splash"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "mammoth-cave",
+  "number": 25,
+  "name": "Mammoth Cave",
+  "region": "Appalachia & the East",
+  "plate": [
+   "MAMMOTH CAVE"
+  ],
+  "plateLine": "NATIONAL PARK · № 25",
+  "message": "Still not finished exploring. Neither are you.",
+  "tier": "standard",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#604636",
+   "light": "#F3E3BF",
+   "mid": "#9A7450",
+   "deep": "#1C1715",
+   "pop": "#E8A33D"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "spark",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#9A7450"
+   },
+   {
+    "shape": "fish",
+    "count": 10,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "cave",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the great chamber",
+   "sillyMoment": "A thin gold line draws a map of the cave. It loops, crosses itself, loops again, runs off the picture, over the brass and out across the wooden frame. It stops. It has gone too far. It creeps back, taps the corner on its way in, and lands the badge.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "big-bend",
+  "number": 26,
+  "name": "Big Bend",
+  "region": "Desert Southwest",
+  "plate": [
+   "BIG BEND"
+  ],
+  "plateLine": "NATIONAL PARK · № 26",
+  "message": "The river turned. So did your whole week.",
+  "tier": "standard",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#4B4A86",
+   "light": "#F9EBCF",
+   "mid": "#B9774A",
+   "deep": "#1F2036",
+   "pop": "#E8553F"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#E8553F"
+   },
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#B9774A"
+   },
+   {
+    "shape": "star",
+    "count": 10,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the river",
+   "sillyMoment": "A roadrunner streaks round the whole bend, trailing dust. It skids to a stop at the front, and that lands the badge. It lifts its crest, very pleased. Then its own dust catches up and rolls right over it. When it clears, the bird is entirely beige.",
+   "sillySound": "scrape"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "everglades",
+  "number": 27,
+  "name": "Everglades",
+  "region": "South Florida & Caribbean",
+  "plate": [
+   "EVERGLADES"
+  ],
+  "plateLine": "NATIONAL PARK · № 27",
+  "message": "It's a river. It's grass. It's both.",
+  "tier": "standard",
+  "rig": "grow",
+  "quiet": false,
+  "palette": {
+   "sky": "#C9A6CF",
+   "light": "#FDF6DF",
+   "mid": "#8FA65A",
+   "deep": "#26392F",
+   "pop": "#E3557A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "feather",
+    "count": 14,
+    "color": "#cf8fb0"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "ribbon",
+    "count": 10,
+    "color": "#FDF6DF"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "night",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "flutter",
+    0.22
+   ],
+   [
+    1.82,
+    "flutter",
+    0.22
+   ],
+   [
+    2.38,
+    "flutter",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the flock",
+   "sillyMoment": "The log opens one eye. The spoonbill looks down at the eye. The eye looks up at the spoonbill. Neither moves. A very long pause. The eye closes. The spoonbill switches to its other leg, and that lands the badge.",
+   "sillySound": "plop"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "virgin-islands",
+  "number": 28,
+  "name": "Virgin Islands",
+  "region": "South Florida & Caribbean",
+  "plate": [
+   "VIRGIN",
+   "ISLANDS"
+  ],
+  "plateLine": "NATIONAL PARK · № 28",
+  "message": "The water is showing off.",
+  "tier": "simple",
+  "rig": "unfold",
+  "quiet": false,
+  "palette": {
+   "sky": "#F7C662",
+   "light": "#FFF9E8",
+   "mid": "#25B7A8",
+   "deep": "#1B4356",
+   "pop": "#F26B4E"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#25B7A8"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "surf",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the rainbow",
+   "sillyMoment": "A pelican dives beautifully, comes up and lands on the post with its pouch full to the brim. It sees us. It looks away, casually. The pouch wobbles. The pelican stares at the horizon. It swallows, and the gulp lands the badge. It has no idea what you mean.",
+   "sillySound": "splash"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "haleakala",
+  "number": 29,
+  "name": "Haleakalā",
+  "region": "Pacific Islands",
+  "plate": [
+   "HALEAKALĀ"
+  ],
+  "plateLine": "NATIONAL PARK · № 29",
+  "message": "You got up early. Worth every yawn.",
+  "tier": "standard",
+  "rig": "rise",
+  "quiet": false,
+  "palette": {
+   "sky": "#F08A55",
+   "light": "#FFF0D6",
+   "mid": "#9A5B6E",
+   "deep": "#2A1B2E",
+   "pop": "#F9D648"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "scrape",
+    0.22
+   ],
+   [
+    1.82,
+    "scrape",
+    0.22
+   ],
+   [
+    2.38,
+    "scrape",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the sun",
+   "sillyMoment": "Five sleepy people in blankets all lean left to see better. Nothing yet. They all lean right. One yawns, and the yawn goes down the line. They all lean back upright together, and that lands the badge. The thunk is softer here.",
+   "sillySound": "creak"
+  },
+  "review": {
+   "cultural": "needs-cultural-review",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "petrified-forest",
+  "number": 30,
+  "name": "Petrified Forest",
+  "region": "Colorado Plateau",
+  "plate": [
+   "PETRIFIED",
+   "FOREST"
+  ],
+  "plateLine": "NATIONAL PARK · № 30",
+  "message": "These trees are rocks now. Take only the badge.",
+  "tier": "standard",
+  "rig": "freeze",
+  "quiet": false,
+  "palette": {
+   "sky": "#C98FA6",
+   "light": "#FFF4E6",
+   "mid": "#8C6BA0",
+   "deep": "#38253F",
+   "pop": "#E0A82E"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#E0A82E"
+   },
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#cf8fb0"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.59,
+    "tick",
+    0.22
+   ],
+   [
+    1.93,
+    "tick",
+    0.22
+   ],
+   [
+    2.27,
+    "tick",
+    0.22
+   ],
+   [
+    2.61,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the colour",
+   "sillyMoment": "Everything is still. The log's shadow grows four short legs and a tail and walks off to the right. It stops. It walks back, folds its legs in, and lies down. That lands the badge. The log never moved.",
+   "sillySound": "scrape"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "canyonlands",
+  "number": 31,
+  "name": "Canyonlands",
+  "region": "Colorado Plateau",
+  "plate": [
+   "CANYONLANDS"
+  ],
+  "plateLine": "NATIONAL PARK · № 31",
+  "message": "A map that goes down instead of across.",
+  "tier": "standard",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#8A78B0",
+   "light": "#FFF3DF",
+   "mid": "#B4552F",
+   "deep": "#3B1E22",
+   "pop": "#3D9A90"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#3D9A90"
+   },
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#B4552F"
+   },
+   {
+    "shape": "ribbon",
+    "count": 10,
+    "color": "#FFF3DF"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the rivers",
+   "sillyMoment": "The ram hops down a ledge. And another. And seven more. It reaches the bottom and lowers its head to drink. There is no water. It takes one more hop to a dry stone and sits, and that lands the badge. It looks at all the steps back up.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "north-cascades",
+  "number": 32,
+  "name": "North Cascades",
+  "region": "Pacific Northwest",
+  "plate": [
+   "NORTH",
+   "CASCADES"
+  ],
+  "plateLine": "NATIONAL PARK · № 32",
+  "message": "Sharp peaks. Sharper goats. Nice work.",
+  "tier": "standard",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#7FB0AE",
+   "light": "#EEF4EC",
+   "mid": "#5F7F86",
+   "deep": "#18302F",
+   "pop": "#E0B33C"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#5F7F86"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the autumn gold",
+   "sillyMoment": "One goat stands on a pinnacle clearly built for one goat. A second goat looks at it from the next ridge. It thinks. It jumps. It lands, and so does the badge. Now there are two goats, eight feet, and no space at all. Neither will discuss it.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "redwood",
+  "number": 33,
+  "name": "Redwood",
+  "region": "California",
+  "plate": [
+   "REDWOOD"
+  ],
+  "plateLine": "NATIONAL PARK · № 33",
+  "message": "Look up. More. Keep going.",
+  "tier": "simple",
+  "rig": "rise",
+  "quiet": false,
+  "palette": {
+   "sky": "#7E9488",
+   "light": "#F0EFDD",
+   "mid": "#8A4B36",
+   "deep": "#202A22",
+   "pop": "#D9A441"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "cone",
+    "count": 14,
+    "color": "#a86a3c"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "scrape",
+    0.22
+   ],
+   [
+    1.82,
+    "scrape",
+    0.22
+   ],
+   [
+    2.38,
+    "scrape",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the light",
+   "sillyMoment": "The elk looks at a trunk. It tilts its head up. And up. And up, until its antlers are touching its own back. It wobbles. It sits down, and that lands the badge. It is still looking up.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "arches",
+  "number": 34,
+  "name": "Arches",
+  "region": "Colorado Plateau",
+  "plate": [
+   "ARCHES"
+  ],
+  "plateLine": "NATIONAL PARK · № 34",
+  "message": "Somebody forgot to fill in the middle.",
+  "tier": "simple",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#4F97C2",
+   "light": "#FFF0D8",
+   "mid": "#D9683A",
+   "deep": "#4A2018",
+   "pop": "#F1C453"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "berry",
+    "count": 10,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the light",
+   "sillyMoment": "A small cloud tries to drift through the opening. It gets stuck, puffs up, waits, and squeezes. It pops out the other side, and the pop lands the badge. The lizard does one push-up.",
+   "sillySound": "puff"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "capitol-reef",
+  "number": 35,
+  "name": "Capitol Reef",
+  "region": "Colorado Plateau",
+  "plate": [
+   "CAPITOL REEF"
+  ],
+  "plateLine": "NATIONAL PARK · № 35",
+  "message": "The Earth wrinkled. Someone planted cherries.",
+  "tier": "standard",
+  "rig": "unfold",
+  "quiet": false,
+  "palette": {
+   "sky": "#D6E2B4",
+   "light": "#FFF5E2",
+   "mid": "#C97B4A",
+   "deep": "#43261F",
+   "pop": "#D8506B"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#D8506B"
+   },
+   {
+    "shape": "berry",
+    "count": 14,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "ribbon",
+    "count": 10,
+    "color": "#FFF5E2"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the orchard",
+   "sillyMoment": "A cherry drops from off the top edge. It rolls down the fold, bouncing on every stripe: tink, tink, tink, tink. It rolls to a stop on the pie's edge. It thinks. It falls in, and the plop lands the badge.",
+   "sillySound": "plop"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "guadalupe-mountains",
+  "number": 36,
+  "name": "Guadalupe Mountains",
+  "region": "Desert Southwest",
+  "plate": [
+   "GUADALUPE",
+   "MOUNTAINS"
+  ],
+  "plateLine": "NATIONAL PARK · № 36",
+  "message": "You climbed a reef. The sea left early.",
+  "tier": "simple",
+  "rig": "rise",
+  "quiet": false,
+  "palette": {
+   "sky": "#F1CDA6",
+   "light": "#FFF6E4",
+   "mid": "#C2A878",
+   "deep": "#3A3330",
+   "pop": "#E55F48"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#E55F48"
+   },
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#C2A878"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#FFF6E4"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "scrape",
+    0.22
+   ],
+   [
+    1.82,
+    "scrape",
+    0.22
+   ],
+   [
+    2.38,
+    "scrape",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the red maples",
+   "sillyMoment": "The wind takes a hiker's hat. It sails up, goes once around the whole cliff, and comes back. The hiker holds out both hands. It drops onto their head backward, and that lands the badge. The hiker decides it's fine.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "voyageurs",
+  "number": 37,
+  "name": "Voyageurs",
+  "region": "Plains & Great Lakes",
+  "plate": [
+   "VOYAGEURS"
+  ],
+  "plateLine": "NATIONAL PARK · № 37",
+  "message": "Leave the car. Bring the paddle.",
+  "tier": "standard",
+  "rig": "stitch",
+  "quiet": false,
+  "palette": {
+   "sky": "#22355E",
+   "light": "#EAF2E3",
+   "mid": "#3F7D74",
+   "deep": "#0F1A2A",
+   "pop": "#A6E05A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#3F7D74"
+   },
+   {
+    "shape": "ribbon",
+    "count": 10,
+    "color": "#EAF2E3"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "night",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the reflection of the sky",
+   "sillyMoment": "The loon stretches up and flaps. Its reflection does nothing. Then, one beat late, the reflection flaps. The loon looks down. The reflection looks up, late. The loon ducks its head quickly. The reflection catches up at last, and that lands the badge.",
+   "sillySound": "chirp"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "badlands",
+  "number": 38,
+  "name": "Badlands",
+  "region": "Plains & Great Lakes",
+  "plate": [
+   "BADLANDS"
+  ],
+  "plateLine": "NATIONAL PARK · № 38",
+  "message": "Badly named. Very good lands.",
+  "tier": "standard",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#8E6F97",
+   "light": "#FBEAD0",
+   "mid": "#D48A78",
+   "deep": "#39233A",
+   "pop": "#D3B23C"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "strip",
+    "count": 14,
+    "color": "#D3B23C"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "chip",
+    "count": 10,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the stripes",
+   "sillyMoment": "Prairie dogs pop up from their burrows: one, two, three, four. The fifth head has a black mask. Four heads turn. A pause. Everyone drops at once, and the jolt lands the badge. The ferret is left alone, looking pleased.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "theodore-roosevelt",
+  "number": 39,
+  "name": "Theodore Roosevelt",
+  "region": "Plains & Great Lakes",
+  "plate": [
+   "THEODORE",
+   "ROOSEVELT"
+  ],
+  "plateLine": "NATIONAL PARK · № 39",
+  "message": "Wide open. Take a deep breath.",
+  "tier": "standard",
+  "rig": "drift",
+  "quiet": false,
+  "palette": {
+   "sky": "#E8B65C",
+   "light": "#FFF1D0",
+   "mid": "#8C8A4A",
+   "deep": "#3A2A24",
+   "pop": "#5B93B5"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#FFF1D0"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "gust",
+    0.22
+   ],
+   [
+    2.1,
+    "gust",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "step",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the herd",
+   "sillyMoment": "The foal gallops in at full speed, tangles its own legs and sits down hard. A pause. It starts eating grass, as if that had been the plan. Then the ground begins to hum. The rumble of the coming herd shakes the badge level.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "channel-islands",
+  "number": 40,
+  "name": "Channel Islands",
+  "region": "California",
+  "plate": [
+   "CHANNEL",
+   "ISLANDS"
+  ],
+  "plateLine": "NATIONAL PARK · № 40",
+  "message": "You did not see a fox. The fox insists.",
+  "tier": "standard",
+  "rig": "rise",
+  "quiet": false,
+  "palette": {
+   "sky": "#F6E0A0",
+   "light": "#FFF7E3",
+   "mid": "#3C8DAA",
+   "deep": "#1D3345",
+   "pop": "#F0C419"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "surf",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "scrape",
+    0.22
+   ],
+   [
+    1.82,
+    "scrape",
+    0.22
+   ],
+   [
+    2.38,
+    "scrape",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the flowers",
+   "sillyMoment": "The fox trots in, sees us, and hides behind a flower stalk about as wide as its tail. Everything else shows. A pause. The stalk leans, tips and falls over. That lands the badge. The fox does not move. It is still hiding.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "biscayne",
+  "number": 41,
+  "name": "Biscayne",
+  "region": "South Florida & Caribbean",
+  "plate": [
+   "BISCAYNE"
+  ],
+  "plateLine": "NATIONAL PARK · № 41",
+  "message": "Most of this park is wet. Dive in.",
+  "tier": "standard",
+  "rig": "drift",
+  "quiet": false,
+  "palette": {
+   "sky": "#7FD6D3",
+   "light": "#FCFBEA",
+   "mid": "#1FA5B5",
+   "deep": "#0F3B52",
+   "pop": "#FF7F6A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "fish",
+    "count": 14,
+    "color": "#FF7F6A"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "leaf",
+    "count": 10,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "gust",
+    0.22
+   ],
+   [
+    2.1,
+    "gust",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the reef",
+   "sillyMoment": "A manatee drifts in from the left. It keeps drifting. It drifts all the way across, extremely slowly, and boops the side of the frame with its nose. That lands the badge. It thinks about this. It drifts back.",
+   "sillySound": "knock"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "gates-of-the-arctic",
+  "number": 42,
+  "name": "Gates of the Arctic",
+  "region": "Alaska",
+  "plate": [
+   "GATES OF",
+   "THE ARCTIC"
+  ],
+  "plateLine": "NATIONAL PARK · № 42",
+  "message": "No trails. No roads. You found it anyway.",
+  "tier": "standard",
+  "rig": "unfold",
+  "quiet": false,
+  "palette": {
+   "sky": "#1F4A4E",
+   "light": "#D8E8E4",
+   "mid": "#5E8C8A",
+   "deep": "#101C26",
+   "pop": "#B7E36B"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#B7E36B"
+   },
+   {
+    "shape": "star",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "strip",
+    "count": 10,
+    "color": "#D8E8E4"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "night",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the aurora",
+   "sillyMoment": "The hiker unfolds a map. And unfolds it. It's now bigger than they are, and completely blank. They turn it the other way up. Still blank. They fold it with a snap, and that lands the badge.",
+   "sillySound": "paper"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "glacier-bay",
+  "number": 43,
+  "name": "Glacier Bay",
+  "region": "Alaska",
+  "plate": [
+   "GLACIER BAY"
+  ],
+  "plateLine": "NATIONAL PARK · № 43",
+  "message": "Deep water, old ice, excellent company.",
+  "tier": "complex",
+  "rig": "freeze",
+  "quiet": false,
+  "palette": {
+   "sky": "#A4CCE0",
+   "light": "#F2FAFA",
+   "mid": "#4F8FB0",
+   "deep": "#12324A",
+   "pop": "#F08A4B"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "drop",
+    "count": 14,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 10,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.59,
+    "tick",
+    0.22
+   ],
+   [
+    1.93,
+    "tick",
+    0.22
+   ],
+   [
+    2.27,
+    "tick",
+    0.22
+   ],
+   [
+    2.61,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the whale",
+   "sillyMoment": "A seal floats across on a small floe, chin up, very grand. The frame is getting close. The seal sees it and leans away without changing its expression. It leans further. The floe bumps the trim and lands the badge. The seal was never worried.",
+   "sillySound": "knock"
+  },
+  "review": {
+   "cultural": "needs-cultural-review",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "katmai",
+  "number": 44,
+  "name": "Katmai",
+  "region": "Alaska",
+  "plate": [
+   "KATMAI"
+  ],
+  "plateLine": "NATIONAL PARK · № 44",
+  "message": "The bears saved you a spot. At a distance.",
+  "tier": "complex",
+  "rig": "pour",
+  "quiet": false,
+  "palette": {
+   "sky": "#C9B98C",
+   "light": "#F7EBD3",
+   "mid": "#6D8B74",
+   "deep": "#2B2A26",
+   "pop": "#E2543B"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "drop",
+    "count": 14,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "puff",
+    "count": 10,
+    "color": "#F7EBD3"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "splash",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the salmon run",
+   "sillyMoment": "A salmon leaps. The bear opens its mouth, perfectly placed. The salmon sails straight past its nose and smacks into the side of the frame, which lands the badge. The bear's mouth is still open.",
+   "sillySound": "splash"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "kenai-fjords",
+  "number": 45,
+  "name": "Kenai Fjords",
+  "region": "Alaska",
+  "plate": [
+   "KENAI FJORDS"
+  ],
+  "plateLine": "NATIONAL PARK · № 45",
+  "message": "Sea, ice, puffin. A complete set.",
+  "tier": "standard",
+  "rig": "freeze",
+  "quiet": false,
+  "palette": {
+   "sky": "#86958C",
+   "light": "#F5F3E7",
+   "mid": "#5C9A9E",
+   "deep": "#17363C",
+   "pop": "#F28C28"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "feather",
+    "count": 14,
+    "color": "#F28C28"
+   },
+   {
+    "shape": "drop",
+    "count": 14,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "chip",
+    "count": 10,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "surf",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.59,
+    "tick",
+    0.22
+   ],
+   [
+    1.93,
+    "tick",
+    0.22
+   ],
+   [
+    2.27,
+    "tick",
+    0.22
+   ],
+   [
+    2.61,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the ice",
+   "sillyMoment": "A puffin comes in far too fast, feet out. It lands, skids the whole length of the rock with both feet braking, and stops with its toes over the edge. That lands the badge. It tucks in its wings as though that's how it's always done.",
+   "sillySound": "scrape"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "kobuk-valley",
+  "number": 46,
+  "name": "Kobuk Valley",
+  "region": "Alaska",
+  "plate": [
+   "KOBUK VALLEY"
+  ],
+  "plateLine": "NATIONAL PARK · № 46",
+  "message": "Sand dunes. In the Arctic. We checked twice.",
+  "tier": "standard",
+  "rig": "drift",
+  "quiet": false,
+  "palette": {
+   "sky": "#DE94A6",
+   "light": "#FFF6DF",
+   "mid": "#C9954C",
+   "deep": "#3A2E27",
+   "pop": "#4FA0B5"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "spark",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "strip",
+    "count": 10,
+    "color": "#FFF6DF"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "gust",
+    0.22
+   ],
+   [
+    2.1,
+    "gust",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the shadows",
+   "sillyMoment": "The line stops. The last caribou is looking the wrong way. It walks into the one in front, which steps into the next, which steps into the next, all the way up the line. The leader takes one step, and that lands the badge. Everybody looks at the last one.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "lake-clark",
+  "number": 47,
+  "name": "Lake Clark",
+  "region": "Alaska",
+  "plate": [
+   "LAKE CLARK"
+  ],
+  "plateLine": "NATIONAL PARK · № 47",
+  "message": "Arrived by air, water, or stubbornness.",
+  "tier": "standard",
+  "rig": "unfold",
+  "quiet": false,
+  "palette": {
+   "sky": "#F6EBD6",
+   "light": "#FBF6E6",
+   "mid": "#3F8F8B",
+   "deep": "#1C2F33",
+   "pop": "#D4502F"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#D4502F"
+   },
+   {
+    "shape": "strip",
+    "count": 14,
+    "color": "#3F8F8B"
+   },
+   {
+    "shape": "petal",
+    "count": 10,
+    "color": "#FBF6E6"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the lake",
+   "sillyMoment": "A loon lands on the end of one float. The plane tips. The loon looks straight ahead. The plane tips more. The loon moves one careful step inward. The plane rocks back level and lands the badge. The loon was never there.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "wrangell-st-elias",
+  "number": 48,
+  "name": "Wrangell–St. Elias",
+  "region": "Alaska",
+  "plate": [
+   "WRANGELL–",
+   "ST. ELIAS"
+  ],
+  "plateLine": "NATIONAL PARK · № 48",
+  "message": "Biggest park of them all. You are very small. Well done.",
+  "tier": "complex",
+  "rig": "stack",
+  "quiet": false,
+  "palette": {
+   "sky": "#8E9FCE",
+   "light": "#F7F4EC",
+   "mid": "#6B7FA3",
+   "deep": "#222B3D",
+   "pop": "#D8452F"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "puff",
+    "count": 14,
+    "color": "#f4eedd"
+   },
+   {
+    "shape": "strip",
+    "count": 10,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "knock",
+    0.22
+   ],
+   [
+    1.49,
+    "knock",
+    0.22
+   ],
+   [
+    1.74,
+    "knock",
+    0.22
+   ],
+   [
+    1.98,
+    "knock",
+    0.22
+   ],
+   [
+    2.22,
+    "knock",
+    0.22
+   ],
+   [
+    2.46,
+    "knock",
+    0.22
+   ],
+   [
+    2.71,
+    "knock",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "scrape",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the mill",
+   "sillyMoment": "One more mountain rises at the back. There's no space. It leans left. No. It leans right. No. The whole range shuffles over a little, grumbling. It sits down, and that lands the badge.",
+   "sillySound": "creak"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "great-basin",
+  "number": 49,
+  "name": "Great Basin",
+  "region": "Rockies & Great Basin",
+  "plate": [
+   "GREAT BASIN"
+  ],
+  "plateLine": "NATIONAL PARK · № 49",
+  "message": "That tree is older than nearly everything.",
+  "tier": "standard",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#2F3566",
+   "light": "#F5E8C8",
+   "mid": "#A8703F",
+   "deep": "#17142B",
+   "pop": "#EBC25A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "star",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#a9774a"
+   },
+   {
+    "shape": "chip",
+    "count": 10,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the Milky Way",
+   "sillyMoment": "A shooting star crosses. Nothing. A long pause. With a deep creak, the old tree slowly turns to look at where it was. The weight of that turn swings the badge level.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "american-samoa",
+  "number": 50,
+  "name": "National Park of American Samoa",
+  "region": "Pacific Islands",
+  "plate": [
+   "AMERICAN",
+   "SAMOA"
+  ],
+  "plateLine": "NATIONAL PARK · № 50",
+  "message": "South of the equator, and worth every mile.",
+  "tier": "complex",
+  "rig": "grow",
+  "quiet": false,
+  "palette": {
+   "sky": "#DDE6B0",
+   "light": "#FFF4DA",
+   "mid": "#2FA39A",
+   "deep": "#103B3F",
+   "pop": "#E85D75"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#E85D75"
+   },
+   {
+    "shape": "fish",
+    "count": 14,
+    "color": "#2FA39A"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "rain",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "flutter",
+    0.22
+   ],
+   [
+    1.82,
+    "flutter",
+    0.22
+   ],
+   [
+    2.38,
+    "flutter",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "eyebrow": "NATIONAL PARK OF",
+  "plan": {
+   "missing": "the reef",
+   "sillyMoment": "Warm rain begins. The flying fox folds its wings around itself like an umbrella. Perfect. One drop goes down its neck. It opens one eye. Another drop. It shakes itself all over, from its feet to its ears, and that lands the badge. It folds up again.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "needs-cultural-review",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "dry-tortugas",
+  "number": 51,
+  "name": "Dry Tortugas",
+  "region": "South Florida & Caribbean",
+  "plate": [
+   "DRY TORTUGAS"
+  ],
+  "plateLine": "NATIONAL PARK · № 51",
+  "message": "Seventy miles out. Worth the boat.",
+  "tier": "standard",
+  "rig": "stack",
+  "quiet": false,
+  "palette": {
+   "sky": "#58B4DE",
+   "light": "#FFF7E2",
+   "mid": "#D07B5A",
+   "deep": "#16405B",
+   "pop": "#F4D35E"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "strip",
+    "count": 14,
+    "color": "#F4D35E"
+   },
+   {
+    "shape": "spark",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "strip",
+    "count": 10,
+    "color": "#FFF7E2"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "surf",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "knock",
+    0.22
+   ],
+   [
+    1.49,
+    "knock",
+    0.22
+   ],
+   [
+    1.74,
+    "knock",
+    0.22
+   ],
+   [
+    1.98,
+    "knock",
+    0.22
+   ],
+   [
+    2.22,
+    "knock",
+    0.22
+   ],
+   [
+    2.46,
+    "knock",
+    0.22
+   ],
+   [
+    2.71,
+    "knock",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the shallows",
+   "sillyMoment": "A traveller climbs down from the seaplane with an enormous suitcase and drags it up the beach. They stop to rest. A turtle swims past. They drag it again. The turtle, on its way back, passes them again. They put the suitcase down for good, and that lands the badge.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "saguaro",
+  "number": 52,
+  "name": "Saguaro",
+  "region": "Desert Southwest",
+  "plate": [
+   "SAGUARO"
+  ],
+  "plateLine": "NATIONAL PARK · № 52",
+  "message": "Arms take 50 years. You were just in time.",
+  "tier": "simple",
+  "rig": "grow",
+  "quiet": false,
+  "palette": {
+   "sky": "#D9587A",
+   "light": "#FFF0CF",
+   "mid": "#5E8C4A",
+   "deep": "#2C2333",
+   "pop": "#F5A83C"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#5E8C4A"
+   },
+   {
+    "shape": "star",
+    "count": 10,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "night",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "flutter",
+    0.22
+   ],
+   [
+    1.82,
+    "flutter",
+    0.22
+   ],
+   [
+    2.38,
+    "flutter",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "plop",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the arms",
+   "sillyMoment": "A woodpecker pops out of the upper hole, looks left, looks right, frowns and ducks back in. A pause. It pops out of the lower hole, correctly this time, and that lands the badge.",
+   "sillySound": "chirp"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "death-valley",
+  "number": 53,
+  "name": "Death Valley",
+  "region": "California",
+  "plate": [
+   "DEATH VALLEY"
+  ],
+  "plateLine": "NATIONAL PARK · № 53",
+  "message": "Lowest, hottest, driest. You brought water, right?",
+  "tier": "simple",
+  "rig": "drift",
+  "quiet": false,
+  "palette": {
+   "sky": "#C3DCE2",
+   "light": "#FFF9EC",
+   "mid": "#DDB27C",
+   "deep": "#47301F",
+   "pop": "#A97BD0"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "glint",
+    "count": 10,
+    "color": "#fff0c4"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "gust",
+    0.22
+   ],
+   [
+    2.1,
+    "gust",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the trails",
+   "sillyMoment": "Cloud shadow passes and the stone slides forward an inch. The sun comes out. It stops dead. Shadow: it slides. Sun: it stops, looking like a stone. It creeps once more, touches the trim, and lands the badge.",
+   "sillySound": "scrape"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "not-yet-reviewed"
+  }
+ },
+ {
+  "slug": "joshua-tree",
+  "number": 54,
+  "name": "Joshua Tree",
+  "region": "California",
+  "plate": [
+   "JOSHUA TREE"
+  ],
+  "plateLine": "NATIONAL PARK · № 54",
+  "message": "The trees were waving first.",
+  "tier": "simple",
+  "rig": "stack",
+  "quiet": false,
+  "palette": {
+   "sky": "#F08F78",
+   "light": "#FFEFD9",
+   "mid": "#C98A5E",
+   "deep": "#33283A",
+   "pop": "#5FA777"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "star",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "chip",
+    "count": 10,
+    "color": "#FFEFD9"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "knock",
+    0.22
+   ],
+   [
+    1.49,
+    "knock",
+    0.22
+   ],
+   [
+    1.74,
+    "knock",
+    0.22
+   ],
+   [
+    1.98,
+    "knock",
+    0.22
+   ],
+   [
+    2.22,
+    "knock",
+    0.22
+   ],
+   [
+    2.46,
+    "knock",
+    0.22
+   ],
+   [
+    2.71,
+    "knock",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the blossom",
+   "sillyMoment": "Both trees hold a pose. It isn't right. They swap arms: left up, right down. Still not right. The small one tries both arms up. The big one slowly lowers one arm. Perfect. That lands the badge.",
+   "sillySound": "creak"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "black-canyon-of-the-gunnison",
+  "number": 55,
+  "name": "Black Canyon of the Gunnison",
+  "region": "Rockies & Great Basin",
+  "plate": [
+   "BLACK CANYON",
+   "OF THE GUNNISON"
+  ],
+  "plateLine": "NATIONAL PARK · № 55",
+  "message": "Deep, dark, narrow. You looked anyway.",
+  "tier": "standard",
+  "rig": "carve",
+  "quiet": false,
+  "palette": {
+   "sky": "#C5D3D8",
+   "light": "#F0E4CC",
+   "mid": "#474B59",
+   "deep": "#13151C",
+   "pop": "#E8879C"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#cf8fb0"
+   },
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#8d7a72"
+   },
+   {
+    "shape": "glint",
+    "count": 10,
+    "color": "#fff0c4"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "tick",
+    0.22
+   ],
+   [
+    1.53,
+    "tick",
+    0.22
+   ],
+   [
+    1.82,
+    "tick",
+    0.22
+   ],
+   [
+    2.1,
+    "tick",
+    0.22
+   ],
+   [
+    2.38,
+    "tick",
+    0.22
+   ],
+   [
+    2.67,
+    "tick",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the pink veins",
+   "sillyMoment": "A sunbeam slides down the wall and reaches the falcon. It spreads both wings to enjoy it. The sunbeam leaves. The falcon stays there, wings open, in the dark. Then it folds them and shuffles sideways after the light. Its third step lands the badge.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "cuyahoga-valley",
+  "number": 56,
+  "name": "Cuyahoga Valley",
+  "region": "Plains & Great Lakes",
+  "plate": [
+   "CUYAHOGA",
+   "VALLEY"
+  ],
+  "plateLine": "NATIONAL PARK · № 56",
+  "message": "The river came back. So did the herons.",
+  "tier": "standard",
+  "rig": "stitch",
+  "quiet": false,
+  "palette": {
+   "sky": "#BFD8AE",
+   "light": "#FBF5DE",
+   "mid": "#5F9355",
+   "deep": "#2C3527",
+   "pop": "#DB5A3A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "leaf",
+    "count": 14,
+    "color": "#DB5A3A"
+   },
+   {
+    "shape": "strip",
+    "count": 14,
+    "color": "#5F9355"
+   },
+   {
+    "shape": "ribbon",
+    "count": 10,
+    "color": "#5c86c4"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "splash",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the river",
+   "sillyMoment": "A heron walks up to the bridge with a stick far wider than the opening. Clack. It steps back and tries again. Clack. It thinks for a long moment, then turns its head sideways. The stick slides through with a click, and that lands the badge.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "congaree",
+  "number": 57,
+  "name": "Congaree",
+  "region": "Appalachia & the East",
+  "plate": [
+   "CONGAREE"
+  ],
+  "plateLine": "NATIONAL PARK · № 57",
+  "message": "The swamp turned the lights on for you.",
+  "tier": "standard",
+  "rig": "grow",
+  "quiet": false,
+  "palette": {
+   "sky": "#344634",
+   "light": "#F0EBCB",
+   "mid": "#7A7F4C",
+   "deep": "#141B14",
+   "pop": "#F5D547"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "spark",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "leaf",
+    "count": 10,
+    "color": "#F0EBCB"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "night",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "flutter",
+    0.22
+   ],
+   [
+    1.82,
+    "flutter",
+    0.22
+   ],
+   [
+    2.38,
+    "flutter",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the lights",
+   "sillyMoment": "Dozens of fireflies blink together. Dark. Together. Dark. Together. Dark. One blinks, alone. Even the owl turns to look at it. A pause. It blinks once more, very small, and that lands the badge.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "great-sand-dunes",
+  "number": 58,
+  "name": "Great Sand Dunes",
+  "region": "Rockies & Great Basin",
+  "plate": [
+   "GREAT",
+   "SAND DUNES"
+  ],
+  "plateLine": "NATIONAL PARK · № 58",
+  "message": "There is sand in your shoes until spring.",
+  "tier": "standard",
+  "rig": "drift",
+  "quiet": false,
+  "palette": {
+   "sky": "#F0DDB0",
+   "light": "#FFF4DC",
+   "mid": "#D1913F",
+   "deep": "#46305A",
+   "pop": "#5BA79C"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "spark",
+    "count": 14,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#D1913F"
+   },
+   {
+    "shape": "ribbon",
+    "count": 10,
+    "color": "#FFF4DC"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "gust",
+    0.22
+   ],
+   [
+    2.1,
+    "gust",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the creek",
+   "sillyMoment": "The sledder sets off with great style, slides a very short way and stops with a puff. The kangaroo rat watches. Then it clears half the picture in a single leap. Its landing lands the badge.",
+   "sillySound": "step"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "pinnacles",
+  "number": 59,
+  "name": "Pinnacles",
+  "region": "California",
+  "plate": [
+   "PINNACLES"
+  ],
+  "plateLine": "NATIONAL PARK · № 59",
+  "message": "Nine and a half feet of wing says hello.",
+  "tier": "standard",
+  "rig": "stack",
+  "quiet": false,
+  "palette": {
+   "sky": "#D8A393",
+   "light": "#FFF5E1",
+   "mid": "#B5653F",
+   "deep": "#30261F",
+   "pop": "#4A86A8"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "feather",
+    "count": 14,
+    "color": "#8d7a72"
+   },
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#B5653F"
+   },
+   {
+    "shape": "petal",
+    "count": 10,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "knock",
+    0.22
+   ],
+   [
+    1.49,
+    "knock",
+    0.22
+   ],
+   [
+    1.74,
+    "knock",
+    0.22
+   ],
+   [
+    1.98,
+    "knock",
+    0.22
+   ],
+   [
+    2.22,
+    "knock",
+    0.22
+   ],
+   [
+    2.46,
+    "knock",
+    0.22
+   ],
+   [
+    2.71,
+    "knock",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "whoosh",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the wings",
+   "sillyMoment": "A jay lands on the condor's spire and shouts at it. The condor edges over. The jay hops closer and shouts again. The condor edges over again, to the very end. One last grumpy shuffle lands the badge. The jay has the whole spire.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "gateway-arch",
+  "number": 60,
+  "name": "Gateway Arch",
+  "region": "Plains & Great Lakes",
+  "plate": [
+   "GATEWAY ARCH"
+  ],
+  "plateLine": "NATIONAL PARK · № 60",
+  "message": "Two halves, one perfect meeting. Nicely timed.",
+  "tier": "standard",
+  "rig": "rise",
+  "quiet": false,
+  "palette": {
+   "sky": "#F2A79B",
+   "light": "#FFF7EC",
+   "mid": "#9FB1BF",
+   "deep": "#26344A",
+   "pop": "#E8596C"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "glint",
+    "count": 14,
+    "color": "#fff0c4"
+   },
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#9FB1BF"
+   },
+   {
+    "shape": "strip",
+    "count": 10,
+    "color": "#e0a63a"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "scrape",
+    0.22
+   ],
+   [
+    1.82,
+    "scrape",
+    0.22
+   ],
+   [
+    2.38,
+    "scrape",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "chime",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the shine",
+   "sillyMoment": "The two halves reach the top and miss each other by an inch. They stop. The left one shuffles right. The right one shuffles left. They miss again. Both hold very still. One small nudge. Click. That lands the badge.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "indiana-dunes",
+  "number": 61,
+  "name": "Indiana Dunes",
+  "region": "Plains & Great Lakes",
+  "plate": [
+   "INDIANA DUNES"
+  ],
+  "plateLine": "NATIONAL PARK · № 61",
+  "message": "An ocean without the salt.",
+  "tier": "simple",
+  "rig": "drift",
+  "quiet": false,
+  "palette": {
+   "sky": "#FBE3AE",
+   "light": "#FFF6DC",
+   "mid": "#E3B56A",
+   "deep": "#2F4250",
+   "pop": "#5DA5B8"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "needle",
+    "count": 14,
+    "color": "#5f8f5c"
+   },
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#d4482f"
+   },
+   {
+    "shape": "spark",
+    "count": 10,
+    "color": "#e2b655"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "surf",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "gust",
+    0.22
+   ],
+   [
+    2.1,
+    "gust",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the city",
+   "sillyMoment": "One crane leaps, wings out, and dances. The other stares. The first stops, embarrassed. Now the second one starts. The first starts again. The second stops. A pause. They both jump at once, and that lands the badge.",
+   "sillySound": "flutter"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "white-sands",
+  "number": 62,
+  "name": "White Sands",
+  "region": "Desert Southwest",
+  "plate": [
+   "WHITE SANDS"
+  ],
+  "plateLine": "NATIONAL PARK · № 62",
+  "message": "Not snow. Don't put it in your drink.",
+  "tier": "simple",
+  "rig": "drift",
+  "quiet": false,
+  "palette": {
+   "sky": "#BFA6DC",
+   "light": "#FFFDF6",
+   "mid": "#DCD3E6",
+   "deep": "#3D3557",
+   "pop": "#F2A65A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#efe6cf"
+   },
+   {
+    "shape": "ribbon",
+    "count": 14,
+    "color": "#cf8fb0"
+   },
+   {
+    "shape": "chip",
+    "count": 10,
+    "color": "#FFFDF6"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "gust",
+    0.22
+   ],
+   [
+    2.1,
+    "gust",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the moon",
+   "sillyMoment": "Nothing moves for a long time. The empty dune blinks. That blink is enough. It lands the badge. The lizard, now noticed, shuts its eye again.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "new-river-gorge",
+  "number": 63,
+  "name": "New River Gorge",
+  "region": "Appalachia & the East",
+  "plate": [
+   "NEW RIVER",
+   "GORGE"
+  ],
+  "plateLine": "NATIONAL PARK · № 63",
+  "message": "The New River is ancient. It's a whole thing.",
+  "tier": "standard",
+  "rig": "stitch",
+  "quiet": false,
+  "palette": {
+   "sky": "#E3E6D2",
+   "light": "#F9F5E3",
+   "mid": "#4C8A5C",
+   "deep": "#24332F",
+   "pop": "#D9633A"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "stone",
+    "count": 14,
+    "color": "#D9633A"
+   },
+   {
+    "shape": "petal",
+    "count": 14,
+    "color": "#4C8A5C"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "water",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "paper",
+    0.22
+   ],
+   [
+    1.68,
+    "paper",
+    0.22
+   ],
+   [
+    2.1,
+    "paper",
+    0.22
+   ],
+   [
+    2.52,
+    "paper",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "gust",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the drop",
+   "sillyMoment": "The raft hits a wave. It flies up. In the air, all six paddlers calmly swap seats. The raft smacks down on the water and lands the badge. Everyone paddles on as though that's the system.",
+   "sillySound": "splash"
+  },
+  "review": {
+   "cultural": "follow-storyboard-flag",
+   "fact": "open-items"
+  }
+ },
+ {
+  "slug": "chiricahua",
+  "number": 64,
+  "name": "Chiricahua",
+  "region": "Desert Southwest",
+  "plate": [
+   "CHIRICAHUA"
+  ],
+  "plateLine": "NATIONAL PARK · № 64",
+  "message": "Every rock held still for you. Barely.",
+  "tier": "standard",
+  "rig": "stack",
+  "quiet": false,
+  "palette": {
+   "sky": "#EDC65A",
+   "light": "#FFF7E0",
+   "mid": "#8E9B6B",
+   "deep": "#34302B",
+   "pop": "#DE5F62"
+  },
+  "scene": "still",
+  "kit": [
+   {
+    "shape": "chip",
+    "count": 14,
+    "color": "#DE5F62"
+   },
+   {
+    "shape": "feather",
+    "count": 14,
+    "color": "#8E9B6B"
+   },
+   {
+    "shape": "drop",
+    "count": 10,
+    "color": "#7fb9cf"
+   },
+   {
+    "shape": "star",
+    "count": 6,
+    "color": "#e2b655"
+   }
+  ],
+  "keepsake": 0,
+  "bed": "wind",
+  "sounds": [
+   [
+    0.95,
+    "paper",
+    0.5
+   ],
+   [
+    1.25,
+    "knock",
+    0.22
+   ],
+   [
+    1.49,
+    "knock",
+    0.22
+   ],
+   [
+    1.74,
+    "knock",
+    0.22
+   ],
+   [
+    1.98,
+    "knock",
+    0.22
+   ],
+   [
+    2.22,
+    "knock",
+    0.22
+   ],
+   [
+    2.46,
+    "knock",
+    0.22
+   ],
+   [
+    2.71,
+    "knock",
+    0.22
+   ],
+   [
+    3.5,
+    "knock",
+    0.5
+   ],
+   [
+    3.75,
+    "knock",
+    0.4
+   ],
+   [
+    3.9,
+    "knock",
+    0.4
+   ],
+   [
+    4.17,
+    "knock",
+    0.75
+   ],
+   [
+    5.15,
+    "creak",
+    0.3
+   ],
+   [
+    6.64,
+    "thunk",
+    1
+   ],
+   [
+    6.9,
+    "chime",
+    0.22
+   ],
+   [
+    7.1,
+    "flutter",
+    0.4
+   ]
+  ],
+  "plan": {
+   "missing": "the trogon",
+   "sillyMoment": "A coati strolls along the column tops with its tail straight up. Behind it, every balanced rock starts to rock. It stops. It turns to look. They all stop. The smallest one settles last, and that lands the badge.",
+   "sillySound": "tick"
+  },
+  "review": {
+   "cultural": "needs-cultural-review",
+   "fact": "not-yet-reviewed"
+  }
+ }
+]

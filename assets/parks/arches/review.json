@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: Do not copy the license-plate view of Delicate Arch; draw an invented arch. Nobody stands on or under it. Ute, Paiute and other tribal connections, to check; no rock art."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "carve",
+    "seconds": 7.6,
+    "awaitingCulturalReview": false
+  }
 }

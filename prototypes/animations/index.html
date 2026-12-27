@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>NPHopper ceremonies</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Bevan;src:url(shared/bevan.woff2)}@font-face{font-family:Bitter;font-weight:500;src:url(shared/bitter-500.woff2)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#14231f;color:#f4e7c8;font:500 16px/1.5 Bitter,Georgia,serif}main{display:grid;justify-content:center}
+#stage{display:block;width:100vw;height:100svh;border:0;padding:0;background:#1a0b05;cursor:pointer;touch-action:manipulation}canvas{display:block;width:100%;height:100%}
+aside{padding:24px 20px 40px;max-width:420px}h1{font:400 28px/1.1 Bevan,serif;margin:0 0 8px}p{margin:0 0 16px}.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.row button,select{min-height:44px;padding:8px 16px;border:2px solid #c9973b;border-radius:6px;background:#14231f;color:inherit;font:inherit;cursor:pointer}select{width:100%;margin:0 0 18px}.row button[aria-pressed=true],#play{background:#c9973b;color:#2b2118}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0ce7f;outline-offset:3px}label{display:block}input{width:100%;height:44px;accent-color:#c9973b}
+@media(min-width:760px){main{grid-template-columns:auto minmax(0,360px);gap:40px;align-items:center;min-height:100vh}#stage{height:min(844px,96vh);width:auto;aspect-ratio:390/844;border-radius:28px;overflow:hidden}aside{padding:0 20px 0 0}}
+</style></head><body><main><button id="stage" aria-label="Badge ceremony. Tap to unveil or replay."><canvas id="c"></canvas></button>
+<aside><h1>Ceremonies</h1><label for="park">Park</label><select id="park"></select><p id="info"></p>
+<div class="row"><button id="play">Play</button><button id="slow" aria-pressed="false">Half speed</button><button id="snd" aria-pressed="true">Sound</button><button id="calm" aria-pressed="false">Reduced motion</button></div>
+<label for="t">Step through: <output id="o">0.0 s</output></label><input id="t" type="range" min="0" step="0.01" value="0"><p id="say" aria-live="polite"></p></aside></main>
+<script type="module">
+import{createCeremony}from'./player/ceremony.js';
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),parks=await(await fetch('parks.json')).json();
+let c,slow=false,snd=true,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const word={ceremony:'Has its own story.','still-only':'First pass: builds from the still. Its silly moment needs layered art.','missing-art':'Waiting for artwork.'};
+$('park').append(...parks.map(p=>new Option(`${String(p.number).padStart(2,'0')}  ${p.name}`,p.slug)));
+const bar=()=>{$('t').max=c.duration;$('t').value=c.time;$('o').textContent=c.time.toFixed(1)+' s'};
+async function open(slug){window.ready=false;c?.destroy();const park=parks.find(p=>p.slug===slug)||parks[0];$('park').value=park.slug;$('say').textContent='';
+ c=window.ceremony=await createCeremony($('c'),{park,still:q.get('still'),sound:snd,reducedMotion:calm,onDone:()=>{$('play').textContent='Play again';$('say').textContent=`${park.name}, badge ${park.number}, added to your wall. ${park.message}`}});
+ $('info').textContent=word[c.status]+(park.review.cultural==='needs-cultural-review'?' Awaiting cultural review.':'');$('calm').setAttribute('aria-pressed',calm);bar();window.ready=true}
+const loop=()=>{bar();if(c.running)requestAnimationFrame(loop)},play=()=>{$('say').textContent='';if(c.play())requestAnimationFrame(loop)};
+$('stage').onclick=$('play').onclick=play;$('park').onchange=e=>{history.replaceState(0,'','?park='+e.target.value);open(e.target.value)};
+$('slow').onclick=e=>{slow=!slow;c.set({speed:slow?.5:1});e.target.setAttribute('aria-pressed',slow)};$('snd').onclick=e=>{snd=!snd;c.set({sound:snd});e.target.setAttribute('aria-pressed',snd)};
+$('calm').onclick=e=>{calm=!calm;c.set({reducedMotion:calm});e.target.setAttribute('aria-pressed',calm);bar()};$('t').oninput=e=>{c.seek(+e.target.value);bar()};
+addEventListener('resize',()=>c.resize());open(q.get('park')||'yellowstone');
+</script></body></html>

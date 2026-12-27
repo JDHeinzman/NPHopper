@@ -8,5 +8,24 @@
   "imagePath": "assets/parks/yellowstone/source/approved-still.png",
   "notes": [
     "Exact copy of the human-approved reference image."
-  ]
+  ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 1.0,
+    "frameOffset": [
+      0,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
+  "animation": {
+    "status": "motion-approved, rough art",
+    "buildStyle": "pour",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }

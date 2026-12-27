@@ -10,5 +10,11 @@
     "Storyboard: docs/storyboards/colorado-plateau.md",
     "Storyboard flag: The hoodoos stay rocks. Paiute tradition holds that they are the Legend People, turned to stone by Coyote. No faces, no crowd or people jokes, no movement by the spires, and do not retell the story. Our first idea broke this rule and has been replaced. The pygmy nuthatch in winter is to check.",
     "Changed from the storyboard for this pass: Check closely for accidental faces or figures in the spires."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "drip",
+    "seconds": 8.6,
+    "awaitingCulturalReview": true
+  }
 }

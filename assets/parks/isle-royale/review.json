@@ -9,5 +9,11 @@
   "notes": [
     "Storyboard: docs/storyboards/plains-great-lakes.md",
     "Storyboard flag: Wolves have recovered while moose numbers have fallen sharply (2026 survey), so keep them far apart, print no population figures and make no hunting jokes. Ojibwe homeland, known as Minong, to check. No collecting of greenstones."
-  ]
+  ],
+  "animation": {
+    "status": "blocked: still not in repository",
+    "buildStyle": "rise",
+    "seconds": 8.6,
+    "awaitingCulturalReview": false
+  }
 }
