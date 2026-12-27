@@ -124,8 +124,9 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-019 | The badge fills roughly two-thirds of a standard phone screen. The unlock message appears beneath it after lock-in and never shrinks it | LOCKED by the human |
 | D-020 | Yellowstone story and timing approved for the rough prototype, with a 0.40 s bison look. Artwork and bison motion are not yet production-ready | LOCKED by the human |
 | D-022 | The Yellowstone water bead is removed because it read as a bubble. The only early hint is a thin wisp of steam attached to the vent | LOCKED by the human |
-| D-023 | One frame outline for all 64 parks, exactly as approved for Yellowstone. Only the carved ornament and sprigs change. Would replace the nine crest shapes in D-003 | PROPOSED |
-| D-024 | Every park holds back one feature that completes the badge after the landing. Storyboards live in `storyboards/`, in regional batches | PROPOSED |
+| D-026 | All 64 parks are storyboarded. The next step for each is one finished still; no animation until the human asks | LOCKED by the human |
+| D-023 | One frame outline for all 64 parks, exactly as approved for Yellowstone. Only the carved ornament and sprigs change. Replaces the nine crest shapes in D-003 | LOCKED by the human |
+| D-024 | Every park holds back one feature that completes the badge after the landing. Storyboards live in `storyboards/`, in regional batches | LOCKED by the human |
 | D-025 | Claude storyboards, Codex makes production prompts and assets, Antigravity batch-tests | LOCKED by the human |
 | D-021 | Yellowstone motion is final. Ready for Codex to reproduce with final artwork and sound, following `yellowstone-codex-handoff.md`. Nothing may float free above the vent before the eruption. Replaces the motion part of D-020 | LOCKED by the human |
 
@@ -140,7 +141,7 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 
 ## 3. Visual identity
 
-> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. It will be rewritten once the Yellowstone motion is approved.
+> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. **The nine crest shapes, emblem medallion, region inlay and number boss described here are retired** (D-013, D-023). Per-park direction is in `storyboards/`.
 
 ### Ingredients
 
@@ -194,7 +195,7 @@ Both are free under the SIL Open Font License, and self-hosted. No third typefac
 
 ## 4. Badge design system
 
-> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. It will be rewritten once the Yellowstone motion is approved.
+> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. **The nine crest shapes, emblem medallion, region inlay and number boss described here are retired** (D-013, D-023). Per-park direction is in `storyboards/`.
 
 ### Anatomy
 
@@ -308,7 +309,7 @@ Two parks that share both a crest and a rig must have clearly different Sky colo
 
 ## 11. Prototype recommendation: Yellowstone (№ 01)
 
-> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. It will be rewritten once the Yellowstone motion is approved.
+> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. **The nine crest shapes, emblem medallion, region inlay and number boss described here are retired** (D-013, D-023). Per-park direction is in `storyboards/`.
 
 ### Why this park
 

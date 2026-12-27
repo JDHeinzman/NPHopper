@@ -16,7 +16,7 @@ Read these in order before making anything:
 
 **Current step:** the Yellowstone motion is approved. Next, Codex makes the final artwork and sound: [`docs/yellowstone-codex-handoff.md`](docs/yellowstone-codex-handoff.md).
 
-**Also in progress:** storyboards for the other 63 parks, in regional batches: [`docs/storyboards/`](docs/storyboards/README.md). Batch 1 is ready for review.
+**Storyboards:** all 64 parks are written, in regional files: [`docs/storyboards/`](docs/storyboards/README.md). The first eight after Yellowstone are approved; the rest await review.
 
 For Yellowstone, see [`docs/yellowstone-storyboard.md`](docs/yellowstone-storyboard.md) and the [approved art](docs/reference/yellowstone-badge-approved.png).
 

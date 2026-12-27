@@ -2,7 +2,7 @@
 
 Batch 1. Six parks. Yellowstone has [its own storyboard](../yellowstone-storyboard.md). Shared rules, timing and the variety ledger are in [`README.md`](README.md).
 
-**Status:** for human review. Facts marked "to check" need a look at nps.gov before the park ships.
+**Status:** approved by the human for artwork. Facts marked "to check" need a look at nps.gov before the park ships.
 
 ---
 

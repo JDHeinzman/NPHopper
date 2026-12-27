@@ -4,6 +4,8 @@ Section 9 of the creative system: what files a park needs, how they are made and
 
 **Status:** v0.1, PROPOSED.
 
+> **Partly out of date.** All parks now share the approved Yellowstone frame, and only its carving changes (D-023). Ignore the nine crests, the emblem disc, the number boss and the 1600 × 2560 (5:8) size here; use the approved image's proportions, 1122 × 1402.
+
 ---
 
 ## 9. Asset-production rules
