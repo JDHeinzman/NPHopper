@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "rise",
     "seconds": 7.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The elk looks up at the tree. And up. And up. And sits down.",
+    "artToRepaint": "trees behind the elk antlers"
   }
 }

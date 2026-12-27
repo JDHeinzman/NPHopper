@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "drip",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The mud pot spits one fat blob straight at us. We all watch it slide down.",
+    "artToRepaint": "drawn mud blob and cloud"
   }
 }

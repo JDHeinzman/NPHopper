@@ -24,9 +24,13 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "first-pass, own scene",
+    "status": "first pass, inspected in stills",
     "buildStyle": "unfold",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The moose lifts its head out of the pond wearing a lily pad, and has not noticed.",
+    "changedFromStoryboard": "The antler lifts at the landing rather than touching the trim, because the moose stands well inside the picture.",
+    "artToRepaint": "pond behind the moose, lily pad"
   }
 }

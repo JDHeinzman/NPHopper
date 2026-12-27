@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "rise",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "Far away, a moose. Fog. A closer moose. Fog. A very close moose.",
+    "artToRepaint": "the fog is a plain drawn shape"
   }
 }

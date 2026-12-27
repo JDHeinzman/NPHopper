@@ -1,0 +1,77 @@
+{
+"joke": "A gold line maps the cave, gets carried away, runs off the edge, and creeps back.",
+"changed": "The line stops at the picture edge instead of running out over the wooden frame.",
+"built": 2.8,
+"layers": [
+{
+"id": "p0",
+"prop": "trail",
+"at": [
+285,
+560
+],
+"size": 440,
+"color": "#f2b445",
+"pivot": [
+285,
+560
+],
+"keys": [
+[
+6.8,
+{}
+],
+[
+7.1,
+{
+"a": 0
+}
+]
+],
+"from": 4.55,
+"until": 7.1
+}
+],
+"reveal": [
+{
+"style": "iris",
+"at": [
+560,
+560
+],
+"t": [
+7.0,
+7.65
+],
+"rx": 900,
+"ry": 700
+}
+],
+"sounds": [
+[
+4.6,
+"scrape",
+0.25
+],
+[
+4.95,
+"scrape",
+0.25
+],
+[
+5.3,
+"scrape",
+0.25
+],
+[
+5.62,
+"tick",
+0.4
+],
+[
+6.34,
+"tick",
+0.55
+]
+]
+}

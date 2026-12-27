@@ -24,9 +24,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "grow",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The log opens one eye. The spoonbill looks at the eye. The eye looks at the spoonbill. Nobody moves."
   }
 }

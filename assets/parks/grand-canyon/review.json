@@ -24,9 +24,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "carve",
     "seconds": 9.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The raven sends a pebble over the edge and leans out to listen. Nothing. It gives up. Clack."
   }
 }

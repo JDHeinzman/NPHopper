@@ -2,7 +2,7 @@
 
 A personal national park passport. Reach a park and its portrait builds itself in front of you, then hangs on your wall for good.
 
-**Status:** creative foundation plus a rough [Yellowstone animation](prototypes/yellowstone-rough/). There is no application code yet.
+**Status:** all 64 badges have stills and play in the passport app preview (`index.html`). Yellowstone's motion is approved; the other 63 animations are first passes. The approved rough prototype is kept in [`prototypes/yellowstone-rough/`](prototypes/yellowstone-rough/).
 
 ## Start here
 
@@ -16,7 +16,7 @@ Read these in order before making anything:
 
 **Current step:** the Yellowstone motion is approved. Next, Codex makes the final artwork and sound: [`docs/yellowstone-codex-handoff.md`](docs/yellowstone-codex-handoff.md).
 
-**Animation:** the shared ceremony player is built and Yellowstone runs in it. The other 63 wait for their stills to be added here: [status](docs/animation-status.md), [how it works](prototypes/animations/README.md).
+**Animation:** one shared player runs all 64 badges: [status](docs/animation-status.md), [how it works](prototypes/animations/README.md).
 
 **Storyboards:** all 64 parks are written, in regional files: [`docs/storyboards/`](docs/storyboards/README.md). The first eight after Yellowstone are approved; the rest await review.
 

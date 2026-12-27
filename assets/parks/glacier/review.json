@@ -24,9 +24,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "first-pass, own scene",
+    "status": "first pass, inspected in stills",
     "buildStyle": "freeze",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The goat kid hops down and sits in front of the bus. The bus, politely, reverses into the frame."
   }
 }

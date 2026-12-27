@@ -24,9 +24,13 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "unfold",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "A cub climbs the tree, freezes, and pushes the crooked badge straight with one careful paw.",
+    "artToRepaint": "ridges beside the tree trunk",
+    "factToCheck": "A cub touching a badge is pure cartoon. Check that a cub beside a sleeping adult is acceptable to show."
   }
 }

@@ -24,9 +24,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "first-pass, own scene",
+    "status": "first pass, inspected in stills",
     "buildStyle": "drift",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The sledder slides a very short way. The kangaroo rat clears half the picture in one leap."
   }
 }

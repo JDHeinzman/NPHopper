@@ -24,9 +24,13 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "drift",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The manatee drifts in, extremely slowly, and boops the slowest fish.",
+    "changedFromStoryboard": "It meets a fish instead of the frame, because the manatee in the picture is cut off by the left edge and cannot cross to the other side.",
+    "artToRepaint": "water behind the manatee"
   }
 }

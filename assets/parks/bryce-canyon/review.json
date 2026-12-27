@@ -25,9 +25,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills, awaiting cultural review",
     "buildStyle": "drip",
     "seconds": 8.6,
-    "awaitingCulturalReview": true
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "The nuthatch lands. The snow slides onto the next ledge, and the next, and the next. Plop.",
+    "artToRepaint": "bare rock under the sliding snow"
   }
 }

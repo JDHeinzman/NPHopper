@@ -25,9 +25,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills, awaiting cultural review",
     "buildStyle": "rise",
     "seconds": 8.6,
-    "awaitingCulturalReview": true
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "Before sunrise. The cloud opens for a moment, closes, and opens again. Nothing here is joked about.",
+    "changedFromStoryboard": "The sleepy visitors are not in the picture, because no people are drawn for flagged parks until review. The cloud carries the waiting instead."
   }
 }

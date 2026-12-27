@@ -24,9 +24,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "pour",
     "seconds": 7.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "A pine nut falls a very long way. Plip. The ring gets bigger, and bigger, until it reaches the rim."
   }
 }

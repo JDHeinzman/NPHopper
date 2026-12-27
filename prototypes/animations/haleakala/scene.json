@@ -1,0 +1,201 @@
+{
+"joke": "Before sunrise. The cloud opens for a moment, closes, and opens again. Nothing here is joked about.",
+"changed": "The sleepy visitors are not in the picture, because no people are drawn for flagged parks until review. The cloud carries the waiting instead.",
+"built": 2.8,
+"layers": [
+{
+"id": "cl0",
+"img": "cl",
+"at": [
+132,
+500
+],
+"pivot": [
+560,
+525
+],
+"keys": [
+[
+2.0,
+{
+"a": 0,
+"y": -15,
+"sx": -1.25,
+"sy": 1.7
+}
+],
+[
+2.8,
+{
+"a": 0.96
+}
+],
+[
+4.4,
+{}
+],
+[
+5.1,
+{
+"x": -90
+}
+],
+[
+5.7,
+{
+"x": 72.0
+}
+],
+[
+6.4,
+{
+"x": 0
+}
+],
+[
+7.0,
+{}
+],
+[
+7.55,
+{
+"x": -810,
+"a": 0
+}
+]
+],
+"from": 2.0,
+"until": 7.6
+},
+{
+"id": "cl1",
+"img": "cl",
+"at": [
+132,
+500
+],
+"pivot": [
+560,
+525
+],
+"keys": [
+[
+2.0,
+{
+"a": 0,
+"y": 160,
+"sx": 1.25,
+"sy": 2.0
+}
+],
+[
+2.8,
+{
+"a": 0.96
+}
+],
+[
+4.4,
+{}
+],
+[
+5.1,
+{
+"x": 90
+}
+],
+[
+5.7,
+{
+"x": -72.0
+}
+],
+[
+6.4,
+{
+"x": 0
+}
+],
+[
+7.0,
+{}
+],
+[
+7.55,
+{
+"x": 810,
+"a": 0
+}
+]
+],
+"from": 2.0,
+"until": 7.6
+},
+{
+"id": "sun",
+"img": "sun",
+"at": [
+312,
+360
+],
+"pivot": [
+394,
+463
+],
+"in": {
+"style": "rise",
+"t": [
+7.0,
+7.6
+],
+"d": 110
+},
+"late": 1,
+"clip": [
+[
+118,
+112
+],
+[
+1000,
+112
+],
+[
+1000,
+453
+],
+[
+118,
+453
+]
+]
+}
+],
+"reveal": [
+{
+"style": "iris",
+"at": [
+394,
+450
+],
+"t": [
+7.0,
+7.7
+],
+"rx": 1100,
+"ry": 1000
+}
+],
+"sounds": [
+[
+4.6,
+"gust",
+0.15
+],
+[
+5.6,
+"gust",
+0.15
+]
+]
+}

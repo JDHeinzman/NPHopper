@@ -26,6 +26,8 @@
     "status": "motion-approved, rough art",
     "buildStyle": "pour",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "artToRepaint": "front-facing bison heads, the walk, filled-in areas"
   }
 }

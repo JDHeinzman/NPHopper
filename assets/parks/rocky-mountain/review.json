@@ -24,9 +24,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "first-pass, own scene",
+    "status": "first pass, inspected in stills",
     "buildStyle": "stack",
     "seconds": 7.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The pika adds to its flower pile. One flower slides off. It puts that one flower back with enormous care."
   }
 }

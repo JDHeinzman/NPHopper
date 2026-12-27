@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "grow",
     "seconds": 7.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The woodpecker pops out of the upper hole. Wrong one. It tries again.",
+    "artToRepaint": "cactus trunk behind the arms and the woodpecker"
   }
 }

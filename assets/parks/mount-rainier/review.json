@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "grow",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The marmot whistles and the whole meadow ducks. The marmot sees that, and ducks too.",
+    "changedFromStoryboard": "It drops behind its rock instead of flopping flat, so its body never bends out of shape."
   }
 }

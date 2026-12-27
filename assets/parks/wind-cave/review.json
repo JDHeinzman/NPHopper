@@ -25,9 +25,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills, awaiting cultural review",
     "buildStyle": "unfold",
     "seconds": 8.6,
-    "awaitingCulturalReview": true
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "The meadowlark opens its beak. The wind blows. It turns round. So does the wind.",
+    "changedFromStoryboard": "The wind rocks the whole bird rather than flipping its feathers, so its shape stays true."
   }
 }

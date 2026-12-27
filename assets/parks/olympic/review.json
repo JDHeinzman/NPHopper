@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "grow",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The slug sets off. We wait. It has moved the width of a finger, and is extremely proud.",
+    "changedFromStoryboard": "It stops at its own spot on the log, because the brass trim is too far away for a slug to reach in time."
   }
 }

@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "unfold",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "The hiker unfolds the map. And unfolds it. It is now bigger than they are, and completely blank.",
+    "artToRepaint": "the map is a plain drawn shape"
   }
 }

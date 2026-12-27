@@ -18,14 +18,16 @@ From the repository root run `python3 -m http.server`, then open `http://localho
 | `player/particles.js`, `player/sound.js` | Shared celebration pieces and sounds. All sound is generated, so there is nothing to license |
 | `parks.json` | All 64 parks. Built by a script, so do not edit it by hand |
 | `<park>/still.webp` | Phone-sized still, also the fallback picture |
-| `<park>/scene.json` or `scene.js` | The park's own story, once its art is cut |
+| `<park>/before.webp`, other pieces | The still with its feature held back, and the parts that move |
+| `<park>/scene.json` or `scene.js` | The park's own story. Written by `cut.py`, so edit the plan in `tools/animations/scenes/` |
+| `review/` | One contact sheet per region |
 
 ## Add a park
 
 1. Put the still at `assets/parks/<slug>/source/approved-still.png`.
 2. `python3 tools/animations/intake.py <slug>` checks the frame, size and blank nameplate.
 3. `python3 tools/animations/build_parks.py`. The badge now has **base motion**.
-4. Cut the actor and the held-back feature, repaint what was behind them, and write `<slug>/scene.json` (format at the top of `layers.js`). Times use the shared clock: silly moment 5.3–6.4, landing 6.64, held-back feature 7.0–7.6. Keep the layers until 7.7, when the finished still takes over. Run step 3 again.
+4. Describe the park's story in `tools/animations/scenes/<region>.py`: what to cut out, what to hold back, and how the pieces move. Then run `python3 tools/animations/cut.py <slug>`, which writes the pieces, `before.webp` and `scene.json`. It never changes the still. It needs `pip install opencv-contrib-python-headless`. Times use the shared clock: silly moment 4.4–6.4, landing 6.64, held-back feature 7.0–7.65; the finished still takes over at 7.7. Run step 3 again.
 5. `node tools/animations/check.js` draws the regional sheets, then `python3 tools/animations/status.py` updates the report.
 
 Never change the landing. It is the same in every park, except Mesa Verde, which settles quietly.
@@ -51,3 +53,4 @@ c.play();   // also: skip(), finish(), seek(seconds), resize(), destroy()
 | `node tools/animations/compare_yellowstone.js` | Yellowstone still matches the approved motion. The only intended change is after 8.2 s, when leftover pieces now fade out |
 | `node tools/animations/check.js` | Every park with art runs, ends steadily, and is loudest at the landing |
 | `node tools/animations/check_player.js` | Live play, skip, phone sizes, missing art, layered scenes |
+| `node tools/animations/check_app.js` | All 64 wall tiles open their own ceremony, badges save, reduced motion and the fallback work |

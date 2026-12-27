@@ -25,9 +25,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills, awaiting cultural review",
     "buildStyle": "grow",
     "seconds": 9.6,
-    "awaitingCulturalReview": true
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "Warm rain. The flying fox folds its wings in tight. One drop finds its way in. It shakes itself dry."
   }
 }

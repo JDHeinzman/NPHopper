@@ -24,9 +24,13 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "stack",
     "seconds": 9.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "One more mountain tries to fit in at the back. It leans left. It leans right. It pops in, and everyone acts normal.",
+    "changedFromStoryboard": "The mill stands in shadow and lights up floor by floor, instead of being missing, so nothing had to be invented behind it.",
+    "factToCheck": "The mill is drawn much taller and more stepped than the real one."
   }
 }

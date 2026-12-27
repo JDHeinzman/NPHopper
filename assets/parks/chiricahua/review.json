@@ -25,9 +25,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills, awaiting cultural review",
     "buildStyle": "stack",
     "seconds": 8.6,
-    "awaitingCulturalReview": true
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "A coati strolls through with its tail straight up, stops to look back, and carries on.",
+    "changedFromStoryboard": "The rocks stay still. The storyboard has them rocking, but this pass keeps the stone quiet until it has been reviewed."
   }
 }

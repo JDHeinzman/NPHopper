@@ -1,0 +1,136 @@
+{
+"joke": "The manatee drifts in, extremely slowly, and boops the slowest fish.",
+"changed": "It meets a fish instead of the frame, because the manatee in the picture is cut off by the left edge and cannot cross to the other side.",
+"built": 2.8,
+"layers": [
+{
+"id": "fish",
+"img": "fish",
+"at": [
+516,
+580
+],
+"pivot": [
+604,
+653
+],
+"in": {
+"style": "right",
+"t": [
+2.3,
+2.9
+]
+},
+"keys": [
+[
+5.6,
+{}
+],
+[
+5.9,
+{
+"x": 4
+}
+],
+[
+6.32,
+{}
+],
+[
+6.42,
+{
+"x": 46,
+"r": 7
+},
+"snap"
+],
+[
+6.7,
+{}
+],
+[
+7.0,
+{
+"x": 0,
+"r": 0
+}
+]
+]
+},
+{
+"id": "mana",
+"img": "mana",
+"at": [
+132,
+581
+],
+"pivot": [
+300,
+730
+],
+"keys": [
+[
+4.3,
+{
+"x": -420,
+"r": -2
+}
+],
+[
+5.4,
+{
+"x": -150,
+"r": 2
+},
+"lin"
+],
+[
+6.32,
+{
+"x": 14,
+"r": 0
+},
+"lin"
+],
+[
+6.5,
+{}
+],
+[
+7.0,
+{
+"x": 0
+}
+]
+],
+"from": 4.3
+}
+],
+"reveal": [
+{
+"style": "iris",
+"at": [
+640,
+1000
+],
+"t": [
+7.0,
+7.65
+],
+"rx": 950,
+"ry": 950
+}
+],
+"sounds": [
+[
+4.6,
+"whoosh",
+0.12
+],
+[
+6.32,
+"plop",
+0.5
+]
+]
+}

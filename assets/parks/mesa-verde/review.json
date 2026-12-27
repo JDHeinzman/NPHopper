@@ -25,9 +25,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills, awaiting cultural review",
     "buildStyle": "stack",
     "seconds": 8.6,
-    "awaitingCulturalReview": true
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "A wild turkey walks the rim, meets a pinecone, thinks about it, and walks around."
   }
 }

@@ -16,6 +16,7 @@ def shape(p):
         m = shape(p[1])
         for q in p[2:]: m &= ~shape(q)
     elif p[0] == 'box': m[p[2]:p[4], p[1]:p[3]] = 255
+    elif p[0] == 'line': [cv2.polylines(m, [pts(q)], False, 255, p[1]) for q in p[2:]]
     elif p[0] == 'oval': cv2.ellipse(m, (p[1], p[2]), (p[3], p[4]), 0, 0, 360, 255, -1)
     else: cv2.fillPoly(m, [pts(p)], 255)
     return m
@@ -36,6 +37,8 @@ def fill(im, m, how='patch'):
                     t = g[py:py + q, px:px + q]; e = np.percentile(np.abs(t - c).sum(2), 97)
                     if best is None or e < best[0]: best = (e, px, py)
         t = im[best[2]:best[2] + q, best[1]:best[1] + q]; t = np.vstack([np.hstack([t, t[:, ::-1]]), np.hstack([t[::-1], t[::-1, ::-1]])]); new = np.tile(t, (H // t.shape[0] + 1, W // t.shape[1] + 1, 1))[:H, :W].astype(np.float32)
+    elif how[0] == 'plain':  # one printed colour with paper grain, for ground with no quiet patch to copy
+        new = np.clip(np.median(im[how[2] - 7:how[2] + 8, how[1] - 7:how[1] + 8].reshape(-1, 3), 0) + grain(0) * 1.4, 0, 255)
     elif isinstance(how, tuple): new = cv2.warpAffine(im, np.float32([[1, 0, -how[0]], [0, 1, -how[1]]]), (W, H), borderMode=cv2.BORDER_REFLECT)
     elif how[0] == '#': new = np.clip(bgr(how) + grain(0), 0, 255)
     elif how == 'soft': new = cv2.inpaint(im, m, 9, cv2.INPAINT_TELEA)
@@ -52,7 +55,7 @@ def outline(im, c):
     """Exact edge of a piece inside a loose outline."""
     m = shape(c['p']) & WIN
     if c.get('raw'): return m
-    if 'sel' in c: k = pick(im, c['sel']) & m; k = cv2.morphologyEx(k, cv2.MORPH_CLOSE, np.ones((c.get('close', 5),) * 2)); n, lab, st, _ = cv2.connectedComponentsWithStats(k); return np.isin(lab, [i for i in range(1, n) if st[i, 4] >= max(st[1:, 4]) * c.get('keep', .02)]).astype(np.uint8) * 255
+    if 'sel' in c: k = pick(im, c['sel']) & m; k = cv2.morphologyEx(k, cv2.MORPH_CLOSE, np.ones((c.get('close', 5),) * 2)); n, lab, st, _ = cv2.connectedComponentsWithStats(k); k = np.isin(lab, [i for i in range(1, n) if st[i, 4] >= max(st[1:, 4]) * c.get('keep', .02)]).astype(np.uint8) * 255; c.get('solid', 0) and cv2.drawContours(k, cv2.findContours(k, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], -1, 255, -1); return k
     y, x = np.where(m); q = 22; y0, y1, x0, x1 = max(0, y.min() - q), y.max() + q, max(0, x.min() - q), x.max() + q
     g = np.full(m.shape, cv2.GC_BGD, np.uint8); g[m > 0] = cv2.GC_PR_FGD
     if 'fg' in c: g[(shape(c['fg']) & m) > 0] = cv2.GC_FGD
@@ -73,10 +76,14 @@ def run(job):
         if not f.endswith('still.webp'): os.remove(f)
     late = [c for c in S.get('cut', {}).items() if c[1].get('src') == 'before']
     def cut(n, c, src):
-        m = outline(src, c); parts = c.get('parts', {})
+        m = outline(src, c) | (shape(c['also']) & WIN if 'also' in c else 0)
+        if 'tint' in c: g = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY).astype(np.float32)[..., None] / 255; src = np.clip(src * (1 - c['tint'][1]) + bgr(c['tint'][0]) * (.55 + .6 * g) * c['tint'][1], 0, 255).astype(np.uint8)
+        parts = c.get('parts', {}); full = m.copy()
         for pn, p in parts.items():
             q = m & shape(p['p']); at, piv = save(d, pn, src, q); info[pn] = (at, p['piv']); m &= ~q | shape(('oval', *p['piv'], p.get('r', 26), p.get('r', 26))) if p.get('r', 26) else ~q
-        info[n] = save(d, n, src, m); masks[n] = outline(src, c) if parts else m
+        info[n] = save(d, n, src, m); masks[n] = cv2.dilate(full if parts else m, np.ones((c.get('halo', 9),) * 2)) & WIN
+        if 'safe' in c: masks[n] &= ~shape(c['safe'])
+        if 'stay' in c: masks[n] &= ~shape(('oval', c['stay'][0], c['stay'][1], c['stay'][2], c['stay'][2]))
     for n, c in S.get('cut', {}).items():
         if c.get('src') != 'before': cut(n, c, still)
     for n, c in S.get('cut', {}).items():
@@ -90,16 +97,17 @@ def run(job):
             g = cv2.cvtColor(b, cv2.COLOR_BGR2GRAY).astype(np.float32)[..., None]; ref = max(40., float(np.median(g[m > 0]))); new = bgr(o['to']) * (1 - o.get('keep', .55) + o.get('keep', .55) * g / ref) * o.get('light', 1); b = np.clip(b * (1 - a) + new * a, 0, 255).astype(np.uint8)
         elif k == 'cloud':  # billows that hide something
             r = np.random.default_rng(5)
-            for col, off in ((op[4], 0), (op[3], 1)):
+            for (x, y, q), col, off in [(c, k, o) for c in sorted(op[2], key=lambda c: c[1]) for k, o in ((op[4], 0), (op[3], 1))]:
                 m = np.zeros((H, W), np.uint8)
-                for x, y, q in op[2]:
+                if 1:
                     t = np.linspace(0, 6.283, 40)[:-1]; rad = q * (.95 if off else 1) * (1 + r.uniform(-.05, .05, 39)); cv2.fillPoly(m, [pts(np.stack([x - off * q * .1 + np.cos(t) * rad, y - off * q * .12 + np.sin(t) * rad * .8], 1).astype(int))], 255)
                 m &= reg; a = cv2.GaussianBlur(m, (0, 0), 1)[..., None] / 255.; b = np.clip(b * (1 - a) + (bgr(col) + grain(0)) * a, 0, 255).astype(np.uint8)
     for n, c in late:
         cut(n, c, b)
     for n, c in late:
         if c.get('fill', 'patch') is not None: b = fill(b, masks[n], c.get('fill', 'patch'))
-    b[cv2.dilate(WIN, np.ones((9, 9))) == 0] = 0
+    ok = cv2.erode(WIN, np.ones((9, 9))); deep = cv2.erode(WIN, np.ones((45, 45))); lab = cv2.distanceTransformWithLabels(255 - deep, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)[1]  # carry the picture past the window edge, so folds never show an empty corner
+    yy, xx = np.where(deep > 0); at = np.zeros((lab.max() + 1, 2), int); at[lab[yy, xx]] = np.stack([yy, xx], 1); q = at[lab]; b = np.where(ok[..., None] > 0, b, b[q[..., 0], q[..., 1]])
     cv2.imwrite(d + '/before.webp', b, [cv2.IMWRITE_WEBP_QUALITY, 86]); L = []
     for i, l in enumerate(S['layers']):
         l = dict(l); n = l.pop('n'); o = dict(id=l.pop('id', n if n in info else f'p{i}'))

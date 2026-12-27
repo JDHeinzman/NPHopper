@@ -24,9 +24,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "first-pass, own scene",
+    "status": "first pass, inspected in stills",
     "buildStyle": "carve",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "A shooting star crosses. A long pause. The very old tree slowly turns to look at where it was."
   }
 }

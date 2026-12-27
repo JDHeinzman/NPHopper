@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "unfold",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "A loon lands on one float. The plane tips. The loon looks straight ahead and moves one careful step inward.",
+    "factToCheck": "A loon stepping onto a float is a joke, not behaviour: loons rarely leave the water. The tied rope meets the plane at the propeller in the still."
   }
 }

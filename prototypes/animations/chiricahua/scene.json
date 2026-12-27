@@ -1,0 +1,180 @@
+{
+"joke": "A coati strolls through with its tail straight up, stops to look back, and carries on.",
+"changed": "The rocks stay still. The storyboard has them rocking, but this pass keeps the stone quiet until it has been reviewed.",
+"built": 2.8,
+"layers": [
+{
+"id": "coati",
+"img": "coati",
+"at": [
+659,
+684
+],
+"pivot": [
+810,
+968
+],
+"keys": [
+[
+4.4,
+{
+"x": 360
+}
+],
+[
+4.58,
+{
+"x": 300,
+"h": 7
+},
+"arc"
+],
+[
+4.76,
+{
+"x": 240,
+"h": 7
+},
+"arc"
+],
+[
+4.94,
+{
+"x": 180,
+"h": 7
+},
+"arc"
+],
+[
+5.12,
+{
+"x": 120,
+"h": 7
+},
+"arc"
+],
+[
+5.3,
+{}
+],
+[
+5.4,
+{
+"sx": -1
+},
+"snap"
+],
+[
+5.75,
+{}
+],
+[
+5.85,
+{
+"sx": 1
+},
+"snap"
+],
+[
+6.02,
+{
+"x": 60,
+"h": 7
+},
+"arc"
+],
+[
+6.2,
+{
+"x": 20,
+"h": 7
+},
+"arc"
+],
+[
+6.34,
+{
+"x": 0,
+"h": 5
+},
+"arc"
+]
+],
+"twos": 1,
+"from": 4.4
+},
+{
+"id": "trogon",
+"img": "trogon",
+"at": [
+217,
+285
+],
+"pivot": [
+290,
+546
+],
+"keys": [
+[
+6.98,
+{
+"x": 330,
+"y": -200
+}
+],
+[
+7.4,
+{
+"x": 0,
+"y": 0,
+"h": 30
+},
+"arc"
+]
+],
+"from": 6.98,
+"late": 1
+}
+],
+"reveal": [
+{
+"style": "left",
+"t": [
+7.4,
+7.68
+]
+}
+],
+"sounds": [
+[
+4.6,
+"step",
+0.2
+],
+[
+4.95,
+"step",
+0.2
+],
+[
+6.02,
+"step",
+0.2
+],
+[
+6.34,
+"step",
+0.35
+],
+[
+7.0,
+"flutter",
+0.4
+],
+[
+7.4,
+"chirp",
+0.3
+]
+]
+}

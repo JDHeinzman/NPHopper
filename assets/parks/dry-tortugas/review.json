@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "stack",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "A traveller drags an enormous suitcase up the beach. A turtle laps them.",
+    "artToRepaint": "traveller and suitcase are simple drawn shapes"
   }
 }

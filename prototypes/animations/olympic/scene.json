@@ -1,0 +1,113 @@
+{
+"joke": "The slug sets off. We wait. It has moved the width of a finger, and is extremely proud.",
+"changed": "It stops at its own spot on the log, because the brass trim is too far away for a slug to reach in time.",
+"built": 2.8,
+"layers": [
+{
+"id": "slug",
+"img": "slug",
+"at": [
+552,
+860
+],
+"pivot": [
+553,
+938
+],
+"keys": [
+[
+4.5,
+{
+"x": -150,
+"y": 24
+}
+],
+[
+4.8,
+{
+"sx": 1.14
+}
+],
+[
+5.0,
+{
+"x": -105,
+"y": 17,
+"sx": 1
+}
+],
+[
+5.3,
+{
+"sx": 1.14
+}
+],
+[
+5.5,
+{
+"x": -60,
+"y": 10,
+"sx": 1
+}
+],
+[
+5.95,
+{}
+],
+[
+6.32,
+{
+"x": -26,
+"y": 4,
+"sx": 1.16
+}
+],
+[
+6.75,
+{}
+],
+[
+7.0,
+{
+"x": 0,
+"y": 0,
+"sx": 1
+}
+]
+],
+"from": 2.9
+}
+],
+"reveal": [
+{
+"style": "iris",
+"at": [
+600,
+560
+],
+"t": [
+7.0,
+7.65
+],
+"rx": 600,
+"ry": 600
+}
+],
+"sounds": [
+[
+4.8,
+"plop",
+0.15
+],
+[
+5.3,
+"plop",
+0.15
+],
+[
+6.3,
+"tick",
+0.4
+]
+]
+}

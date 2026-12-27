@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "carve",
     "seconds": 8.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "A gold line maps the cave, gets carried away, runs off the edge, and creeps back.",
+    "changedFromStoryboard": "The line stops at the picture edge instead of running out over the wooden frame."
   }
 }

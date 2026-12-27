@@ -25,9 +25,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills, awaiting cultural review",
     "buildStyle": "freeze",
     "seconds": 9.6,
-    "awaitingCulturalReview": true
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "A seal drifts by on its floe, very grand. It leans away from the frame without changing its expression.",
+    "artToRepaint": "plain water where the ice floe rests"
   }
 }

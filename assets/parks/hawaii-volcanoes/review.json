@@ -25,9 +25,11 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills, awaiting cultural review",
     "buildStyle": "pour",
     "seconds": 9.6,
-    "awaitingCulturalReview": true
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "A nēnē inspects the ground with one eye, then the other. She taps it twice. Approved."
   }
 }

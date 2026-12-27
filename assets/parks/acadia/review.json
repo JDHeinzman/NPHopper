@@ -24,9 +24,12 @@
     "needsCleanup": []
   },
   "animation": {
-    "status": "base motion only: silly moment not animated",
+    "status": "first pass, inspected in stills",
     "buildStyle": "stack",
     "seconds": 7.6,
-    "awaitingCulturalReview": false
+    "awaitingCulturalReview": false,
+    "finished": false,
+    "sillyMoment": "A wave drains away and leaves a lobster on the top step, as surprised as we are.",
+    "artToRepaint": "the wave is a plain drawn shape"
   }
 }

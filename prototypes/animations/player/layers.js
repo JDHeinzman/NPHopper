@@ -12,7 +12,7 @@ export async function layeredScene({x,flat,base,park}){
  const by=Object.fromEntries(def.layers.map(l=>[l.id,l]));
  const place=(l,t)=>{const u=l.twos?twos(t):t,k=pose(l.keys,u),[px,py]=l.pivot;if(l.parent)place(by[l.parent],t);let dx=0,dy=0,z=1;if(l.in){const e=P(u,l.in.t[0],l.in.t[1]),s=l.in.style;z=s==='pop'?pop(e):1;dx=s==='left'?-900*(1-settle(e)):s==='right'?900*(1-settle(e)):0;dy=s==='rise'?(l.in.d||500)*(1-settle(e)):s==='fall'?-1000*(1-drop(e)):0}
   x.globalAlpha*=Math.max(0,k.a);x.translate(px+k.x+dx,py+k.y+dy);x.rotate(k.r*Math.PI/180);x.scale(k.sx*z,k.sy*z);x.translate(-px,-py)};
- const paint=(l,t)=>{if(t<(l.from??l.in?.t[0]??0)||t>=(l.until??99))return;x.save();if(l.clip)x.clip(clip(l.clip));place(l,t);if(l.img)x.drawImage(im[l.img],...l.at);else{x.translate(...l.at);S[l.prop].d(x,l.size,l.seed||1,t,l.color,l.light||park.palette.light)}x.restore()};
+ const paint=(l,t)=>{if(t<(l.from??l.in?.t[0]??0)||t>=(l.until??99))return;const up=by[l.parent];if(up&&t<(up.from??up.in?.t[0]??0))return;x.save();const c=l.clip||by[l.parent]?.clip;if(c)x.clip(clip(c));place(l,t);if(l.img)x.drawImage(im[l.img],...l.at);else{x.translate(...l.at);S[l.prop].d(x,l.size,l.seed||1,t,l.color,l.light||park.palette.light)}x.restore()};
  const uncover=(r,t)=>{const p=P(t,r.t[0],r.t[1]);if(p<=0)return;const show=()=>x.drawImage(flat,0,0),go=()=>{const k=r.style,[a,b,c,d]=r.box||[118,112,1000,1062];
    if(k==='iris')within(x,blob(r.at[0],r.at[1],settle(p)*(r.rx||1000),settle(p)*(r.ry||1000),3,80,.06),show);
    else if(k==='pour')rigs.pour(x,show,p,park.number);
