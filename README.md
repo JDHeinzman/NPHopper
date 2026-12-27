@@ -14,7 +14,9 @@ Read these in order before making anything:
 4. [`docs/nphopper-asset-spec.md`](docs/nphopper-asset-spec.md): files, AI art rules, quality checks
 5. [`docs/nphopper-park-matrix.md`](docs/nphopper-park-matrix.md): the brief for each of the 64 parks
 
-**Current step:** animating the approved Yellowstone badge. See [`docs/yellowstone-storyboard.md`](docs/yellowstone-storyboard.md) and the [approved art](docs/reference/yellowstone-badge-approved.png).
+**Current step:** the Yellowstone motion is approved. Next, Codex makes the final artwork and sound: [`docs/yellowstone-codex-handoff.md`](docs/yellowstone-codex-handoff.md).
+
+Also useful: See [`docs/yellowstone-storyboard.md`](docs/yellowstone-storyboard.md) and the [approved art](docs/reference/yellowstone-badge-approved.png).
 
 Record decisions in `docs/`, not in chat.
 
