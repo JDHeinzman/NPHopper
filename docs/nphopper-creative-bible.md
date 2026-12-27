@@ -21,13 +21,16 @@ The entry point for everyone working on NPHopper, human or agent. If two documen
 | 11 | Prototype recommendation | this file |
 | 12 | Risks and consistency problems | this file |
 | 13 | Production workflow | this file |
-| – | Visual direction options for the Yellowstone badge | `nphopper-visual-directions.md` |
+| – | **Yellowstone animation storyboard, current** | `yellowstone-storyboard.md` |
+| – | Visual direction options, kept for history | `nphopper-visual-directions.md` |
 
 ---
 
 ## 1. Creative north star
 
-> **Somewhere there is a small roadside museum with 64 empty hooks on its longest wall. Every park you visit hangs its own portrait there.**
+> **Somewhere there is a small natural-history hall with 64 empty hooks on its longest wall. Every park you visit hangs its own portrait there.**
+
+Never show the building, a gift shop, a tourist attraction or a showman. We only ever see the wall.
 
 That is the whole idea. The user does not "collect a badge"; a portrait of the park builds itself in front of them and takes its place on their wall. We call the wall **the Long Wall**.
 
@@ -112,6 +115,12 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-010 | Yellowstone is the prototype, followed by a four-park proof set | PROPOSED |
 | D-011 | No photo uploads in v1 | LOCKED by the original brief |
 | D-012 | Visual direction for Yellowstone: the relic, built as a miniature painted theater. Options and reasoning in `nphopper-visual-directions.md` | PROPOSED |
+| D-013 | Yellowstone badge art is final: flat vintage screen print in a warm carved walnut and brass frame with an empty nameplate. See `reference/yellowstone-badge-approved.png`. Replaces D-002 (5:8 ratio) and D-012 (layered theater look). The approved frame also has no emblem medallion or number oval | LOCKED by the human |
+| D-014 | Setting is a small natural-history hall. Never show a building, gift shop, tourist attraction or showman | LOCKED by the human |
+| D-015 | The "alive" detail stays subtle: one tiny figure or animal shifts slightly when a badge is reopened | LOCKED by the human |
+| D-016 | The hidden grasshopper is the signature on every badge | LOCKED by the human |
+| D-017 | The bison sneeze is Yellowstone's gag, and it straightens the crooked badge | LOCKED by the human |
+| D-018 | Yellowstone motion follows `yellowstone-storyboard.md`: the geyser is held back and completes the badge at the end | PROPOSED |
 
 ### Open questions for the human
 
@@ -123,6 +132,8 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 ---
 
 ## 3. Visual identity
+
+> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. It will be rewritten once the Yellowstone motion is approved.
 
 ### Ingredients
 
@@ -175,6 +186,8 @@ Both are free under the SIL Open Font License, and self-hosted. No third typefac
 ---
 
 ## 4. Badge design system
+
+> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. It will be rewritten once the Yellowstone motion is approved.
 
 ### Anatomy
 
@@ -287,6 +300,8 @@ Two parks that share both a crest and a rig must have clearly different Sky colo
 ---
 
 ## 11. Prototype recommendation: Yellowstone (№ 01)
+
+> **Partly out of date.** The approved Yellowstone art (D-013) changed the look. Where this section disagrees with `reference/yellowstone-badge-approved.png` or `yellowstone-storyboard.md`, follow those. It will be rewritten once the Yellowstone motion is approved.
 
 ### Why this park
 

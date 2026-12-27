@@ -2,7 +2,7 @@
 
 Three possible looks for the first badge, one recommendation, and everything needed to make the first visual target.
 
-**Status:** PROPOSED. Waiting for a human to choose. Until then the creative bible stands unchanged.
+**Status:** CLOSED, kept for history. The human approved a flat vintage screen print inside a warm walnut and brass frame (D-013). The storyboard and prompts below are out of date; use `yellowstone-storyboard.md`.
 
 All three show the same scene, so you are comparing style and not subject: a geyser, a rainbow-ringed hot spring and a bison.
 
