@@ -7,6 +7,7 @@ import {makeParticles} from './particles.js';
 import {rigs} from './rigs.js';
 import {voice,bed} from './sound.js';
 import {layeredScene} from './layers.js';
+import {makeRest,restData} from './rest.js';
 const HIT=6.64,END=8.6;
 const TIERS={ // [real seconds, cue]
  simple:[[0,0],[1,1.1],[2.75,3.2],[4.55,5.3],[5.94,HIT],[7.6,END]],
@@ -104,18 +105,26 @@ export async function createCeremony(cv,{park,base='./',still=null,sound=true,re
  // Reduced motion: three stills over three seconds, cross-faded. No movement, no particles in flight.
  function calm(t){const a=[[0,3.14],[.8,5.75],[1.6,null]];const i=t>=1.6?2:t>=.8?1:0,at=j=>a[j][1]===null?END_REAL:cue(a[j][1],1,0);render(at(i),true);if(i&&t-a[i][0]<.3){const c=layer(cv.width,cv.height);c.getContext('2d').drawImage(cv,0,0);render(at(i-1),true);x.setTransform(1,0,0,1,0,0);x.globalAlpha=(t-a[i][0])/.3;x.drawImage(c,0,0);x.globalAlpha=1}}
 
+ // At rest: the finished picture keeps a little life inside its frame until something else happens. Off in reduced motion.
+ let live=null,resting=0,turn=0;
+ const wake=()=>{turn++;cancelAnimationFrame(resting)};
+ async function rest(){wake();if(reduced||status==='missing-art')return;const me=turn;if(!live){const data=await restData(base,park.slug);if(turn!==me||!data)return;const art=layer();art.getContext('2d').drawImage(IM.final,BOX.final[0],BOX.final[1]);live=makeRest(art,data);if(!live)return}
+  let began=0,last=0;const step=n=>{resting=requestAnimationFrame(step);began||=n;if(n-last<31)return;last=n;alive((n-began)/1000)};resting=requestAnimationFrame(step)}
+ function alive(u){const c=live?.draw(u,soft(P(u,0,1.6)));if(!c)return wake();const{s,bh,top}=geo();x.setTransform(D,0,0,D,0,0);x.save();x.translate(W/2,top+bh/2);x.scale(s,s);x.translate(-558.5,-698);x.globalAlpha=soft(P(u,0,.8));within(x,WIN,()=>x.drawImage(c,live.x,live.y));x.restore()}
+
  const SND=park.sounds.map(([a,k,g])=>[cue(a,1,0),k,g]);
  let t=0,run=false,last=0,speed=1,reduced=reducedMotion,snd=sound,ac=null,amb=null,landed=false;
  const dur=()=>reduced?3:END_REAL,show=()=>(reduced&&t>0?calm:render)(t),hush=()=>{try{amb?.stop()}catch{}amb=null};
  function tick(n){if(!run)return;const was=t;t=Math.min(dur(),t+Math.min((n-last)/1000,.05)*speed);last=n;
   if(snd&&ac&&!reduced)for(const[s,k,g]of SND)if(was<s&&t>=s)voice(ac,ac.destination,ac.currentTime,k,g*.8);
   if(!landed&&t>=(reduced?1.6:cue(HIT,1,0))){landed=true;onLanded(park)}
-  show();if(t>=dur()){run=false;onDone(park)}else requestAnimationFrame(tick)}
+  show();if(t>=dur()){run=false;onDone(park);if(!run)rest()}else requestAnimationFrame(tick)}
  size();show();
  return{park,status,get duration(){return dur()},get time(){return t},get running(){return run},
-  play(){if(status==='missing-art')return false;hush();if(snd&&!reduced)try{ac||=new AudioContext;ac.resume();amb=bed(ac,ac.destination,ac.currentTime,park.bed,END_REAL/speed)}catch{}t=.001;landed=false;run=true;last=performance.now();requestAnimationFrame(tick);return true},
-  seek(v){run=false;hush();t=cl(v,0,dur());show()},seekCue(v){this.seek(cue(v,1,0))},skip(){hush();t=reduced?1.6:Math.max(t,cue(6.3,1,0))},resize(){size();show()},
-  finish(){run=false;hush();t=dur();show()},stop(){run=false;hush()},
-  set({sound:a,reducedMotion:b,speed:c}={}){if(a!==undefined){snd=a;if(!a)hush()}if(b!==undefined){reduced=b;run=false;t=0;show()}if(c)speed=c},
-  destroy(){run=false;hush();ac?.close()},
+  play(){if(status==='missing-art')return false;wake();hush();if(snd&&!reduced)try{ac||=new AudioContext;ac.resume();amb=bed(ac,ac.destination,ac.currentTime,park.bed,END_REAL/speed)}catch{}t=.001;landed=false;run=true;last=performance.now();requestAnimationFrame(tick);return true},
+  seek(v){wake();run=false;hush();t=cl(v,0,dur());show()},seekCue(v){this.seek(cue(v,1,0))},skip(){hush();t=reduced?1.6:Math.max(t,cue(6.3,1,0))},resize(){size();show()},
+  finish(){run=false;hush();t=dur();show();rest()},stop(){wake();run=false;hush()},
+  async restAt(u){await rest();wake();show();if(!reduced)alive(u)}, // one still moment of the resting badge, for checks
+  set({sound:a,reducedMotion:b,speed:c}={}){if(a!==undefined){snd=a;if(!a)hush()}if(b!==undefined){wake();reduced=b;run=false;t=0;show()}if(c)speed=c},
+  destroy(){wake();live?.destroy();live=null;run=false;hush();ac?.close()},
   async mixdown(withBed=true){const a=new OfflineAudioContext(1,48000*(END_REAL+1),48000);SND.forEach(([s,k,g])=>voice(a,a.destination,s,k,g*.8));if(withBed)bed(a,a.destination,0,park.bed,END_REAL);return(await a.startRendering()).getChannelData(0)}}}

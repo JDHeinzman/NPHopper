@@ -73,7 +73,7 @@ def save(d, n, im, m):
 def run(job):
     slug, S = job; d = f'{OUT}/{slug}'; still = cv2.imread(f'{d}/still.webp'); b = still.copy(); info, masks = {}, {}
     for f in glob.glob(d + '/*.webp'):
-        if not f.endswith('still.webp'): os.remove(f)
+        if not f.endswith(('still.webp', 'rest.webp')): os.remove(f)
     late = [c for c in S.get('cut', {}).items() if c[1].get('src') == 'before']
     def cut(n, c, src):
         m = outline(src, c) | (shape(c['also']) & WIN if 'also' in c else 0)

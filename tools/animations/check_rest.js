@@ -1,0 +1,18 @@
+// The quiet movement after a ceremony, checked in all 64 parks: it starts exactly on the approved still, something moves, nothing outside the picture does,
+// it never jumps, reduced motion keeps it off, and replaying or closing stops it. Writes review/rest.jpg.
+const {start,root}=require('./lib.js'),fs=require('fs'),path=require('path');
+(async()=>{const s=await start(),parks=JSON.parse(fs.readFileSync(path.join(root,'prototypes/animations/parks.json'))),bad=[],shots=[];let i=0;
+ await Promise.all([0,1,2,3].map(async()=>{const p=await s.b.newPage({viewport:{width:390,height:700}});p.on('pageerror',e=>bad.push(e.message));p.on('console',m=>/stays still/.test(m.text())&&bad.push(m.text()));await p.goto(s.url+'prototypes/animations/README.md');
+  while(i<parks.length){const n=i++,park=parks[n];const r=await p.evaluate(async park=>{const{createCeremony}=await import('/prototypes/animations/player/ceremony.js'),{BOX}=await import('/prototypes/animations/shared/box.js'),{path}=await import('/prototypes/animations/player/util.js');
+    document.body.innerHTML='<canvas style="position:fixed;inset:0;width:390px;height:700px">';const cv=document.querySelector('canvas'),c=await createCeremony(cv,{park,base:'/prototypes/animations/',sound:false,reducedMotion:false,prompt:''}),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+    const grab=()=>g.getImageData(0,0,W,H).data,diff=(a,b,inside)=>{let max=0,n=0;for(let k=0;k<a.length;k+=4){if(inside!==undefined&&win[k/4]!==inside)continue;const d=Math.max(Math.abs(a[k]-b[k]),Math.abs(a[k+1]-b[k+1]),Math.abs(a[k+2]-b[k+2]));max=Math.max(max,d);if(d>24)n++}return{max,n}};
+    const sc=Math.min((390-8)/997,.8*700/1379),bh=1379*sc,top=Math.max(42,(700-bh)*.4),m=document.createElement('canvas');m.width=W;m.height=H;const y=m.getContext('2d');y.setTransform(W/390,0,0,H/700,0,0);y.translate(195,top+bh/2);y.scale(sc,sc);y.translate(-558.5,-698);y.fill(path(BOX.WIN));y.lineWidth=8;y.stroke(path(BOX.WIN));const win=Array.from(y.getImageData(0,0,W,H).data).filter((_,k)=>k%4===3).map(v=>v>0);
+    c.seek(c.duration);const end=grab();await c.restAt(0);const zero=grab(),out=[];let last,step=0,moved=0,outside=0;
+    for(const t of[2,2.04,3.1,4.3,5.6,7.2]){await c.restAt(t);const f=grab();if(t===2.04)step=diff(last,f).n;moved=Math.max(moved,diff(end,f,true).n);outside=Math.max(outside,diff(end,f,false).max);last=f}
+    const pic=cv.toDataURL('image/jpeg',.8);c.set({reducedMotion:true});c.seek(c.duration);const calm=grab();await c.restAt(5);const still=diff(calm,grab()).max;c.set({reducedMotion:false});
+    c.finish();await new Promise(r=>setTimeout(r,400));c.stop();const a=grab();await new Promise(r=>setTimeout(r,150));const stopped=diff(a,grab()).max;c.destroy();
+    return{seam:diff(end,zero).max,moved,outside,step,still,stopped,pic}},park);
+   shots[n]=r.pic;const why=[r.seam>10&&`start differs from the still by ${r.seam}`,r.moved<60&&`hardly moves (${r.moved})`,r.outside>2&&`moves outside the picture (${r.outside})`,r.step>r.moved*.6&&r.step>400&&`jumps (${r.step})`,r.still&&'moves in reduced motion',r.stopped&&'keeps moving after stop'].filter(Boolean);
+   if(process.env.V)console.log(park.slug,JSON.stringify({...r,pic:undefined}));if(why.length)bad.push(park.slug+': '+why.join(', '))}}));
+ const p=await s.b.newPage({viewport:{width:1600,height:100}});await p.setContent('<body style="margin:0;display:grid;grid-template-columns:repeat(11,1fr);background:#111">'+shots.map(u=>`<img src="${u}" style="width:100%;display:block">`).join(''));fs.writeFileSync(path.join(root,'prototypes/animations/review/rest.jpg'),await p.screenshot({fullPage:true,type:'jpeg',quality:80}));
+ await s.close();console.log('parks at rest:',parks.length,'| problems:',bad);process.exit(bad.length?1:0)})();
