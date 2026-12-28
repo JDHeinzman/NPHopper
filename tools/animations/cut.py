@@ -114,10 +114,10 @@ def run(job):
         if n in info: o.update(img=n, at=info[n][0], pivot=l.pop('piv', info[n][1]))
         else: o.update(prop=n, at=l.pop('at'), size=l.pop('z'), color=l.pop('c')); o['pivot'] = l.pop('piv', o['at'])
         if 'i' in l: q = l.pop('i'); o['in'] = dict(style=q[0], t=[q[1], q[2]], **({'d': q[3]} if len(q) > 3 else {}))
-        for a, z in (('k', 'keys'), ('tw', 'twos'), ('fr', 'from'), ('to', 'until'), ('l', 'light')):
+        for a, z in (('k', 'keys'), ('tw', 'twos'), ('fr', 'from'), ('to', 'until'), ('l', 'light'), ('mk', 'marks')):
             if a in l: o[z] = l.pop(a)
         o.update(l); L.append(o)
-    json.dump(dict(joke=S['joke'], changed=S.get('changed', ''), built=S.get('built', 2.8), layers=L, reveal=S.get('reveal', []), sounds=S.get('snd', [])), open(d + '/scene.json', 'w'), indent=0, ensure_ascii=False); return slug
+    json.dump(dict(joke=S['joke'], changed=S.get('changed', ''), built=S.get('built', 2.8), focus=[[S['focus'][0], 558.5, 698, 1], *S['focus'][1:-1], [S['focus'][-1], 558.5, 698, 1]] if S.get('focus') else [], layers=L, reveal=S.get('reveal', []), sounds=S.get('snd', [])), open(d + '/scene.json', 'w'), indent=0, ensure_ascii=False); return slug
 WIN = np.zeros((H, W), np.uint8); _b = json.loads(open(f'{OUT}/shared/box.js').read().split('BOX=')[1].rstrip(';\n ')); cv2.fillPoly(WIN, [pts(_b['WIN'])], 255)
 def plans():
     A = {}

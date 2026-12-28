@@ -2,6 +2,7 @@
 "joke": "A small cloud gets stuck in the arch, holds its breath, and pops out the other side.",
 "changed": "",
 "built": 2.8,
+"focus": [],
 "layers": [
 {
 "id": "lizard",
@@ -114,6 +115,7 @@
 "from": 4.4,
 "until": 6.24,
 "light": "#fff7e6",
+"marks": "#d9c8a8",
 "clip": [
 [
 408,
@@ -216,7 +218,8 @@
 ],
 "from": 6.24,
 "until": 7.0,
-"light": "#fff7e6"
+"light": "#fff7e6",
+"marks": "#d9c8a8"
 }
 ],
 "reveal": [

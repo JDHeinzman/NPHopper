@@ -2,6 +2,7 @@
 "joke": "A wave drains away and leaves a lobster on the top step, as surprised as we are.",
 "changed": "",
 "built": 2.8,
+"focus": [],
 "layers": [
 {
 "id": "lob",
@@ -81,6 +82,7 @@
 "from": 4.75,
 "until": 5.47,
 "light": "#5d929f",
+"marks": "#eef2e4",
 "seed": 2
 },
 {
@@ -128,6 +130,7 @@
 "from": 4.75,
 "until": 5.47,
 "light": "#7db0b6",
+"marks": "#eef2e4",
 "seed": 6
 },
 {
@@ -175,6 +178,7 @@
 "from": 4.75,
 "until": 5.47,
 "light": "#9cc6c6",
+"marks": "#eef2e4",
 "seed": 9
 },
 {
@@ -222,6 +226,7 @@
 "from": 6.02,
 "until": 6.739999999999999,
 "light": "#5d929f",
+"marks": "#eef2e4",
 "seed": 2
 },
 {
@@ -269,6 +274,7 @@
 "from": 6.02,
 "until": 6.739999999999999,
 "light": "#7db0b6",
+"marks": "#eef2e4",
 "seed": 6
 },
 {
@@ -316,6 +322,7 @@
 "from": 6.02,
 "until": 6.739999999999999,
 "light": "#9cc6c6",
+"marks": "#eef2e4",
 "seed": 9
 },
 {

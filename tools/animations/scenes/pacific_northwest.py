@@ -17,7 +17,7 @@ S = {
  reveal=[dict(style='iris',at=[540,620],t=[7.4,7.65],rx=500,ry=260)], snd=[[5.18,'plop',.5],[6.3,'splash',.45]]),
 'olympic': dict(joke='The slug sets off. We wait. It has moved the width of a finger, and is extremely proud.', changed='It stops at its own spot on the log, because the brass trim is too far away for a slug to reach in time.',
  cut=dict(slug=dict(raw=1,p=[(553,940),(600,912),(640,890),(690,885),(735,895),(750,862),(757,862),(752,892),(772,868),(780,874),(762,900),(768,918),(740,926),(690,924),(640,936),(590,948)])),
- before=[('ink',('not',[(330,440),(430,330),(560,270),(680,335),(790,440),(850,550),(850,740),(800,790),(560,800),(430,780),(330,700),(290,600)],('box',440,280,620,425),('box',330,350,485,470),('box',690,280,800,420)),dict(to='#a9ba8d',mix=.88,keep=.15,feather=5))],
+ before=[('ink',('not',[(330,440),(430,330),(560,270),(680,335),(790,440),(850,550),(862,588),(906,590),(906,625),(918,642),(905,676),(870,680),(846,706),(850,745),(800,790),(560,800),(430,780),(330,700),(290,600)],('box',440,280,620,425),('box',330,350,485,470),('box',690,280,800,420)),dict(to='#a9ba8d',mix=.88,keep=.15,feather=5))],
  layers=[dict(n='slug',fr=2.9,piv=[553,938],k=[(4.5,dict(x=-150,y=24)),(4.8,dict(sx=1.14)),(5.0,dict(x=-105,y=17,sx=1)),(5.3,dict(sx=1.14)),(5.5,dict(x=-60,y=10,sx=1)),(5.95,{}),(6.32,dict(x=-26,y=4,sx=1.16)),(6.75,{}),(7.0,dict(x=0,y=0,sx=1))])],
  reveal=[dict(style='iris',at=[600,560],t=[7.0,7.65],rx=600,ry=600)], snd=[[4.8,'plop',.15],[5.3,'plop',.15],[6.3,'tick',.4]]),
 'north-cascades': dict(joke='One goat stands on a pinnacle built for one goat. Now there are two.',

@@ -2,6 +2,32 @@
 "joke": "The heron tries to carry a wide stick through a narrow bridge. Clack. Clack. Then it turns the stick.",
 "changed": "",
 "built": 2.8,
+"focus": [
+[
+4.2,
+558.5,
+698,
+1
+],
+[
+4.6,
+400,
+790,
+1.75
+],
+[
+5.95,
+430,
+790,
+1.75
+],
+[
+6.4,
+558.5,
+698,
+1
+]
+],
 "layers": [
 {
 "id": "h",

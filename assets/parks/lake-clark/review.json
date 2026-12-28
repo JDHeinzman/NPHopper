@@ -29,7 +29,8 @@
     "seconds": 8.6,
     "awaitingCulturalReview": false,
     "finished": false,
-    "sillyMoment": "A loon lands on one float. The plane tips. The loon looks straight ahead and moves one careful step inward.",
-    "factToCheck": "A loon stepping onto a float is a joke, not behaviour: loons rarely leave the water. The tied rope meets the plane at the propeller in the still."
+    "sillyMoment": "A loon looks at the plane and dives. Something bumps the float. The plane tips. The loon comes up somewhere else, looking straight ahead.",
+    "changedFromStoryboard": "The loon dives and bumps the float from below instead of climbing onto it, because loons rarely leave the water. It also reads better on a phone.",
+    "factToCheck": "The tied rope meets the plane at the propeller in the still. (The loon now dives and bumps the float instead of climbing on.)"
   }
 }

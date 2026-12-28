@@ -2,6 +2,7 @@
 "joke": "The elk looks up at the tree. And up. And up. And sits down.",
 "changed": "",
 "built": 2.8,
+"focus": [],
 "layers": [
 {
 "id": "elk",

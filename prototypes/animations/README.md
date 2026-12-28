@@ -15,6 +15,7 @@ From the repository root run `python3 -m http.server`, then open `http://localho
 | `player/ceremony.js` | Arrival, frame, landing, glint, nameplate, message, reduced motion |
 | `player/rigs.js` | Ten build styles: carve, stack, rise, unfold, drift, pour, grow, freeze, drip, stitch |
 | `player/layers.js` | Runs a park's own scene from `scene.json` |
+| `player/print.js` | Gives plain drawn shapes the print's grain and rough edge |
 | `player/particles.js`, `player/sound.js` | Shared celebration pieces and sounds. All sound is generated, so there is nothing to license |
 | `parks.json` | All 64 parks. Built by a script, so do not edit it by hand |
 | `<park>/still.webp` | Phone-sized still, also the fallback picture |
@@ -27,7 +28,7 @@ From the repository root run `python3 -m http.server`, then open `http://localho
 1. Put the still at `assets/parks/<slug>/source/approved-still.png`.
 2. `python3 tools/animations/intake.py <slug>` checks the frame, size and blank nameplate.
 3. `python3 tools/animations/build_parks.py`. The badge now has **base motion**.
-4. Describe the park's story in `tools/animations/scenes/<region>.py`: what to cut out, what to hold back, and how the pieces move. Then run `python3 tools/animations/cut.py <slug>`, which writes the pieces, `before.webp` and `scene.json`. It never changes the still. It needs `pip install opencv-contrib-python-headless`. Times use the shared clock: silly moment 4.4–6.4, landing 6.64, held-back feature 7.0–7.65; the finished still takes over at 7.7. Run step 3 again.
+4. Describe the park's story in `tools/animations/scenes/<region>.py`: what to cut out, what to hold back, and how the pieces move. Then run `python3 tools/animations/cut.py <slug>`, which writes the pieces, `before.webp` and `scene.json`. It never changes the still. It needs `pip install opencv-contrib-python-headless`. Times use the shared clock: silly moment 4.4–6.4, landing 6.64, held-back feature 7.0–7.65; the finished still takes over at 7.7. If the silly moment is too small to read on a phone, add `focus` to lean in: `focus=[start,(time,x,y,closeness),…,end]`, ending by 6.4. Run step 3 again.
 5. `node tools/animations/check.js` draws the regional sheets, then `python3 tools/animations/status.py` updates the report.
 
 Never change the landing. It is the same in every park, except Mesa Verde, which settles quietly.

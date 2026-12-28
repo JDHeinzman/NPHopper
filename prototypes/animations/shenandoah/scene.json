@@ -2,6 +2,7 @@
 "joke": "The last red leaf will not let go. Then it does, takes its time, and lands on the deer.",
 "changed": "",
 "built": 2.8,
+"focus": [],
 "layers": [
 {
 "id": "deer",

@@ -2,6 +2,7 @@
 "joke": "Far away, a moose. Fog. A closer moose. Fog. A very close moose.",
 "changed": "",
 "built": 2.8,
+"focus": [],
 "layers": [
 {
 "id": "p0",
@@ -43,7 +44,8 @@
 ],
 "from": 1.9,
 "until": 7.6,
-"light": "#a9c4c0"
+"light": "#a9c4c0",
+"marks": "#c3d6cf"
 },
 {
 "id": "m1",
@@ -213,7 +215,8 @@
 ],
 "from": 4.88,
 "until": 5.38,
-"light": "#c5d8d3"
+"light": "#c5d8d3",
+"marks": "#dbe6dd"
 },
 {
 "id": "p6",
@@ -246,7 +249,8 @@
 ],
 "from": 5.56,
 "until": 6.06,
-"light": "#c5d8d3"
+"light": "#c5d8d3",
+"marks": "#dbe6dd"
 },
 {
 "id": "p7",
@@ -279,7 +283,8 @@
 ],
 "from": 4.92,
 "until": 5.42,
-"light": "#c5d8d3"
+"light": "#c5d8d3",
+"marks": "#dbe6dd"
 },
 {
 "id": "p8",
@@ -312,7 +317,8 @@
 ],
 "from": 5.6,
 "until": 6.1,
-"light": "#c5d8d3"
+"light": "#c5d8d3",
+"marks": "#dbe6dd"
 }
 ],
 "reveal": [

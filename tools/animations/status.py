@@ -3,13 +3,12 @@ import json, os, glob
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 P = json.load(open(f'{ROOT}/prototypes/animations/parks.json')); rows, by = [], {}
 PAINT = {  # where a script painted something an artist should look at
- 'yellowstone': 'front-facing bison heads, the walk, filled-in areas', 'saguaro': 'cactus trunk behind the arms and the woodpecker', 'redwood': 'trees behind the elk antlers', 'virgin-islands': 'water by the post, sky behind the rainbow',
- 'shenandoah': 'stone wall behind the deer', 'biscayne': 'water behind the manatee', 'great-smoky-mountains': 'ridges beside the tree trunk', 'bryce-canyon': 'bare rock under the sliding snow', 'grand-teton': 'pond behind the moose, lily pad',
- 'arches': 'the cloud is a plain drawn shape', 'acadia': 'the wave is a plain drawn shape', 'big-bend': 'the dust is a plain drawn shape', 'isle-royale': 'the fog is a plain drawn shape', 'lassen-volcanic': 'drawn mud blob and cloud',
+ 'yellowstone': 'front-facing bison heads, the walk, filled-in areas', 'saguaro': 'cactus trunk behind the arms and the woodpecker', 'redwood': 'trees behind the elk, now rebuilt from the same trunks higher up', 'virgin-islands': 'water by the post, sky behind the rainbow',
+ 'shenandoah': 'stone wall behind the deer, now lined up', 'biscayne': 'water behind the manatee', 'great-smoky-mountains': 'ridges beside the tree trunk', 'bryce-canyon': 'bare rock under the sliding snow', 'grand-teton': 'pond behind the moose, lily pad',
+ 'arches': 'the cloud is drawn by code, now with print grain and carved marks', 'acadia': 'the wave is drawn by code, now with print grain and carved marks', 'big-bend': 'the dust is drawn by code, now with print grain and carved marks', 'isle-royale': 'the fog is drawn by code, now with print grain and carved marks', 'lassen-volcanic': 'the mud blob is drawn by code, now with print grain; cloud repainted by script',
  'dry-tortugas': 'traveller and suitcase are simple drawn shapes', 'gates-of-the-arctic': 'the map is a plain drawn shape', 'new-river-gorge': 'rapids behind the raft', 'glacier-bay': 'plain water where the ice floe rests'}
 ASK = {  # facts noticed while animating
- 'lake-clark': 'A loon stepping onto a float is a joke, not behaviour: loons rarely leave the water. The tied rope meets the plane at the propeller in the still.', 'wrangell-st-elias': 'The mill is drawn much taller and more stepped than the real one.',
- 'new-river-gorge': 'The still shows five paddlers; the storyboard says six.', 'gateway-arch': '', 'great-smoky-mountains': 'A cub touching a badge is pure cartoon. Check that a cub beside a sleeping adult is acceptable to show.'}
+ 'lake-clark': 'The tied rope meets the plane at the propeller in the still. (The loon now dives and bumps the float instead of climbing on.)', 'wrangell-st-elias': 'The mill is drawn much taller and more stepped than the real one.', 'gateway-arch': '', 'great-smoky-mountains': 'A cub touching a badge is pure cartoon. Check that a cub beside a sleeping adult is acceptable to show.'}
 ASK = {k: v for k, v in ASK.items() if v}
 for p in P:
     rp = f"{ROOT}/assets/parks/{p['slug']}/review.json"; r = json.load(open(rp))

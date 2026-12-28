@@ -2,6 +2,7 @@
 "joke": "The slug sets off. We wait. It has moved the width of a finger, and is extremely proud.",
 "changed": "It stops at its own spot on the log, because the brass trim is too far away for a slug to reach in time.",
 "built": 2.8,
+"focus": [],
 "layers": [
 {
 "id": "slug",

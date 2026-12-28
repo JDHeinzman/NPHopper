@@ -2,6 +2,7 @@
 "joke": "The roadrunner skids to a stop, very pleased. Then its own dust catches up.",
 "changed": "The sunset and the red ocotillo flowers arrive last instead of the river, because the riverbed in the picture is already the foreground.",
 "built": 2.8,
+"focus": [],
 "layers": [
 {
 "id": "clean",
@@ -170,7 +171,8 @@
 ],
 "from": 5.4,
 "until": 6.62,
-"light": "#f0d5a6"
+"light": "#f0d5a6",
+"marks": "#c79a62"
 },
 {
 "id": "p4",
@@ -216,7 +218,8 @@
 ],
 "from": 5.4,
 "until": 6.62,
-"light": "#f0d5a6"
+"light": "#f0d5a6",
+"marks": "#c79a62"
 },
 {
 "id": "p5",
@@ -262,7 +265,8 @@
 ],
 "from": 5.4,
 "until": 6.62,
-"light": "#f0d5a6"
+"light": "#f0d5a6",
+"marks": "#c79a62"
 },
 {
 "id": "p6",
@@ -308,7 +312,8 @@
 ],
 "from": 5.4,
 "until": 6.62,
-"light": "#f0d5a6"
+"light": "#f0d5a6",
+"marks": "#c79a62"
 }
 ],
 "reveal": [

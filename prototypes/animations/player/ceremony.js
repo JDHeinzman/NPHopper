@@ -84,12 +84,13 @@ export async function createCeremony(cv,{park,base='./',still=null,sound=true,re
  function wrap(s,w){if(x.measureText(s).width<=w)return[s];const a=s.split(' ');let best=null;for(let i=1;i<a.length;i++){const l=[a.slice(0,i).join(' '),a.slice(i).join(' ')],z=Math.max(...l.map(q=>x.measureText(q).width))-(/[.!?]$/.test(l[0])?40:0);if(!best||z<best[0])best=[z,l]}return best[1]}
  const geo=()=>{const s=Math.min((W-8)/997,.8*H/1379),bh=1379*s;return{s,bh,top:Math.max(H*.06,(H-bh)*.4)}};
  function text(f,w=500){x.fillStyle='#f4e7c8';x.textAlign='center';x.font=`${w} ${f}px ${BIT}`;x.letterSpacing='0px'}
- function render(real){
+ function render(real,still=false){
   const t=cue(real),q=!!park.quiet;x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;glow(W,H,t);if(status==='missing-art')return missing();
   const{s,bh,top}=geo(),slam=!q&&t>=HIT&&t<HIT+.22?Math.exp(-(t-HIT)*20)*Math.cos((t-HIT)*75):0,cam=t<3.3?1+.06*soft(P(t,1.1,3.2)):t<5.2?mix(1.06,.94,soft(P(t,3.3,5.1))):mix(.94,1,P(t,6.4,HIT));
   let sh=0;for(const[a,m]of contacts){const u=t-a;if(u>=0&&u<.16)sh+=m*Math.sin(u*90)*(1-u/.16)*(q?.3:1)}
   const rum=!q&&t>.4&&t<.85?Math.sin(t*95)*2:0;
-  x.save();x.translate(W/2,top+bh/2);x.scale(s*cam,s*cam);x.translate(-558.5+slam*5,-698+sh+slam*20+(!q&&t>4.17&&t<4.34?9*Math.sin(P(t,4.17,4.34)*Math.PI):0));
+  const near=still?null:scene.focus?.(t);
+  x.save();x.translate(W/2,top+bh/2);x.scale(s*cam,s*cam);if(near){x.scale(near[2],near[2]);x.translate(558.5-near[0],698-near[1])}x.translate(-558.5+slam*5,-698+sh+slam*20+(!q&&t>4.17&&t<4.34?9*Math.sin(P(t,4.17,4.34)*Math.PI):0));
   if(t<4.2){x.globalAlpha=P(t,.1,.4);x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(571+rum,76,21,17,0,0,7);x.fill();const g=x.createRadialGradient(553+rum,53,2,560+rum,60,20);g.addColorStop(0,'#fff0bd');g.addColorStop(.4,'#cf9c40');g.addColorStop(1,'#6b4514');x.fillStyle=g;x.beginPath();x.arc(560+rum,60,19,0,7);x.fill();x.globalAlpha=1;
    for(let i=0;i<4;i++){const u=t-.5-i*.07;if(!q&&u>0&&u<.6){x.fillStyle='#d9b070';x.beginPath();x.arc(545+i*11,82+u*u*900,4*(1-u/.6),0,7);x.fill()}}}
   kit.draw(x,t,false);
@@ -100,7 +101,7 @@ export async function createCeremony(cv,{park,base='./',still=null,sound=true,re
   if(real<=0&&prompt){text(19);x.fillText(prompt,W/2,H*.52)}}
  function missing(){const{s,bh,top}=geo();x.save();x.translate(W/2,top+bh/2);x.scale(s,s);x.translate(-558.5,-698);x.globalAlpha=.16;img('final');x.globalAlpha=1;x.fillStyle='#1a0b05';x.fill(WIN);name(1);x.restore();text(17);x.fillText('Artwork not added yet',W/2,top+bh*.45)}
  // Reduced motion: three stills over three seconds, cross-faded. No movement, no particles in flight.
- function calm(t){const a=[[0,3.14],[.8,5.75],[1.6,null]];const i=t>=1.6?2:t>=.8?1:0,at=j=>a[j][1]===null?END_REAL:cue(a[j][1],1,0);render(at(i));if(i&&t-a[i][0]<.3){const c=layer(cv.width,cv.height);c.getContext('2d').drawImage(cv,0,0);render(at(i-1));x.setTransform(1,0,0,1,0,0);x.globalAlpha=(t-a[i][0])/.3;x.drawImage(c,0,0);x.globalAlpha=1}}
+ function calm(t){const a=[[0,3.14],[.8,5.75],[1.6,null]];const i=t>=1.6?2:t>=.8?1:0,at=j=>a[j][1]===null?END_REAL:cue(a[j][1],1,0);render(at(i),true);if(i&&t-a[i][0]<.3){const c=layer(cv.width,cv.height);c.getContext('2d').drawImage(cv,0,0);render(at(i-1),true);x.setTransform(1,0,0,1,0,0);x.globalAlpha=(t-a[i][0])/.3;x.drawImage(c,0,0);x.globalAlpha=1}}
 
  const SND=park.sounds.map(([a,k,g])=>[cue(a,1,0),k,g]);
  let t=0,run=false,last=0,speed=1,reduced=reducedMotion,snd=sound,ac=null,amb=null,landed=false;

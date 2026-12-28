@@ -78,7 +78,7 @@ A rig is a reusable timeline for phases 2 and 3. Parks supply art and one twist,
 
 - One virtual camera moves the scene. The frame never appears to be filmed by a second one.
 - Phase 1 at scale 1.00. Phases 2–3 make one slow push to 1.08, with 1.12 as the maximum.
-- Phase 4 holds completely still so the joke can land.
+- Phase 4 holds completely still so the joke can land. **Exception, `focus`:** where the joke is too small to read on a phone, the viewer leans in slowly, 1.4 to 2.1 times, and is back before the badge lifts at cue 6.4. Used only for Yosemite, Zion, White Sands, Kobuk Valley, Lake Clark and Cuyahoga Valley. It is off in reduced motion.
 - Phase 5 returns to 1.00 and may shake once: 6 px at most, 200 ms at most.
 - Layers move by depth: far 0.2, mid 0.5, near 1.0 and foreground 1.2 times the camera movement.
 - No rotation, whip pans or zooms through the screen.
