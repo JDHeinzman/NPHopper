@@ -3,6 +3,7 @@
 // Each park has up to four movements in rest.json: [kind, amount, seconds per loop, ...extra]. Their areas are the four grey maps in <park>/rest.webp.
 // Both are made by tools/animations/rest.py. Pixels are on the 1122×1402 badge.
 //  sway   bends from a fixed foot, for grass and stems      extra: foot y, height (negative = hangs from the top)
+//         (sway and rustle also swell as a gust of wind crosses the picture)
 //  rustle leaves, coral, fins                               water  ripples across        waft  thin steam, heat
 //  drift  clouds and mist, there and back                   curtain  northern lights     bob   floats up and down
 //  turn   a critter looks, holds, looks back                extra: pivot x, y            swing the same, but smooth, for tails and hanging things
@@ -17,9 +18,9 @@ const float TAU=6.28318;
 float ease(float a,float b,float x){return smoothstep(a,b,x);}
 vec3 pick(vec2 p){return texture2D(art,p/vec2(1122.,1402.)).rgb;}
 void main(){
- vec2 q=vec2(${X0}.,${Y0}.)+v*vec2(${W}.,${H}.),d=vec2(0.),f=vec2(0.);vec4 M=texture2D(mask,v)*on;float light=0.,spark=0.,ft=0.,sp=0.;
+ vec2 q=vec2(${X0}.,${Y0}.)+v*vec2(${W}.,${H}.),d=vec2(0.),f=vec2(0.);vec4 M=texture2D(mask,v)*on;float gust=pow(.5+.5*sin(TAU*t/7.-q.x*.0065+q.y*.002),2.)+.35*sin(TAU*t/4.3-q.x*.004),light=0.,spark=0.,ft=0.,sp=0.;
  for(int i=0;i<4;i++){float m=i==0?M.r:i==1?M.g:i==2?M.b:M.a,k=A[i].x,a=A[i].y,T=A[i].z,o=A[i].w;if(k<-.5)continue;
-  float w=TAU*t/T+o;vec2 c=B[i].xy,g=vec2(0.);
+  float w=TAU*t/T+o;vec2 c=B[i].xy,g=vec2(0.);if(k<1.5)a*=.55+.45*gust;
   if(k<.5){float h=clamp((c.x-q.y)/c.y,0.,1.3);g.x=a*pow(h,1.5)*(.62*sin(w-q.x*.011)+.3*sin(2.*w+q.x*.017)+.2);}
   else if(k<1.5)g=a*vec2(.7*sin(w+q.x*.021+q.y*.013),.55*sin(w+1.3+q.y*.024-q.x*.009));
   else if(k<2.5)g=a*vec2(.75*sin(q.y*.085-w)+.35*sin(q.y*.037+q.x*.012+w),.22*sin(q.x*.03+w));

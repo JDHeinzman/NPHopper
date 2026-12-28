@@ -21,7 +21,7 @@ From the repository root run `python3 -m http.server`, then open `http://localho
 | `<park>/still.webp` | Phone-sized still, also the fallback picture |
 | `<park>/before.webp`, other pieces | The still with its feature held back, and the parts that move |
 | `player/rest.js` | The quiet movement once the badge has landed: bends the approved still a few pixels, nothing more |
-| `rest.json`, `<park>/rest.webp` | What moves at rest in each park, and where. Written by `tools/animations/rest.py`, so edit the plan there |
+| `rest.json`, `<park>/rest.webp` | What moves at rest in each park, and where. Written by `tools/animations/rest.py`, so edit the plan there. `LIVELY` in that file turns all the movement up or down at once |
 | `<park>/scene.json` or `scene.js` | The park's own story. Written by `cut.py`, so edit the plan in `tools/animations/scenes/` |
 | `review/` | One contact sheet per region |
 
