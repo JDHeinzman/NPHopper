@@ -14,6 +14,10 @@ NPHopper is location-gated. A park badge becomes visible and replayable only aft
 
 ## Offline behavior
 
+**What the app does today.** After one visit with a connection, `sw.js` keeps the wall, the register, the arrival pins and the ceremony player on the phone, so the app opens and checks in with no signal. Portraits already earned and opened stay on the phone too. Locked portraits are never fetched or stored. So a park unlocked with no signal is recorded at once, hangs in brown paper, and shows its portrait as soon as the phone is back online.
+
+**Still to decide.** Playing a *new* park's ceremony with no signal would mean downloading that park's art before it is earned, which conflicts with the rule that locked art is never requested. The paragraph below describes that later goal.
+
 All park anchors, badge assets and ceremony assets ship with the app or are downloaded before a trip. A remote park can therefore unlock while the phone has no data service. The local record can sync to an account later when connectivity returns.
 
 ## Arrival anchors

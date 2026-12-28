@@ -26,6 +26,10 @@ Record decisions in `docs/`, not in chat.
 
 NPHopper is not affiliated with the National Park Service.
 
+## The interface
+
+One static page: `index.html`, `app.css`, `app.js`, plus `sw.js` for use without a connection. The wallpaper, paper, walnut and empty-hook pictures in `assets/ui/` are made by `python3 tools/ui/build_ui_art.py` and contain no park artwork. Check everything with `node tools/animations/check_app.js`. When a file listed in `sw.js` is renamed or a picture changes, raise the cache number at the top of that file.
+
 ## Check-in rule
 
 NPHopper is location-gated: locked parks show only their empty frame, number and name. A badge becomes visible and replayable only after a valid GPS/GNSS fix places the device inside that park's reviewed arrival anchor. The check-in record is saved locally before the ceremony, so remote parks can unlock without cellular or Wi-Fi and sync later.

@@ -1,12 +1,184 @@
- :root{--ink:#2b2118;--forest:#14231f;--walnut:#5a3a22;--brass:#c9973b;--paper:#f4e7c8;--cream:#fbf5e7;--vermilion:#c8402a;--sage:#718878;--line:#ddcfb3;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);background-image:radial-gradient(#c8ab7655 .7px,transparent .7px);background-size:8px 8px}.site-header{height:74px;background:var(--forest);color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:4;box-shadow:0 5px 20px #14231f2a}.logo{font:700 24px var(--serif);color:var(--paper);text-decoration:none;letter-spacing:-1px}.logo>span{color:#e1b24f}.logo>span:last-child{color:#e87543}.header-actions{display:flex;align-items:center;gap:9px;color:#bbcec3;font-size:11px}.status-dot{width:7px;height:7px;background:#8fc87c;border-radius:50%;box-shadow:0 0 0 4px #8fc87c1c}.header-actions button{margin-left:15px;border:1px solid #f0ce7f77;background:#f0ce7f;color:var(--forest);border-radius:5px;padding:10px 13px;font:700 11px var(--sans);cursor:pointer}.header-actions button b{margin-left:9px;color:var(--vermilion);font-size:16px}.intro{max-width:1180px;margin:0 auto;padding:77px 32px 52px;display:flex;justify-content:space-between;align-items:end}.kicker{text-transform:uppercase;letter-spacing:1.8px;color:var(--vermilion);font-size:10px;font-weight:800;margin:0 0 12px}.intro h1{font:700 clamp(55px,8vw,92px)/.84 var(--serif);letter-spacing:-5px;color:var(--forest);margin:0}.lede{color:#6e7a70;margin:22px 0 0;font:18px/1.5 var(--serif);max-width:340px}.progress-card{background:#fff9edcc;border:1px solid #d6c39e;border-radius:9px;padding:17px 18px;width:210px;box-shadow:4px 5px 0 #8e6b3c16}.progress-card span,.progress-card small{display:block;color:var(--sage);font-size:10px}.progress-card strong{display:block;font:700 28px var(--serif);color:var(--forest);margin:4px 0 9px}.progress-card strong b{color:var(--vermilion)}.progress-track{height:7px;background:#e7dcc6;border-radius:20px;overflow:hidden}.progress-track i{display:block;height:100%;background:var(--vermilion);width:0;transition:.4s width}.progress-card small{margin-top:8px}.controls{max-width:1180px;margin:0 auto;padding:0 32px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbbd9f}.region-tabs{display:flex;gap:22px}.region-tabs button{border:0;background:none;padding:8px 0;color:#7c877d;font:700 11px var(--sans);cursor:pointer}.region-tabs button.selected{color:var(--forest);border-bottom:2px solid var(--vermilion)}.controls label{font-size:10px;color:#829083}.controls select{margin-left:7px;background:transparent;border:1px solid #cbbd9f;border-radius:4px;padding:5px;color:var(--ink);font-size:10px}.wall{max-width:1180px;margin:0 auto;padding:29px 32px 80px;display:grid;grid-template-columns:repeat(5,1fr);gap:17px}.tile{background:#fbf6e9;border:1px solid #d7c6a6;box-shadow:3px 4px 0 #85603c12;padding:9px 9px 12px;min-width:0;transition:.2s transform,.2s box-shadow;position:relative}.tile:hover{transform:translateY(-3px);box-shadow:5px 8px 0 #85603c1c}.tile:before{content:'';position:absolute;top:7px;left:50%;width:8px;height:8px;background:var(--brass);border-radius:50%;box-shadow:0 1px 3px #55331366;z-index:1}.tile-art{height:150px;background:#e4dcc4;position:relative;overflow:hidden;margin-bottom:9px;border:4px solid #5a3a22}.tile-art:after{content:'';position:absolute;inset:0;border:2px solid #c9973b88}.tile-art span{position:absolute;z-index:2;font:700 42px var(--serif);color:#756a55;right:9px;bottom:4px}.tile-art.yellowstone{background:#6b8e99}.tile-art.yellowstone:before{content:'♨';position:absolute;color:#f5e6bc;left:50%;top:23px;transform:translateX(-50%);font-size:70px}.tile-art.yellowstone:after{background:linear-gradient(180deg,transparent 45%,#355a4a 46% 55%,#e1ae47 56% 100%);opacity:.8}.tile-art.earned{background:#6b8e99}.tile-art.earned:before{content:'♨';position:absolute;color:#f5e6bc;left:50%;top:18px;transform:translateX(-50%);font-size:66px}.tile-art.earned:after{background:linear-gradient(180deg,transparent 45%,#355a4a 46% 55%,#e1ae47 56% 100%);opacity:.75}.tile-art.ghost{background:#e9e0c9}.tile-art.ghost:before{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-60%);color:#c9b997;font-size:39px}.tile-art.pencil{background:#e6ddc7}.tile-art.pencil:before{content:'✓';position:absolute;left:50%;top:50%;transform:translate(-50%,-58%);color:#9b8867;font-size:42px;font-family:var(--serif)}.tile-label{display:flex;justify-content:space-between;gap:5px;align-items:start}.tile-label strong{display:block;font:700 16px var(--serif);color:var(--forest);line-height:1.1}.tile-label small{display:block;color:#899287;font-size:9px;margin-top:4px}.tile-number{font:700 10px var(--serif);color:var(--brass);white-space:nowrap}.tile .mark{position:absolute;right:10px;top:10px;color:var(--vermilion);font-size:11px}.tile button{all:unset;cursor:pointer;width:100%}.tile button:focus-visible{outline:3px solid var(--vermilion);outline-offset:3px}footer{border-top:1px solid #cbbd9f;max-width:1180px;margin:auto;padding:22px 32px 30px;display:flex;justify-content:space-between;color:#869082;font-size:10px}.checkin-sheet,.ceremony{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center}.checkin-sheet.open,.ceremony.open{display:flex}.sheet-backdrop,.ceremony:before{position:absolute;inset:0;background:#14231fdd}.sheet-card{position:relative;background:var(--cream);width:min(460px,calc(100% - 32px));padding:36px;border-radius:12px;box-shadow:10px 15px 0 #0b171355}.close-sheet,.close-ceremony{position:absolute;right:14px;top:11px;border:0;background:none;color:#8d8d7c;font-size:25px;cursor:pointer}.sheet-lamp{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:#f0ce7f;color:var(--forest);margin-bottom:20px}.sheet-card h2{font:700 40px/.95 var(--serif);letter-spacing:-1.5px;color:var(--forest);margin:0 0 13px}.sheet-card>p:not(.kicker){font:14px/1.55 var(--serif);color:#718078;margin-bottom:22px}.park-choice{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #d9c9ab;padding:12px;border-radius:7px;cursor:pointer;transition:.2s transform}.park-choice:hover{transform:translateX(3px)}.park-choice strong,.park-choice small{display:block}.park-choice strong{font:700 19px var(--serif);color:var(--forest)}.park-choice small{font-size:10px;color:#859083;margin-top:3px}.park-choice>b{margin-left:auto;color:var(--vermilion);font-size:20px}.mini-badge{width:42px;height:52px;background:#5a3a22;color:#f0ce7f;display:grid;place-items:center;font:700 14px var(--serif);border:3px solid #c9973b}.sheet-secondary{margin-top:17px;border:0;background:none;color:var(--vermilion);font-weight:700;font-size:11px;cursor:pointer}.location-note{display:block;color:#9b9a89;font-size:9px;margin-top:8px}.ceremony{z-index:20}.ceremony-frame{position:relative;width:min(100vw,760px);height:min(100vh,900px);z-index:1;background:#1a0b05;box-shadow:0 10px 40px #0008}.ceremony-frame iframe{width:100%;height:100%;border:0}.close-ceremony{z-index:2;color:#f4e7c8;background:#14231fcc;border-radius:50%;width:34px;height:34px;line-height:24px;right:12px;top:12px}@media(max-width:900px){.wall{grid-template-columns:repeat(4,1fr)}}@media(max-width:680px){.site-header{padding:0 16px}.header-actions>span:not(.status-dot),.header-actions button{font-size:0;padding:7px}.header-actions button b{font-size:18px;margin:0}.intro{padding:51px 20px 38px;display:block}.intro h1{font-size:65px}.progress-card{margin-top:30px;width:100%;max-width:250px}.controls{padding:0 20px 14px}.region-tabs{gap:13px}.controls select{max-width:78px}.wall{padding:20px 16px 60px;grid-template-columns:repeat(2,1fr);gap:12px}.tile-art{height:145px}.tile-label strong{font-size:15px}footer{padding:18px 20px;gap:20px}footer span:last-child{text-align:right}.sheet-card{padding:30px 23px}.sheet-card h2{font-size:34px}.ceremony-frame{width:100vw;height:100vh}}
-/* First-pass badge portraits and the reusable arrival ceremony. */
-.tile-art{background:#d8cdb4;border:0;padding:0}.tile-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:filter .25s,opacity .25s,transform .35s}.tile-art:after{pointer-events:none;border:2px solid #c9973b88}.tile-art.ghost img{filter:grayscale(1) sepia(.25);opacity:.13;transform:scale(1.03)}.tile-art.pencil img{filter:grayscale(.7) sepia(.2);opacity:.48}.tile-art.earned img{opacity:1}.tile:hover .tile-art img{transform:scale(1.035)}.tile-art>span{background:#fbf6e9cc;padding:0 4px;line-height:1}
-.tile-art img{object-position:50% 38%}
-.ceremony-frame{overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto auto;background:#1a0b05;color:var(--paper);height:min(100svh,900px)}.ceremony-stage{position:relative;min-height:0;overflow:hidden}.ceremony-stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.ceremony-stage img,.ceremony-copy{display:none}.ceremony[data-stage=loading] canvas,.ceremony[data-stage=still] canvas{visibility:hidden}
-/* No animation available: the finished badge, name and message */
-.ceremony[data-stage=still] .ceremony-stage img{display:block;width:100%;height:100%;object-fit:contain;padding:24px 16px 8px}.ceremony[data-stage=still] .ceremony-copy{display:block;text-align:center;padding:0 24px}.ceremony-copy .kicker{color:#f0ce7f;margin:0 0 6px}.ceremony-copy h2{font:700 32px/1 var(--serif);margin:0 0 8px;color:var(--paper)}.ceremony-copy>p:not(.kicker){font:16px/1.35 var(--serif);color:#e6d9bc;margin:0 auto;max-width:390px}
-.ceremony-actions{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 12px max(16px,env(safe-area-inset-bottom))}.ceremony-actions button{min-height:44px}.quiet-button{border:0;background:none;color:#e6d9bc;font:700 13px var(--sans);cursor:pointer;padding:8px;justify-self:start;grid-column:1;grid-row:1}#soundButton{justify-self:end;grid-column:3}
-.claim-button{grid-column:2;grid-row:1;border:1px solid #f0ce7f;background:#f0ce7f;color:var(--forest);border-radius:5px;padding:12px 16px;font:800 14px var(--sans);cursor:pointer}.claim-button:disabled{cursor:default;background:#d5c7a4;color:#4d4838}.ceremony[data-stage=playing] .claim-button,.ceremony[data-stage=loading] .claim-button{visibility:hidden}
-.close-ceremony{width:44px;height:44px;line-height:1}.ceremony button:focus-visible{outline:3px solid #f0ce7f;outline-offset:2px}.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-@media(max-width:680px){.ceremony-frame{width:100vw;height:100svh}}
+/* The Long Wall. One room, one lamp (upper left, same as the badges), one set of materials:
+   wallpaper, walnut, brass, parchment, enamel. Pictures in assets/ui/ are made by tools/ui/build_ui_art.py. */
+@font-face { font-family:Bevan; src:url(prototypes/animations/shared/bevan.woff2) format('woff2'); font-display:swap }
+@font-face { font-family:BevanExt; src:url(prototypes/animations/shared/bevan-ext.woff2) format('woff2'); font-display:swap; unicode-range:U+0100-02BA,U+02BC-02FF,U+1E00-1EFF }
+@font-face { font-family:Bitter; font-weight:500; src:url(prototypes/animations/shared/bitter-500.woff2) format('woff2'); font-display:swap }
+@font-face { font-family:Bitter; font-weight:700; src:url(prototypes/animations/shared/bitter-700.woff2) format('woff2'); font-display:swap }
+@font-face { font-family:BitterExt; font-weight:700; src:url(prototypes/animations/shared/bitter-700-ext.woff2) format('woff2'); font-display:swap; unicode-range:U+0100-02FF,U+1E00-1EFF }
+:root {
+  --ink:#2b2118; --faded-ink:#5c4630; --walnut:#5a3a22; --walnut-dark:#2c1a0e; --night:#1a0b05; --pine:#2c4336; --pine-dark:#14231f;
+  --brass:#c9973b; --brass-light:#f0ce7f; --parchment:#f4e7c8; --vermilion:#a83c28; --vermilion-ink:#96301c;
+  --plate:Bevan,BevanExt,Bitter,Georgia,serif; --text:Bitter,BitterExt,Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.3,1); --foot:env(safe-area-inset-bottom,0px);
+}
+* { box-sizing:border-box }
+html { -webkit-text-size-adjust:100%; background:var(--pine) }
+html:has(dialog[open]) { overflow:hidden }
+body { margin:0; min-height:100svh; display:flex; flex-direction:column; color:var(--ink); font:500 1rem/1.5 var(--text); background:var(--pine) url(assets/ui/wallpaper.webp) 50% 0/300px auto; -webkit-tap-highlight-color:transparent }
+body:before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(120vmax 90vmax at -8% -12%,#f2b05a4d,#c97e3414 45%,transparent 62%),radial-gradient(90vmax 90vmax at 110% 115%,#07100c8c,transparent 65%) }
+body > * { position:relative; z-index:1 }
+h1,h2,h3,p,dl,dd,ol { margin:0; padding:0 }
+button,select { font:inherit; color:inherit; touch-action:manipulation }
+button { cursor:pointer }
+:focus-visible { outline:3px solid var(--brass-light); outline-offset:3px; border-radius:6px }
+h2:focus-visible { outline:none }
+[hidden] { display:none !important }
+.unseen { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.paper { background:#eed3ac url(assets/ui/paper.webp) 0 0/300px; background-blend-mode:normal }
+.no { font-style:normal; font-size:.62em; vertical-align:.5em; text-decoration:underline; text-underline-offset:.16em; text-decoration-thickness:1px; margin:0 .32em 0 .04em }
+
+/* ---- The entrance: picture rail, plaque, inventory tabs ---- */
+.entrance { padding:max(30px,calc(env(safe-area-inset-top,0px) + 22px)) 16px 0; display:grid; grid-template-columns:minmax(0,1fr); justify-items:center }
+.entrance:before { content:""; position:absolute; inset:0 0 auto; height:max(17px,calc(env(safe-area-inset-top,0px) + 9px)); background:url(assets/ui/moulding.webp) 0 100%/auto 23px repeat-x var(--walnut-dark); box-shadow:0 1px 0 #7d4a2a inset,0 5px 9px -2px #060d0ab3 }
+.plaque { width:min(100%,430px); padding:3px 8px 6px; text-align:center; border:17px solid transparent; border-image:url(assets/ui/nameplate.webp) 44/17px stretch; background:#f8e9ca url(assets/ui/paper.webp) 0 0/300px padding-box; background-blend-mode:multiply; filter:drop-shadow(2px 5px 5px #050c0999); margin:0 }
+.maker { font-size:.875rem; font-weight:700; letter-spacing:.08em; line-height:1.2; color:var(--vermilion-ink) }
+h1 { font:400 clamp(1.3rem,7.3vw,2.1rem)/1.12 var(--plate); letter-spacing:.02em; text-transform:uppercase; white-space:nowrap }
+.count { font-size:1rem; line-height:1.4 }
+.count b { font-size:1.15em }
+.tally { display:grid; grid-template-columns:repeat(32,1fr); gap:5px 0; max-width:310px; margin:7px auto 5px }
+.tally i { justify-self:center; width:4px; height:9px; border-radius:2px; background:#6b4c2c66 }
+.tally i.hung { background:var(--vermilion); box-shadow:0 0 0 1px #7b2a1a }
+.remark { font-size:.9375rem; line-height:1.35; color:var(--faded-ink) }
+.drawer { width:min(100%,1320px); margin-top:14px; display:flex; gap:8px 6px; justify-content:space-between; align-items:center }
+.tabs { display:flex; gap:6px }
+.tabs button,.order select { min-height:44px; border:0; border-radius:3px 3px 2px 2px; padding:0 11px; font-size:.9375rem; font-weight:700; white-space:nowrap; background:#cfb78c url(assets/ui/paper.webp) 30px 80px/300px; background-blend-mode:multiply; color:#3a2a1b; box-shadow:0 2px 4px #06100b80 }
+.tabs button { clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% 100%,0 100%,0 7px) }
+.tabs b { font-weight:500; margin-left:2px }
+.tabs [aria-pressed=true] { background:#f3dcb6 url(assets/ui/paper.webp) 30px 80px/300px; background-blend-mode:normal; color:var(--ink); box-shadow:inset 0 -4px 0 var(--vermilion) }
+.order select { appearance:none; padding-right:26px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%23f0ce7f' stroke-width='2'/%3E%3C/svg%3E") calc(100% - 8px) 50% no-repeat; color:var(--parchment); box-shadow:none; padding-left:6px }
+.order option { color:var(--ink); background:var(--parchment) }
+
+/* ---- The wall ---- */
+main { width:min(100%,1440px); margin:0 auto; padding:20px 14px 130px; flex:1 }
+.wall { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 16px }
+.place { display:grid; margin:-6px -8px -14px; padding:6px 8px 14px; content-visibility:auto; contain-intrinsic-size:auto 350px; overflow-clip-margin:12px } /* the margin is room for shadows and swings */
+.place button { display:flex; flex-direction:column; width:100%; padding:0; border:0; background:none; text-align:center; color:inherit }
+.spot { position:relative; display:block; width:100%; max-width:210px; margin:0 auto; aspect-ratio:1003/1580 }
+.hook { position:absolute; z-index:2; left:50%; top:0; width:36px; height:47px; margin-left:-18px }
+.ghost { position:absolute; inset:38px 0 0; background:url(assets/ui/empty-hook.webp) 50% 0/100% auto no-repeat; opacity:.95 }
+.swing { position:absolute; inset:0; transform-origin:50% 12px; transform:rotate(var(--lean,0deg)) }
+.wire { position:absolute; left:50%; top:29px; width:30%; height:26px; margin-left:-15%; overflow:visible }
+.badge { position:absolute; inset:38px 0 auto; aspect-ratio:1003/1380; filter:drop-shadow(1px 2px 1px #050c09b3) drop-shadow(5px 9px 7px #050c0999) }
+.cut { position:absolute; inset:0; overflow:hidden; background:#4a2f1b; -webkit-mask:url(assets/ui/frame-mask.webp) 50% 50%/100% 100%; mask:url(assets/ui/frame-mask.webp) 50% 50%/100% 100% }
+.cut img { position:absolute; width:111.865%; height:auto; left:-5.783%; top:-.652% }
+.badge b { position:absolute; left:20%; right:20%; top:78.4%; height:11.400%; display:grid; place-content:center; grid-auto-flow:column; font:400 clamp(.8125rem,3.9vw,1.0625rem)/1 var(--plate); color:var(--ink) }
+.nameplate { align-self:center; width:100%; max-width:230px; margin-top:12px; padding:7px 8px 8px; min-height:66px; display:grid; align-content:center; gap:1px; color:#22180e; border-radius:3px; text-shadow:0 1px 0 #f4d99166;
+  background:linear-gradient(115deg,#d3b069,#b48e48 46%,#c5a058 60%,#9d7836); box-shadow:inset 0 0 0 1px #6b4a1a,inset 0 0 0 2px #e8cb8880,1px 3px 4px #050c0999 }
+.nameplate strong { font-size:.9375rem; line-height:1.2; text-wrap:balance }
+.nameplate small { font-size:.8125rem; line-height:1.3; text-wrap:balance }
+.place:not(.earned) .nameplate { background:linear-gradient(115deg,#c0a976,#a68d5b 46%,#b39a6a 60%,#9f8654); box-shadow:inset 0 0 0 1px #57401d,inset 0 0 0 2px #cdb78466,1px 2px 3px #050c0980 }
+.ghost-number { position:absolute; left:0; right:0; top:52%; font:400 1.25rem/1 var(--plate); color:#b9cdb2; opacity:.92 }
+.place button:active .swing,.place button:active .ghost { transform:rotate(var(--lean,0deg)) translateY(1px) }
+.place button:focus-visible { outline-offset:6px }
+.tag { position:absolute; z-index:3; left:50%; top:39px; display:block; padding:17px 10px 8px; width:max-content; margin-left:-12px; font-size:.875rem; line-height:1.15; font-weight:700; color:#4a4238; background:#e3cda2 url(assets/ui/paper.webp) 60px 20px/300px; transform-origin:12px 0; transform:rotate(7deg); clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 10px,100% 100%,0 100%,0 10px) }
+.tag:before { content:""; position:absolute; left:50%; top:6px; width:7px; height:7px; margin-left:-3.500px; border-radius:50%; background:#4d5c48; box-shadow:0 0 0 1.500px #a98a4e }
+.tag-wrap { position:absolute; z-index:3; left:50%; top:34px; filter:drop-shadow(1px 3px 2px #050c0980) }
+.tag-wrap .tag { left:auto; top:0; margin-left:-46px; transform-origin:50% 0; transform:rotate(-4deg) }
+/* Unlocked where there was no signal: the picture is still on its way */
+.parcel { position:absolute; inset:0; background:
+  linear-gradient(90deg,#0000 calc(50% - 4px),#5b3d1d 0 calc(50% - 3px),#e2c08a 0 50%,#a67c45 0 calc(50% + 2px),#5b3d1d99 0 calc(50% + 4px),#0000 0),
+  linear-gradient(#0000 calc(47% - 4px),#5b3d1d 0 calc(47% - 3px),#e2c08a 0 47%,#a67c45 0 calc(47% + 2px),#5b3d1d99 0 calc(47% + 4px),#0000 0),
+  linear-gradient(118deg,#fff3 0 22%,#0000 22.500% 100%),linear-gradient(242deg,#0002 0 19%,#0000 19.500% 100%),linear-gradient(62deg,#0002 0 17%,#0000 17.500%),linear-gradient(300deg,#0003 0 16%,#0000 16.500%),
+  #bd9a6c url(assets/ui/paper.webp) 0 0/260px; background-blend-mode:normal,normal,normal,normal,normal,normal,multiply; -webkit-mask:url(assets/ui/frame-mask.webp) 50% 50%/100% 100%; mask:url(assets/ui/frame-mask.webp) 50% 50%/100% 100% }
+.badge.away img,.badge.away b { display:none }
+.badge:not(.away) .parcel { display:none }
+.bare { width:min(100%,360px); margin:30px auto; padding:22px; text-align:center; box-shadow:2px 5px 9px #050c0999 }
+.skirting { margin-top:auto; padding:26px 20px calc(104px + var(--foot)); text-align:center; font-size:.9375rem; color:#ecd9b4; background:linear-gradient(#0000,#0000004d),url(assets/ui/moulding.webp) 0 0/auto 30px repeat-x,#3a2113; box-shadow:0 -4px 10px #050c0980; padding-top:46px }
+
+/* A hung portrait swings a little when it comes into view, then settles. Nothing loops. */
+@media (prefers-reduced-motion:no-preference) {
+  .stir .swing { animation:swing 4.6s ease-in-out both }
+  .place button { transition:transform .15s }
+  .sheet[open] > * { animation:rise .42s var(--ease) }
+  .sheet[open]::backdrop,.ceremony[open] { animation:dim .3s }
+  .ceremony .label-card { transition:opacity .5s .1s,transform .6s .1s var(--ease) }
+}
+@keyframes swing { 0%,100% { transform:rotate(var(--lean)) } 10% { transform:rotate(calc(var(--lean) + 1.500deg)) } 28% { transform:rotate(calc(var(--lean) - 1.150deg)) } 46% { transform:rotate(calc(var(--lean) + .75deg)) } 64% { transform:rotate(calc(var(--lean) - .42deg)) } 82% { transform:rotate(calc(var(--lean) + .18deg)) } }
+@keyframes rise { from { transform:translateY(70px) rotate(.8deg) } }
+@keyframes dim { from { opacity:0 } }
+
+/* ---- Enamel, brass and ink buttons ---- */
+.enamel { min-height:56px; padding:0 22px; display:inline-flex; align-items:center; justify-content:center; gap:14px; font:400 1.1875rem/1.1 var(--plate); letter-spacing:.02em; color:#fbeed0; border:3px solid #b98a37; border-radius:7px;
+  background:radial-gradient(120% 160% at 22% 0,#c4543a,#a83c28 48%,#8a2d1c); box-shadow:inset 0 0 0 1.500px #6d2114,inset 0 2px 5px 1px #f8b28e59,0 0 0 1px #5d3c10,2px 5px 8px #050c09a6; text-shadow:0 1px 1px #5d1a0f }
+.enamel img { width:15px; height:15px }
+.enamel:active { transform:translateY(2px); box-shadow:inset 0 0 0 1.500px #6d2114,0 0 0 1px #5d3c10,1px 2px 3px #050c09a6 }
+.enamel[disabled] { background:#7d6a4c; color:#fbeed0; cursor:wait }
+#checkInButton { position:fixed; z-index:5; left:50%; bottom:calc(18px + var(--foot)); translate:-50% 0; min-width:226px; min-height:60px; font-size:1.3125rem }
+.brass { min-height:50px; padding:0 18px; border:0; border-radius:5px; font-weight:700; color:#22180e; background:linear-gradient(115deg,#ddb969,#b88f43 46%,#caa257 60%,#a07a35); box-shadow:inset 0 0 0 1px #6b4a1a,inset 0 0 0 2px #f0d79b8c,1px 3px 5px #0009; text-shadow:0 1px 0 #f4d99166 }
+.brass:active { transform:translateY(1px) }
+.ink { min-height:48px; border:0; background:none; font-weight:700; text-decoration:underline; text-decoration-thickness:1.500px; text-underline-offset:5px; color:var(--ink) }
+.deeds { display:grid; gap:6px; margin-top:18px }
+
+/* ---- Museum card and register ---- */
+dialog { border:0; padding:0; color:var(--ink); background:none; max-width:none; max-height:none }
+.sheet { margin:auto auto 0; width:min(100%,460px); max-height:100dvh; overflow:auto; overscroll-behavior:contain; padding:30px 12px calc(14px + var(--foot)); scrollbar-width:none }
+.sheet::backdrop { background:#0d1511c7 }
+.card { position:relative; padding:20px 22px 14px; text-align:center; box-shadow:0 0 0 1px #8d6b3d66,3px 8px 20px #0009 }
+.card:after { content:""; position:absolute; inset:7px; border:1px solid #6b4c2c73; pointer-events:none }
+.card > * { position:relative; z-index:1 }
+.card h2 { font:400 1.75rem/1.14 var(--plate); letter-spacing:.01em; text-wrap:balance }
+.number { font:400 1.0625rem/1.4 var(--plate); color:var(--vermilion-ink) }
+.state { color:var(--faded-ink); margin-bottom:12px }
+.patch { position:relative; height:154px; margin:-4px auto 14px; max-width:320px; overflow:hidden; background:var(--pine) url(assets/ui/wallpaper.webp) 50% 40%/240px; box-shadow:inset 0 0 0 1px #14231f,inset 2px 5px 12px #050c09a6,0 0 0 4px #7a4a28,0 0 0 5px #3d2212 }
+.patch .hook { top:12px }
+.patch .ghost { inset:40px 50% auto; width:150px; height:210px; margin-left:-75px; opacity:1 }
+.patch .tag { top:49px; margin-left:4px }
+.pencil { margin-top:12px; padding-top:12px; border-top:1px dashed #6b4c2c80; color:#4a4238 }
+.pencil:empty { display:none }
+.book { position:relative; padding:9px 9px 11px 26px; border-radius:7px 11px 11px 7px; background:linear-gradient(90deg,#0b1510 0,#22382d 9px,#132019 17px,#0000 24px),#294235; box-shadow:inset 0 0 0 1px #0b1510,inset 0 1px 0 #ffffff24,3px 9px 22px #000a }
+.book:before { content:""; position:absolute; left:11px; top:26px; bottom:26px; width:0; border-left:3px dashed #d8b877; opacity:.75 }
+.page { position:relative; padding:20px 18px 14px 44px; border-radius:2px 6px 6px 2px; background:linear-gradient(90deg,#0000 31px,#a83c2899 31px 32.500px,#0000 32.500px),linear-gradient(90deg,#3a22123d,#0000 14px),#f0d7ae url(assets/ui/paper.webp) 0 0/300px; box-shadow:2px 2px 0 #d8bd90,4px 4px 0 #b99a68 }
+.page h2 { font:400 1.625rem/1.15 var(--plate); margin-bottom:8px }
+.page dl div { display:flex; gap:10px; align-items:baseline; padding:9px 0 4px; border-bottom:1px solid #3f665680 }
+.page dt { width:44px; flex:none; font-size:.9375rem; color:var(--faded-ink) }
+.page dd { font-weight:700 }
+.page dd.blank { font-weight:500; color:var(--faded-ink) }
+.entry { margin-top:16px; min-height:128px }
+.entry h3 { font-size:1.125rem; line-height:1.3; font-weight:700; margin-bottom:4px }
+.fine { margin-top:8px; font-size:.9375rem; line-height:1.4; color:var(--faded-ink) }
+.page .deeds { margin-top:12px }
+
+/* ---- Ceremony ---- */
+.ceremony { position:fixed; inset:0; width:100%; height:100dvh; background:var(--night); overflow:hidden }
+.ceremony[open] { display:grid; grid-template:minmax(0,1fr) auto/minmax(0,1fr) }
+.ceremony::backdrop { background:var(--night) }
+.stage { position:relative; min-height:0; min-width:0 }
+.stage canvas { position:absolute; inset:0; width:100%; height:100% }
+.stage img { position:absolute; left:50%; top:5%; translate:-50% 0; height:auto; width:min(98vw,calc(58dvh*.8)); -webkit-mask:url(assets/ui/frame-mask.webp) 48.7% 40.9%/89.39% 98.43% no-repeat; mask:url(assets/ui/frame-mask.webp) 48.7% 40.9%/89.39% 98.43% no-repeat }
+.stage .parcel { display:none; inset:8% auto auto 50%; height:84%; max-width:92vw; aspect-ratio:1003/1380; translate:-50% 0 }
+[data-stage=still] canvas,[data-stage=away] canvas,[data-stage=away] #ceremonyBadge { display:none }
+[data-stage=away] .parcel { display:block }
+.knob { position:absolute; z-index:3; right:12px; top:calc(12px + env(safe-area-inset-top,0px)); width:48px; height:48px; padding:0; border:0; border-radius:50%; background:radial-gradient(circle at 34% 28%,#ffedb8,#d8aa4e 30%,#9b6d25 74%,#6d4814); box-shadow:inset 0 0 0 1px #5d3c10,1px 4px 7px #000a }
+.knob svg { width:26px; height:26px; display:block; margin:auto; fill:none; stroke:#22180e; stroke-width:2.400; stroke-linecap:round }
+.side { width:min(100%,480px); justify-self:center; padding:0 14px calc(12px + var(--foot)); display:grid; gap:12px }
+.label-card { padding:12px 18px 13px }
+.label-card:after { inset:5px }
+.label-card h2 { font-size:1.375rem }
+.label-card .number { line-height:1.3; font-size:1rem }
+.label-card .state { margin:0 }
+.label-card .date { font-weight:700 }
+.label-card .note { margin-top:6px }
+.note:empty { display:none }
+.first .label-card { opacity:0; transform:translateY(16px) }
+.first.landed .label-card { opacity:1; transform:none }
+.switches { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+.switches button[hidden] { display:none }
+.switches button[hidden] + button,.switches button:has(+ [hidden]) { grid-column:1/-1 }
+
+/* ---- Bigger walls ---- */
+@media (max-width:374px) { .plaque { padding-inline:2px } .entrance { padding-inline:9px } .drawer,.tabs { gap:4px } .tabs button { padding:0 7px } .order select { padding-right:22px } .enamel { padding-inline:10px; font-size:1.0625rem } .page { padding-left:38px } }
+@media (max-width:349px) { .tabs button,.order select { font-size:.875rem; padding-inline:5px } .order select { padding-right:20px } }
+@media (min-width:600px) { .wall { grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 28px } main { padding-inline:28px } .entrance { padding-inline:28px } .badge b { font-size:1.0625rem } .sheet { margin:auto } }
+@media (min-width:860px) { .wall { grid-template-columns:repeat(4,minmax(0,1fr)) } .plaque { width:520px } .tally { grid-template-columns:repeat(64,1fr); max-width:none } h1 { font-size:2.75rem } .drawer { margin-top:20px } }
+@media (min-width:1120px) { .wall { grid-template-columns:repeat(5,minmax(0,1fr)); gap:46px 40px } .entrance { padding-inline:40px } main { padding:30px 40px 150px } }
+@media (min-width:1360px) { .wall { grid-template-columns:repeat(6,minmax(0,1fr)) } }
+@media (hover:hover) { .place button:hover .nameplate { filter:brightness(1.08) } .tabs button:hover { filter:brightness(1.05) } .enamel:not([disabled]):hover,.brass:hover,.knob:hover { filter:brightness(1.09) } }
+/* Room beside the picture: the label moves to the wall next to it, as in a gallery */
+@media (min-aspect-ratio:3/2) {
+  .stage img { width:calc(88dvh*.8) }
+  .ceremony[open] { grid-template:minmax(0,1fr)/minmax(0,1fr) }
+  .side { position:absolute; left:calc(50% + 29dvh + 26px); top:0; bottom:0; width:min(320px,calc(50vw - 29dvh - 40px)); padding:0; align-content:center }
+  .label-card { padding:20px 18px } .label-card h2 { font-size:1.625rem; margin:2px 0 } .label-card .date { margin-top:12px }
+}
+@media (max-height:660px) { .label-card { padding:8px 14px 9px } .label-card h2 { font-size:1.1875rem } .label-card p { font-size:.9375rem; line-height:1.35 } .side { gap:8px } .switches button { min-height:46px } }
+@media (forced-colors:active) { .enamel,.brass,.nameplate,.tabs button { border:1px solid } }

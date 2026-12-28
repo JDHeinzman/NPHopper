@@ -22,7 +22,7 @@ export async function createCeremony(cv,{park,base='./',still=null,sound=true,re
  const x=cv.getContext('2d'),MAP=TIERS[park.tier],END_REAL=MAP.at(-1)[0],IM={};
  const cue=(t,a=0,b=1)=>{for(let i=1;i<MAP.length;i++)if(t<=MAP[i][a])return mix(MAP[i-1][b],MAP[i][b],P(t,MAP[i-1][a],MAP[i][a]));return MAP.at(-1)[b]};
  await loadFonts(base);
- for(const n of[...FRAME,'plate','stud0','stud1','paper','final'])IM[n]=await load(`${base}shared/${n}.webp`);
+ for(const n of[...FRAME,'plate','stud0','stud1','paper','final'])IM[n]=await load(`${base}shared/${n==='final'&&park.scene!=='custom'?'final-shape':n}.webp`); // only Yellowstone may load Yellowstone's portrait; the rest need just its outline
  // What draws inside the window, and which frame it hangs in
  let scene,ownFrame=false,status='ceremony';
  if(park.scene==='custom'){scene=await(await import(`../${park.slug}/scene.js`)).default({x,base:`${base}${park.slug}/`,IM})}
@@ -83,7 +83,8 @@ export async function createCeremony(cv,{park,base='./',still=null,sound=true,re
  // Message in at most three lines, centred under the badge
  function say(top,f,m){const ls=park.lines||wrap(park.message,W-40);x.globalAlpha=m;x.fillStyle='#f4e7c8';ls.forEach((l,i)=>x.fillText(l,W/2,top+12*(1-m)+i*f*1.4));x.globalAlpha=1}
  function wrap(s,w){if(x.measureText(s).width<=w)return[s];const a=s.split(' ');let best=null;for(let i=1;i<a.length;i++){const l=[a.slice(0,i).join(' '),a.slice(i).join(' ')],z=Math.max(...l.map(q=>x.measureText(q).width))-(/[.!?]$/.test(l[0])?40:0);if(!best||z<best[0])best=[z,l]}return best[1]}
- const geo=()=>{const s=Math.min((W-8)/997,.8*H/1379),bh=1379*s;return{s,bh,top:Math.max(H*.06,(H-bh)*.4)}};
+ const geo=()=>{const s=Math.min((W-8)/997,Math.max(.58*H,Math.min(.8*H,H-5.8*cl(W*.05,17,24)))/1379), // very short screens keep room for the message below the frame
+  bh=1379*s;return{s,bh,top:Math.max(H*.06,(H-bh)*.4)}};
  function text(f,w=500){x.fillStyle='#f4e7c8';x.textAlign='center';x.font=`${w} ${f}px ${BIT}`;x.letterSpacing='0px'}
  function render(real,still=false){
   const t=cue(real),q=!!park.quiet;x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;glow(W,H,t);if(status==='missing-art')return missing();

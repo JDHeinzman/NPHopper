@@ -2,40 +2,97 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#14231f" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2c1a0e" />
+    <meta name="description" content="A wall with a hook for every U.S. national park. Reach a park and its portrait hangs itself." />
     <title>NPHopper — The Long Wall</title>
+    <link rel="preload" href="prototypes/animations/shared/bevan.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="app.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="logo" href="#top"><span>✦</span> NP<span>Hopper</span></a>
-      <div class="header-actions"><span class="status-dot"></span><span>Personal wall</span><button id="checkInButton">Check in now <b>↗</b></button></div>
+    <!-- Brass, drawn once and hung sixty-four times -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <radialGradient id="brass" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#ffedb8" /><stop offset=".3" stop-color="#d8aa4e" /><stop offset=".72" stop-color="#92651f" /><stop offset="1" stop-color="#5d3c10" /></radialGradient>
+        <linearGradient id="brassBar" x1="0" x2="1"><stop offset="0" stop-color="#7d551a" /><stop offset=".38" stop-color="#f0ce7f" /><stop offset="1" stop-color="#7a5016" /></linearGradient>
+        <symbol id="hook" viewBox="0 0 40 52">
+          <path d="M21 14v16c0 6.500 7.500 8.500 10.500 3.500" transform="translate(2.500 3)" fill="none" stroke="#0b1510" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" />
+          <circle cx="22" cy="14.500" r="10.500" fill="#0b1510" opacity=".42" />
+          <circle cx="20" cy="12" r="10" fill="url(#brass)" stroke="#4c300c" stroke-width=".8" />
+          <circle cx="20" cy="12" r="6.300" fill="none" stroke="#6d4814" stroke-opacity=".65" stroke-width=".9" />
+          <path d="M20 13v17c0 7.500 8.500 9.500 11.500 3" fill="none" stroke="#56360d" stroke-width="5.400" stroke-linecap="round" />
+          <path d="M20 13v17c0 7.500 8.500 9.500 11.500 3" fill="none" stroke="url(#brassBar)" stroke-width="3.900" stroke-linecap="round" />
+          <circle cx="19" cy="11.500" r="3.300" fill="url(#brass)" stroke="#5d3c10" stroke-width=".5" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="entrance">
+      <div class="plaque">
+        <p class="maker">NPHopper</p>
+        <h1>The Long Wall</h1>
+        <p class="count"><b id="earnedCount">0</b> of <span id="hookCount">64</span> portraits hung</p>
+        <div class="tally" id="tally" aria-hidden="true"></div>
+        <p class="remark" id="remark"></p>
+      </div>
+      <div class="drawer">
+        <div class="tabs" id="filters" role="group" aria-label="Show on the wall">
+          <button data-filter="all" aria-pressed="true">All <b></b></button><button data-filter="earned" aria-pressed="false">Hung <b></b></button><button data-filter="visited" aria-pressed="false">Been before <b></b></button>
+        </div>
+        <label class="order"><span class="unseen">Order of the wall</span><select id="sortSelect"><option value="number">1–64</option><option value="name">A–Z</option></select></label>
+      </div>
     </header>
 
     <main id="top">
-      <section class="intro">
-        <div><p class="kicker">Your national park collection</p><h1>The Long Wall</h1><p class="lede">Every place you wander becomes a little portrait to hang here.</p></div>
-        <div class="progress-card"><span>Collection</span><strong><b id="earnedCount">0</b> / 64</strong><div class="progress-track"><i id="progressFill"></i></div><small id="progressCopy">Your first story is waiting.</small></div>
-      </section>
-
-      <section class="controls" aria-label="Wall controls"><div class="region-tabs"><button class="selected">All parks</button><button>Earned</button><button>Been before</button></div><label>Sort <select id="sortSelect"><option value="number">Badge number</option><option value="name">Park name</option></select></label></section>
-      <section class="wall" id="wall" aria-live="polite"></section>
+      <ol class="wall" id="wall" aria-label="The wall"></ol>
+      <p class="bare paper" id="bare" hidden></p>
     </main>
 
-    <footer><span>Made for the long way around.</span><span>64 hooks · 1 hidden hopper in every badge</span></footer>
+    <footer class="skirting"><p>Made for the long way around.</p><p>Not affiliated with the National Park Service.</p></footer>
 
-    <div class="checkin-sheet" id="checkinSheet" aria-hidden="true"><div class="sheet-backdrop"></div><div class="sheet-card"><button class="close-sheet" id="closeSheet" aria-label="Close">×</button><div class="sheet-lamp">✦</div><p class="kicker" id="sheetKicker">A new arrival</p><h2 id="sheetTitle">Where are you wandering?</h2><p id="sheetCopy">NPHopper checks your location on this device. Your badge unlocks only when you are inside a park's arrival zone.</p><button class="sheet-secondary" id="useLocationButton">Check my location</button><small class="location-note" id="locationNote">Your location stays on this device during the check.</small></div></div>
+    <button class="enamel" id="checkInButton"><img src="prototypes/animations/shared/stud0.webp" alt="" />Check in<img src="prototypes/animations/shared/stud1.webp" alt="" /></button>
 
-    <div class="ceremony" id="ceremony" role="dialog" aria-modal="true" aria-labelledby="ceremonyName" aria-hidden="true">
-      <div class="ceremony-frame">
-        <button class="close-ceremony" id="closeCeremony" aria-label="Close ceremony">×</button>
-        <div class="ceremony-stage"><canvas id="ceremonyCanvas" aria-hidden="true"></canvas><img id="ceremonyBadge" alt="" /></div>
-        <div class="ceremony-copy"><p class="kicker" id="ceremonyNumber">Badge 01</p><h2 id="ceremonyName">Yellowstone</h2><p id="ceremonyMessage"></p></div>
-        <div class="ceremony-actions"><button id="replayButton" class="quiet-button">Skip</button><button id="claimBadge" class="claim-button">Hang it on the wall →</button><button id="soundButton" class="quiet-button" aria-pressed="true">Sound on</button></div>
-        <p class="unseen" id="ceremonySay" aria-live="polite"></p>
+    <!-- A park whose portrait has not arrived yet -->
+    <dialog class="sheet" id="lockedSheet" aria-labelledby="lockedName">
+      <div class="card paper">
+        <div class="patch" aria-hidden="true"><i class="ghost"></i><svg class="hook"><use href="#hook" /></svg><span class="tag" id="lockedTag">Been before</span></div>
+        <p class="number" id="lockedNumber"></p>
+        <h2 id="lockedName" tabindex="-1" autofocus></h2>
+        <p class="state" id="lockedState"></p>
+        <p id="lockedCopy"></p>
+        <p class="pencil" id="lockedVisited"></p>
+        <div class="deeds"><button class="enamel" id="lockedCheckIn">I’m at the park</button><button class="ink" data-close>Back to the wall</button></div>
       </div>
-    </div>
+    </dialog>
+
+    <!-- The visitors' register: location check-in -->
+    <dialog class="sheet" id="register" aria-labelledby="registerTitle">
+      <div class="book"><div class="page">
+        <h2 id="registerTitle" tabindex="-1" autofocus>Visitors’ Register</h2>
+        <dl><div><dt>Date</dt><dd id="registerDate"></dd></div><div><dt>Park</dt><dd id="registerPark">not found yet</dd></div></dl>
+        <div class="entry" role="status"><h3 id="registerHead"></h3><p id="registerCopy"></p></div>
+        <div class="deeds"><button class="enamel" id="useLocationButton">Find where I am</button><button class="ink" data-close>Close the book</button></div>
+        <p class="fine">Works without a phone signal or internet. Your location is checked on this phone and stays here.</p>
+      </div></div>
+    </dialog>
+
+    <!-- The ceremony, and every replay after it -->
+    <dialog class="ceremony" id="ceremony" aria-labelledby="ceremonyName">
+      <button class="knob" id="closeCeremony" data-close aria-label="Back to the wall"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg></button>
+      <div class="stage"><canvas id="ceremonyCanvas" aria-hidden="true"></canvas><img id="ceremonyBadge" alt="" hidden /><div class="parcel" id="parcel" aria-hidden="true"></div></div>
+      <div class="side">
+        <div class="card paper label-card" id="ceremonyCard">
+          <p class="number" id="ceremonyNumber"></p>
+          <h2 id="ceremonyName"></h2>
+          <p class="state" id="ceremonyState"></p>
+          <p class="date" id="ceremonyDate"></p>
+          <p class="note" id="ceremonyMessage"></p>
+        </div>
+        <div class="switches"><button class="brass" id="replayButton">Skip</button><button class="brass" id="soundButton" aria-pressed="true">Sound on</button></div>
+      </div>
+      <p class="unseen" id="ceremonySay" aria-live="polite"></p>
+    </dialog>
+
     <script src="prototypes/park-locations.js"></script><script src="app.js"></script>
   </body>
 </html>

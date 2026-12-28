@@ -11,99 +11,185 @@ parks.forEach((park) => { park.slug = assetSlugs[park.name] || park.slug; park.i
 // Unlock messages, sounds and motion for all 64 parks, built from the storyboards.
 const ceremonyData = fetch(`${ceremonies}parks.json`).then((r) => { if (!r.ok) throw new Error('Ceremony data not found'); return r.json(); });
 ceremonyData.catch(() => {});
+// Only earned parks ever have their picture requested or named in the page.
 const defaultMessage = (park) => `The ${park.name} portrait found its hook. That one counts.`;
 
 const previouslyVisited = new Set(['Redwood','Sequoia','Yosemite','Rocky Mountain','Biscayne','Everglades','Hawaiʻi Volcanoes','Gateway Arch','Glacier','Great Smoky Mountains','Big Bend']);
-const savedEarned = JSON.parse(localStorage.getItem('nphopper-earned') || '[]');
-const savedUnlocks = JSON.parse(localStorage.getItem('nphopper-unlocks') || '{}');
+const saved = (key, empty) => { try { return JSON.parse(localStorage.getItem(key)) || empty; } catch { return empty; } };
+const savedUnlocks = saved('nphopper-unlocks', {});
 const state = {
   // Legacy preview-only entries are intentionally discarded unless they have a check-in record.
-  earned: savedEarned.filter((name) => Boolean(savedUnlocks[name])),
-  unlocks: savedUnlocks,
-  visited: [...previouslyVisited], sort:'number', filter:'all'
+  earned: saved('nphopper-earned', []).filter((name) => Boolean(savedUnlocks[name])),
+  unlocks: savedUnlocks, sort:'number', filter:'all'
 };
 const $ = (id) => document.getElementById(id);
 const wall = $('wall');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const states = (park) => park.state.replaceAll(' · ', '\u00a0· '); // a list never starts a line with its dot
+const two = (n) => String(n).padStart(2, '0');
+const catalogue = (n) => `<span class="unseen">Number ${n}</span><span aria-hidden="true">N<i class="no">o</i>${two(n)}</span>`;
+const isEarned = (park) => state.earned.includes(park.name);
+const beenBefore = (park) => previouslyVisited.has(park.name) && !isEarned(park);
+const unlockDate = (park) => { const at = state.unlocks[park.name]?.unlockedAt; return at ? new Intl.DateTimeFormat(undefined, { dateStyle:'long' }).format(new Date(at)) : ''; };
 
+/* ---- The wall ---- */
+const hook = '<svg class="hook" aria-hidden="true"><use href="#hook"/></svg>';
+const wire = '<svg class="wire" viewBox="0 0 60 26" preserveAspectRatio="none" aria-hidden="true"><path d="M30 1L2 26M30 1l28 25" fill="none" stroke="#1c120a" stroke-opacity=".55" stroke-width="3" transform="translate(1.5 2)"/><path d="M30 1L2 26M30 1l28 25" fill="none" stroke="#c39a52" stroke-width="1.700"/></svg>';
+function place(park) {
+  const earned = isEarned(park), before = beenBefore(park), lean = ((park.number * 37) % 11 - 5) * .16; // hung by hand, so never perfectly level
+  const says = `${park.name}, ${park.state}, number ${park.number}. ${earned ? `Hung. Unlocked ${unlockDate(park)}` : before ? 'Been before NPHopper. Still locked' : 'Empty hook. Locked'}`;
+  const spot = earned
+    ? `<span class="swing" style="--lean:${lean.toFixed(2)}deg">${wire}<span class="badge"><span class="cut"><img src="${park.image}" alt="" width="1122" height="1402" loading="lazy" decoding="async"><span class="parcel"></span></span><b><span>N<i class="no">o</i>${two(park.number)}</span></b></span></span>${hook}`
+    : `<i class="ghost"></i>${hook}${before ? '<span class="tag-wrap"><span class="tag">Been before</span></span>' : ''}<span class="ghost-number">N<i class="no">o</i>${two(park.number)}</span>`;
+  return `<li class="place ${earned ? 'earned' : before ? 'before' : 'empty'}"><button data-park="${park.number}" aria-label="${says}"><span class="spot" aria-hidden="true">${spot}</span><span class="nameplate" aria-hidden="true"><strong>${park.name}</strong><small>${states(park)}</small></span></button></li>`;
+}
+const shows = { all:() => true, earned:isEarned, visited:beenBefore };
 function render() {
-  const rows = [...parks].sort((a,b) => state.sort === 'name' ? a.name.localeCompare(b.name) : a.number-b.number).filter((park) => state.filter === 'all' || (state.filter === 'earned' ? state.earned.includes(park.name) : state.visited.includes(park.name) && !state.earned.includes(park.name)));
-  wall.innerHTML = rows.map((park) => {
-    const earned = state.earned.includes(park.name), visited = state.visited.includes(park.name), cls = earned ? 'earned' : visited ? 'pencil' : 'ghost';
-    const action = `openCeremony(${park.number})`;
-    return `<article class="tile"><button onclick="${action}" aria-label="${park.name}, badge ${park.number}, ${earned ? 'earned' : visited ? 'visited before NPHopper, still locked' : 'locked'}"><div class="tile-art ${cls}">${earned ? `<img src="${park.image}" alt="${park.name} badge" loading="lazy">` : ''}<span>${String(park.number).padStart(2,'0')}</span>${earned ? '<i class="mark">✦</i>' : visited ? '<i class="mark">✓</i>' : ''}</div><div class="tile-label"><div><strong>${park.name}</strong><small>${park.state}</small></div><b class="tile-number">№ ${String(park.number).padStart(2,'0')}</b></div></button></article>`;
-  }).join('');
-  const count = state.earned.length; $('earnedCount').textContent = count; $('progressFill').style.width = `${count / 64 * 100}%`; $('progressCopy').textContent = count ? `${64-count} hooks still waiting.` : 'Your first story is waiting.';
+  const order = state.sort === 'name' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => a.number - b.number;
+  const rows = [...parks].sort(order).filter(shows[state.filter]), hung = parks.filter(isEarned).length, left = parks.length - hung;
+  wall.innerHTML = rows.map(place).join('');
+  $('bare').hidden = rows.length > 0;
+  $('bare').textContent = state.filter === 'earned' ? 'Nothing hangs here yet. Reach a park, check in, and the first portrait will see itself up.' : 'Every place you had been before now has its portrait.';
+  $('earnedCount').textContent = hung; $('hookCount').textContent = parks.length;
+  $('tally').innerHTML = [...parks].sort((a, b) => a.number - b.number).map((park) => `<i${isEarned(park) ? ' class="hung"' : ''}></i>`).join('');
+  $('remark').textContent = !hung ? 'All these hooks. Pick a direction.' : left ? `${left} ${left === 1 ? 'hook' : 'hooks'} still waiting.` : 'That’s all of them. For now.';
+  document.querySelectorAll('#filters button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.filter === state.filter); b.querySelector('b').textContent = parks.filter(shows[b.dataset.filter]).length; });
+  watchSwing();
 }
+// A picture that cannot be fetched (unlocked somewhere with no signal) waits on its hook in brown paper until it arrives.
+wall.addEventListener('error', (event) => { if (event.target.tagName === 'IMG') event.target.closest('.badge').classList.add('away'); }, true);
+window.addEventListener('online', () => { if (wall.querySelector('.away')) render(); });
+// Portraits give one small swing as they come into view and then hang still, so an idle wall costs no battery.
+let swings = null;
+function watchSwing() {
+  swings?.disconnect(); if (calm.matches || !('IntersectionObserver' in window)) return;
+  swings = new IntersectionObserver((seen) => seen.forEach(({ isIntersecting, target }) => target.classList.toggle('stir', isIntersecting)), { threshold:.35 });
+  wall.querySelectorAll('.earned').forEach((tile) => swings.observe(tile));
+}
+wall.addEventListener('click', (event) => { const tile = event.target.closest('[data-park]'); if (tile) openCeremony(tile.dataset.park); });
+$('filters').addEventListener('click', (event) => { const tab = event.target.closest('button'); if (tab) { state.filter = tab.dataset.filter; render(); } });
+$('sortSelect').onchange = (event) => { state.sort = event.target.value; render(); };
 
-let ceremonyPark = parks.find((park) => park.name === 'Yellowstone');
-let player = null, opening = 0, returnFocus = null, soundOn = localStorage.getItem('nphopper-sound') !== 'off';
-const showSound = () => { $('soundButton').textContent = soundOn ? 'Sound on' : 'Sound off'; $('soundButton').setAttribute('aria-pressed', soundOn); };
-const showClaim = () => { const has = state.earned.includes(ceremonyPark.name); $('claimBadge').textContent = has ? 'On the wall ✓' : 'Hang it on the wall →'; $('claimBadge').disabled = has; };
-function ceremonyStage(stage) { // loading, playing, done, or still (no animation available: show the finished badge)
-  $('ceremony').dataset.stage = stage;
-  $('replayButton').textContent = stage === 'playing' ? 'Skip' : 'Play again';
-  $('replayButton').hidden = stage === 'loading' || stage === 'still';
-  $('soundButton').hidden = stage === 'still';
+/* ---- Sheets: native dialogs, so focus, Escape and the back of the page are handled by the browser ---- */
+const show = (sheet) => { if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; };
+document.querySelectorAll('dialog').forEach((sheet) => sheet.addEventListener('click', (event) => {
+  if (event.target.closest('[data-close]') || (event.target === sheet && sheet.classList.contains('sheet'))) sheet.close();
+}));
+
+/* ---- A locked park ---- */
+function showLockedPark(park) {
+  const before = beenBefore(park);
+  $('lockedNumber').innerHTML = catalogue(park.number); $('lockedName').textContent = park.name; $('lockedState').textContent = states(park);
+  $('lockedCopy').textContent = 'This hook is empty. The portrait is waiting for you to check in from inside the park. Then it will come and hang itself.';
+  $('lockedVisited').textContent = before ? 'You’ve marked this one as visited before NPHopper. We believe you, but it stays locked until NPHopper records a visit.' : '';
+  $('lockedTag').hidden = !before;
+  show($('lockedSheet'));
 }
-async function openCeremony(number = 1) {
-  const id = ++opening; player?.destroy(); player = null;
-  if (!$('ceremony').classList.contains('open')) returnFocus = document.activeElement;
-  const park = ceremonyPark = parks.find((p) => p.number === Number(number)) || parks[0];
-  if (!state.earned.includes(park.name)) { showLockedPark(park); return; }
-  $('ceremonyBadge').src = park.image; $('ceremonyBadge').alt = `${park.name} badge`;
-  const unlockedAt = state.unlocks[park.name]?.unlockedAt;
-  const unlockDate = unlockedAt ? new Intl.DateTimeFormat(undefined, { dateStyle:'medium' }).format(new Date(unlockedAt)) : 'Arrival recorded';
-  $('ceremonyNumber').textContent = `Badge ${String(park.number).padStart(2,'0')} · Unlocked ${unlockDate}`; $('ceremonyName').textContent = park.name; $('ceremonyMessage').textContent = ''; $('ceremonySay').textContent = '';
-  showClaim(); showSound(); ceremonyStage('loading');
-  $('ceremony').classList.add('open'); $('ceremony').setAttribute('aria-hidden','false'); $('closeCeremony').focus();
+$('lockedCheckIn').onclick = () => { $('lockedSheet').close(); openRegister(); };
+
+/* ---- The ceremony, and every replay ---- */
+let ceremonyPark = null, player = null, opening = 0, soundOn = localStorage.getItem('nphopper-sound') !== 'off';
+const showSound = () => { $('soundButton').textContent = soundOn ? 'Sound on' : 'Sound off'; $('soundButton').setAttribute('aria-pressed', soundOn); };
+function ceremonyStage(stage) { // loading, playing, done, still (no animation: show the finished badge) or away (no picture on this phone yet)
+  $('ceremony').dataset.stage = stage;
+  $('replayButton').textContent = stage === 'playing' ? 'Skip' : stage === 'away' ? 'Look again' : 'Play it again';
+  $('replayButton').hidden = stage === 'loading' || stage === 'still';
+  $('soundButton').hidden = stage === 'still' || stage === 'away';
+  $('ceremonyBadge').hidden = stage !== 'still';
+  if (stage === 'done' || stage === 'still' || stage === 'away') $('ceremony').classList.add('landed');
+}
+const hasPicture = (park) => new Promise((yes) => { const img = $('ceremonyBadge'); img.onload = () => yes(true); img.onerror = () => yes(false); img.src = park.image; });
+async function openCeremony(number, first = false) {
+  const park = parks.find((p) => p.number === Number(number)); if (!park) return;
+  if (!isEarned(park)) { showLockedPark(park); return; }
+  const id = ++opening; player?.destroy(); player = null; ceremonyPark = park;
+  $('ceremonyBadge').removeAttribute('src'); $('ceremonyBadge').alt = `${park.name} badge`;
+  $('ceremonyNumber').innerHTML = catalogue(park.number); $('ceremonyName').textContent = park.name; $('ceremonyState').textContent = states(park);
+  $('ceremonyDate').textContent = unlockDate(park) ? `Unlocked ${unlockDate(park)}` : 'Arrival recorded';
+  $('ceremonyMessage').textContent = ''; $('ceremonySay').textContent = '';
+  $('ceremony').classList.toggle('first', first); $('ceremony').classList.remove('landed');
+  showSound(); ceremonyStage('loading'); show($('ceremony'));
   let message = defaultMessage(park);
-  const done = () => { if (id !== opening) return; ceremonyStage('done'); $('ceremonySay').textContent = `${park.name}, badge ${park.number}. ${message}`; };
   try {
-    const [data, { createCeremony }] = await Promise.all([ceremonyData, import(`./${ceremonies}player/ceremony.js`)]);
-    const own = data.find((p) => p.slug === park.slug); message = own.message;
+    const own = (await ceremonyData).find((p) => p.slug === park.slug); message = own.message;
+    const { createCeremony } = await import(`./${ceremonies}player/ceremony.js`);
     if (id !== opening) return;
-    const made = await createCeremony($('ceremonyCanvas'), { park:own, base:ceremonies, sound:soundOn, prompt:'', onDone:done });
+    const made = await createCeremony($('ceremonyCanvas'), { park:own, base:ceremonies, sound:soundOn, prompt:'',
+      onLanded:() => { if (id === opening) $('ceremony').classList.add('landed'); },
+      onDone:() => { if (id !== opening) return; ceremonyStage('done'); $('ceremonySay').textContent = `${park.name}, number ${park.number}. ${message}`; } });
     if (id !== opening) { made.destroy(); return; }
     if (made.status === 'missing-art') { made.destroy(); throw new Error('Badge picture not found'); }
     player = made; ceremonyStage('playing'); player.play();
   } catch (error) {
     if (id !== opening) return;
     console.warn('Showing the finished badge instead of the ceremony:', error.message);
-    $('ceremonyMessage').textContent = message; ceremonyStage('still');
+    const here = await hasPicture(park); if (id !== opening) return;
+    $('ceremonyMessage').textContent = here ? message : 'Your visit is safely recorded. The portrait itself is still on its way and will arrive when your phone is back online.';
+    ceremonyStage(here ? 'still' : 'away');
   }
 }
-function closeCeremony() { opening++; player?.destroy(); player = null; $('ceremony').classList.remove('open'); $('ceremony').setAttribute('aria-hidden','true'); $('checkinSheet').classList.remove('open'); $('checkinSheet').setAttribute('aria-hidden','true'); returnFocus?.focus?.(); returnFocus = null; }
-function showLockedPark(park) {
-  $('sheetKicker').textContent = 'Still waiting on the wall';
-  $('sheetTitle').textContent = park.name;
-  $('sheetCopy').textContent = state.visited.includes(park.name) ? 'You marked this as a past visit, but NPHopper has not recorded an in-park check-in yet. The badge stays locked until you check in from the park.' : 'This portrait is locked. Visit the park and check in from inside its arrival zone to reveal the badge and ceremony.';
-  $('useLocationButton').textContent = 'Check my location'; $('locationNote').textContent = 'No badge artwork is loaded until the location check succeeds.';
-  $('checkinSheet').classList.add('open'); $('checkinSheet').setAttribute('aria-hidden','false');
-}
-function showComingSoon(name) { const park = parks.find((p) => p.name === name); if (park) openCeremony(park.number); }
-window.openCeremony = openCeremony; window.showComingSoon = showComingSoon;
-
-$('checkInButton').onclick = () => { $('sheetKicker').textContent = 'A new arrival'; $('sheetTitle').textContent = 'Where are you wandering?'; $('sheetCopy').textContent = "NPHopper checks your location on this device. Your badge unlocks only when you are inside a park's arrival zone."; $('useLocationButton').textContent = 'Check my location'; $('locationNote').textContent = 'Your location stays on this device during the check.'; $('checkinSheet').classList.add('open'); $('checkinSheet').setAttribute('aria-hidden','false'); };
-$('closeSheet').onclick = () => { $('checkinSheet').classList.remove('open'); $('checkinSheet').setAttribute('aria-hidden','true'); };
-$('closeCeremony').onclick = closeCeremony;
-$('claimBadge').onclick = () => {};
-$('replayButton').onclick = () => { if (!player) return; if (player.running) player.skip(); else { $('ceremonySay').textContent = ''; ceremonyStage('playing'); player.play(); } };
+$('ceremony').addEventListener('close', () => {
+  opening++; player?.destroy(); player = null; $('ceremonyBadge').removeAttribute('src');
+  wall.querySelector(`[data-park="${ceremonyPark?.number}"]`)?.focus({ preventScroll:!$('ceremony').classList.contains('first') });
+});
+$('replayButton').onclick = () => {
+  if ($('ceremony').dataset.stage === 'away') { openCeremony(ceremonyPark.number); render(); return; }
+  if (!player) return;
+  if (player.running) player.skip(); else { $('ceremonySay').textContent = ''; ceremonyStage('playing'); player.play(); }
+};
 $('soundButton').onclick = () => { soundOn = !soundOn; localStorage.setItem('nphopper-sound', soundOn ? 'on' : 'off'); player?.set({ sound:soundOn }); showSound(); };
 window.addEventListener('resize', () => player?.resize());
+
+/* ---- The visitors' register: the location gate. A badge unlocks only when the whole uncertainty circle fits inside an arrival zone. ---- */
 const distanceMeters = (position, anchor) => { const earth = 6371000, rad = Math.PI / 180, dLat = (anchor[0] - position.latitude) * rad, dLon = (anchor[1] - position.longitude) * rad; const x = Math.sin(dLat / 2) ** 2 + Math.cos(position.latitude * rad) * Math.cos(anchor[0] * rad) * Math.sin(dLon / 2) ** 2; return 2 * earth * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); };
-function findArrival(position) {
-  const candidates = [];
-  for (const park of parks) for (const [lat, lon, radiusM] of (window.NPHopperParkLocations[park.name] || [])) { const distance = distanceMeters(position.coords, [lat, lon]); if (distance + position.coords.accuracy <= radiusM) candidates.push({ park, distance }); }
-  return candidates.sort((a, b) => a.distance - b.distance)[0];
+const anchorsByDistance = (position) => parks.flatMap((park) => (window.NPHopperParkLocations[park.name] || []).map(([lat, lon, radius]) => ({ park, radius, distance:distanceMeters(position.coords, [lat, lon]) }))).sort((a, b) => a.distance - b.distance);
+const findArrival = (position) => anchorsByDistance(position).find(({ distance, radius }) => distance + position.coords.accuracy <= radius);
+const far = (meters) => { const miles = meters / 1609.344; return miles < 10 ? `${Math.max(.1, miles).toFixed(1)} miles` : `${Math.round(miles).toLocaleString()} miles`; };
+let checking = 0;
+function entry(heading, copy, button = 'Try again') { $('registerHead').textContent = heading; $('registerCopy').textContent = copy; $('useLocationButton').textContent = button; $('useLocationButton').disabled = false; }
+function parkLine(text, blank = true) { $('registerPark').textContent = text; $('registerPark').classList.toggle('blank', blank); }
+function openRegister() {
+  checking++;
+  $('registerDate').textContent = new Intl.DateTimeFormat(undefined, { dateStyle:'long' }).format(new Date()); parkLine('not signed yet');
+  entry('Are you standing in a park?', 'Step outside where you can see some sky, then let your phone work out where you are. If it’s sure, the portrait is yours.', 'Find where I am');
+  show($('register'));
 }
 function unlockPark(arrival, position) {
-  const park = arrival.park, unlockedAt = new Date().toISOString();
-  if (!state.earned.includes(park.name)) state.earned.push(park.name);
-  state.unlocks[park.name] = { unlockedAt, latitude:position.coords.latitude, longitude:position.coords.longitude, accuracy:Math.round(position.coords.accuracy), source:'gps-offline' };
-  localStorage.setItem('nphopper-earned', JSON.stringify(state.earned)); localStorage.setItem('nphopper-unlocks', JSON.stringify(state.unlocks)); render(); $('closeSheet').click(); openCeremony(park.number);
+  const park = arrival.park, again = isEarned(park);
+  if (!again) { // the first visit is the one on the label; signing twice never rewrites it
+    const unlocks = { ...state.unlocks, [park.name]:{ unlockedAt:new Date().toISOString(), latitude:position.coords.latitude, longitude:position.coords.longitude, accuracy:Math.round(position.coords.accuracy), source:'gps-offline' } }, earned = [...state.earned, park.name];
+    // Saved before anything is celebrated
+    localStorage.setItem('nphopper-unlocks', JSON.stringify(unlocks)); localStorage.setItem('nphopper-earned', JSON.stringify(earned));
+    state.unlocks = unlocks; state.earned = earned; render();
+  }
+  $('register').close(); openCeremony(park.number, !again);
 }
-$('useLocationButton').onclick = () => { if (!navigator.geolocation) { $('locationNote').textContent = 'This device cannot provide a location fix, so the badge stays locked.'; return; } $('locationNote').textContent = 'Finding your location… no internet connection is required.'; navigator.geolocation.getCurrentPosition((position) => { const arrival = findArrival(position); if (!arrival) { $('locationNote').textContent = 'You are not inside a NPHopper arrival zone yet. We will not unlock a badge here.'; return; } $('locationNote').textContent = `Found ${arrival.park.name}. Saving your arrival…`; unlockPark(arrival, position); }, (error) => { $('locationNote').textContent = error.code === 1 ? 'Location permission is required to unlock a badge.' : 'We could not get a reliable location fix. Try again outdoors; the badge stays locked for now.'; }, { enableHighAccuracy:true, timeout:15000, maximumAge:0 }); };
-$('sortSelect').onchange = (event) => { state.sort = event.target.value; render(); };
-document.querySelectorAll('.region-tabs button').forEach((button) => button.addEventListener('click', () => { document.querySelectorAll('.region-tabs button').forEach((b) => b.classList.remove('selected')); button.classList.add('selected'); state.filter = button.textContent === 'Earned' ? 'earned' : button.textContent === 'Been before' ? 'visited' : 'all'; render(); }));
-window.addEventListener('keydown', (event) => { if (event.key === 'Escape') { $('closeSheet').click(); if ($('ceremony').classList.contains('open')) closeCeremony(); } });
+function arrived(position) {
+  const arrival = findArrival(position), { accuracy } = position.coords;
+  if (arrival) {
+    parkLine(arrival.park.name, false);
+    try { unlockPark(arrival, position); } catch { entry('Found you, but the page won’t take ink', 'This phone wouldn’t save your visit, so nothing has been hung. Free up a little storage or leave private browsing, then try again.'); }
+    return;
+  }
+  const [near] = anchorsByDistance(position), maybe = near.distance - accuracy <= near.radius;
+  if (maybe) entry('Close, but your phone isn’t sure', `It can only place you to within ${far(accuracy)}. Find open sky, hold still for a minute and try again. The badge stays locked until your phone is certain.`);
+  else entry('No park just here', `You’re not inside an arrival zone yet. The nearest is ${near.park.name}, about ${far(near.distance)} away. Visitor centers and main entrances are the best places to sign in.`);
+}
+function lost(error) {
+  if (error.code === 1) entry('Your phone is keeping it to itself', 'NPHopper isn’t allowed to see your location, so the register can’t be signed. Turn on location for this page in your phone’s settings, then try again.');
+  else entry('Can’t get a clear fix yet', 'Cliffs, canyons and thick trees can hide the satellites. Move somewhere more open, wait a minute and try again. The badge stays locked for now, and it isn’t going anywhere.');
+}
+$('checkInButton').onclick = openRegister;
+$('useLocationButton').onclick = () => {
+  if (!navigator.geolocation) { entry('This device can’t tell where it is', 'The register needs a location before it can be signed. Try again from a phone.'); return; }
+  const turn = ++checking, mine = (act) => (result) => { if (turn === checking && $('register').open) act(result); };
+  parkLine('looking…'); entry('Looking up at the satellites…', 'This can take a little while when there’s no signal. Hold still if you can.', 'Looking…'); $('useLocationButton').disabled = true;
+  const settle = (act) => mine((result) => { parkLine('not signed yet'); act(result); });
+  navigator.geolocation.getCurrentPosition(settle(arrived), settle(lost), { enableHighAccuracy:true, timeout:30000, maximumAge:0 });
+};
+$('register').addEventListener('close', () => { checking++; });
+
+$('sortSelect').options[0].textContent = `1–${parks.length}`;
 render();
+// Keeps the wall, the register and every portrait already earned working with no connection. It never fetches a locked portrait.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
