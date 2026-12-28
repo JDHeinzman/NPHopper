@@ -117,6 +117,7 @@ def run(job):
         for a, z in (('k', 'keys'), ('tw', 'twos'), ('fr', 'from'), ('to', 'until'), ('l', 'light'), ('mk', 'marks')):
             if a in l: o[z] = l.pop(a)
         o.update(l); L.append(o)
+    assert all(f[3] <= 1.3 for f in S.get('focus', [])[1:-1]), f'{slug}: lean in by 1.3 at most'
     json.dump(dict(joke=S['joke'], changed=S.get('changed', ''), built=S.get('built', 2.8), focus=[[S['focus'][0], 558.5, 698, 1], *S['focus'][1:-1], [S['focus'][-1], 558.5, 698, 1]] if S.get('focus') else [], layers=L, reveal=S.get('reveal', []), sounds=S.get('snd', [])), open(d + '/scene.json', 'w'), indent=0, ensure_ascii=False); return slug
 WIN = np.zeros((H, W), np.uint8); _b = json.loads(open(f'{OUT}/shared/box.js').read().split('BOX=')[1].rstrip(';\n ')); cv2.fillPoly(WIN, [pts(_b['WIN'])], 255)
 def plans():

@@ -90,7 +90,8 @@ export async function createCeremony(cv,{park,base='./',still=null,sound=true,re
   let sh=0;for(const[a,m]of contacts){const u=t-a;if(u>=0&&u<.16)sh+=m*Math.sin(u*90)*(1-u/.16)*(q?.3:1)}
   const rum=!q&&t>.4&&t<.85?Math.sin(t*95)*2:0;
   const near=still?null:scene.focus?.(t);
-  x.save();x.translate(W/2,top+bh/2);x.scale(s*cam,s*cam);if(near){x.scale(near[2],near[2]);x.translate(558.5-near[0],698-near[1])}x.translate(-558.5+slam*5,-698+sh+slam*20+(!q&&t>4.17&&t<4.34?9*Math.sin(P(t,4.17,4.34)*Math.PI):0));
+  x.save();x.translate(W/2,top+bh/2);x.scale(s*cam,s*cam);if(near){const z=near[2],room=Math.max(0,W/2/(s*cam*z)-430);x.scale(z,z);x.translate(558.5-Math.max(540-room,Math.min(540+room,near[0])),698-near[1])} // a lean, not a pan: the crooked badge keeps its name on screen
+  x.translate(-558.5+slam*5,-698+sh+slam*20+(!q&&t>4.17&&t<4.34?9*Math.sin(P(t,4.17,4.34)*Math.PI):0));
   if(t<4.2){x.globalAlpha=P(t,.1,.4);x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(571+rum,76,21,17,0,0,7);x.fill();const g=x.createRadialGradient(553+rum,53,2,560+rum,60,20);g.addColorStop(0,'#fff0bd');g.addColorStop(.4,'#cf9c40');g.addColorStop(1,'#6b4514');x.fillStyle=g;x.beginPath();x.arc(560+rum,60,19,0,7);x.fill();x.globalAlpha=1;
    for(let i=0;i<4;i++){const u=t-.5-i*.07;if(!q&&u>0&&u<.6){x.fillStyle='#d9b070';x.beginPath();x.arc(545+i*11,82+u*u*900,4*(1-u/.6),0,7);x.fill()}}}
   kit.draw(x,t,false);
