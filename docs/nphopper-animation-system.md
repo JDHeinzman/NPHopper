@@ -86,7 +86,7 @@ A rig is a reusable timeline for phases 2 and 3. Parks supply art and one twist,
 ### Entry and exit
 
 - **Entry:** the passport dims and slides back over 300 ms, before time zero.
-- **Rest:** after the ceremony one element idles gently on `breathe`, 4 to 6 s per loop. It stops after 30 s.
+- **Rest:** after the ceremony the finished picture stays quietly alive for as long as it is open. Each park has two to four small movements of its own: wind, water, a drifting cloud, a critter looking up and back. Loops run from about 2 to 14 s at different lengths, so the whole never visibly repeats. Clouds move about 5 px on a phone, heads turn 2 to 9 degrees, and nothing new enters or leaves. It fades in from the approved still, stays inside the frame, has no sound, and is off in reduced motion. The still itself is never repainted.
 - **Exit:** the badge shrinks and flies to its own hook on the wall over 600 ms, turns into its tile halfway, and swings once. The wall is already scrolled to the right place.
 
 ### Skipping, replay and interruption
