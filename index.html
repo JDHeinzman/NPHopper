@@ -25,7 +25,7 @@
 
     <footer><span>Made for the long way around.</span><span>64 hooks · 1 hidden hopper in every badge</span></footer>
 
-    <div class="checkin-sheet" id="checkinSheet" aria-hidden="true"><div class="sheet-backdrop"></div><div class="sheet-card"><button class="close-sheet" id="closeSheet" aria-label="Close">×</button><div class="sheet-lamp">✦</div><p class="kicker">A new arrival</p><h2>Where are you wandering?</h2><p>Choose a park to preview the first NPHopper ceremony. Real location check-in comes next; this keeps the magic testable today.</p><div class="park-choice" id="yellowstoneChoice"><span class="mini-badge">01</span><span><strong>Yellowstone</strong><small>Wyoming · Montana · Idaho</small></span><b>→</b></div><button class="sheet-secondary" id="useLocationButton">Use my location</button><small class="location-note" id="locationNote">Location permission is only requested when you choose it.</small></div></div>
+    <div class="checkin-sheet" id="checkinSheet" aria-hidden="true"><div class="sheet-backdrop"></div><div class="sheet-card"><button class="close-sheet" id="closeSheet" aria-label="Close">×</button><div class="sheet-lamp">✦</div><p class="kicker" id="sheetKicker">A new arrival</p><h2 id="sheetTitle">Where are you wandering?</h2><p id="sheetCopy">NPHopper checks your location on this device. Your badge unlocks only when you are inside a park's arrival zone.</p><button class="sheet-secondary" id="useLocationButton">Check my location</button><small class="location-note" id="locationNote">Your location stays on this device during the check.</small></div></div>
 
     <div class="ceremony" id="ceremony" role="dialog" aria-modal="true" aria-labelledby="ceremonyName" aria-hidden="true">
       <div class="ceremony-frame">
@@ -36,6 +36,6 @@
         <p class="unseen" id="ceremonySay" aria-live="polite"></p>
       </div>
     </div>
-    <script src="app.js"></script>
+    <script src="prototypes/park-locations.js"></script><script src="app.js"></script>
   </body>
 </html>

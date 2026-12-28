@@ -14,7 +14,14 @@ ceremonyData.catch(() => {});
 const defaultMessage = (park) => `The ${park.name} portrait found its hook. That one counts.`;
 
 const previouslyVisited = new Set(['Redwood','Sequoia','Yosemite','Rocky Mountain','Biscayne','Everglades','Hawaiʻi Volcanoes','Gateway Arch','Glacier','Great Smoky Mountains','Big Bend']);
-const state = { earned: JSON.parse(localStorage.getItem('nphopper-earned') || '[]'), visited: JSON.parse(localStorage.getItem('nphopper-visited') || JSON.stringify([...previouslyVisited])), sort:'number', filter:'all' };
+const savedEarned = JSON.parse(localStorage.getItem('nphopper-earned') || '[]');
+const savedUnlocks = JSON.parse(localStorage.getItem('nphopper-unlocks') || '{}');
+const state = {
+  // Legacy preview-only entries are intentionally discarded unless they have a check-in record.
+  earned: savedEarned.filter((name) => Boolean(savedUnlocks[name])),
+  unlocks: savedUnlocks,
+  visited: [...previouslyVisited], sort:'number', filter:'all'
+};
 const $ = (id) => document.getElementById(id);
 const wall = $('wall');
 
@@ -23,7 +30,7 @@ function render() {
   wall.innerHTML = rows.map((park) => {
     const earned = state.earned.includes(park.name), visited = state.visited.includes(park.name), cls = earned ? 'earned' : visited ? 'pencil' : 'ghost';
     const action = `openCeremony(${park.number})`;
-    return `<article class="tile"><button onclick="${action}" aria-label="${park.name}, badge ${park.number}, ${earned ? 'earned' : visited ? 'visited before NPHopper' : 'locked'}"><div class="tile-art ${cls}"><img src="${park.image}" alt="" loading="lazy"><span>${String(park.number).padStart(2,'0')}</span>${earned ? '<i class="mark">✦</i>' : visited ? '<i class="mark">✓</i>' : ''}</div><div class="tile-label"><div><strong>${park.name}</strong><small>${park.state}</small></div><b class="tile-number">№ ${String(park.number).padStart(2,'0')}</b></div></button></article>`;
+    return `<article class="tile"><button onclick="${action}" aria-label="${park.name}, badge ${park.number}, ${earned ? 'earned' : visited ? 'visited before NPHopper, still locked' : 'locked'}"><div class="tile-art ${cls}">${earned ? `<img src="${park.image}" alt="${park.name} badge" loading="lazy">` : ''}<span>${String(park.number).padStart(2,'0')}</span>${earned ? '<i class="mark">✦</i>' : visited ? '<i class="mark">✓</i>' : ''}</div><div class="tile-label"><div><strong>${park.name}</strong><small>${park.state}</small></div><b class="tile-number">№ ${String(park.number).padStart(2,'0')}</b></div></button></article>`;
   }).join('');
   const count = state.earned.length; $('earnedCount').textContent = count; $('progressFill').style.width = `${count / 64 * 100}%`; $('progressCopy').textContent = count ? `${64-count} hooks still waiting.` : 'Your first story is waiting.';
 }
@@ -42,8 +49,11 @@ async function openCeremony(number = 1) {
   const id = ++opening; player?.destroy(); player = null;
   if (!$('ceremony').classList.contains('open')) returnFocus = document.activeElement;
   const park = ceremonyPark = parks.find((p) => p.number === Number(number)) || parks[0];
+  if (!state.earned.includes(park.name)) { showLockedPark(park); return; }
   $('ceremonyBadge').src = park.image; $('ceremonyBadge').alt = `${park.name} badge`;
-  $('ceremonyNumber').textContent = `Badge ${String(park.number).padStart(2,'0')}`; $('ceremonyName').textContent = park.name; $('ceremonyMessage').textContent = ''; $('ceremonySay').textContent = '';
+  const unlockedAt = state.unlocks[park.name]?.unlockedAt;
+  const unlockDate = unlockedAt ? new Intl.DateTimeFormat(undefined, { dateStyle:'medium' }).format(new Date(unlockedAt)) : 'Arrival recorded';
+  $('ceremonyNumber').textContent = `Badge ${String(park.number).padStart(2,'0')} · Unlocked ${unlockDate}`; $('ceremonyName').textContent = park.name; $('ceremonyMessage').textContent = ''; $('ceremonySay').textContent = '';
   showClaim(); showSound(); ceremonyStage('loading');
   $('ceremony').classList.add('open'); $('ceremony').setAttribute('aria-hidden','false'); $('closeCeremony').focus();
   let message = defaultMessage(park);
@@ -63,18 +73,36 @@ async function openCeremony(number = 1) {
   }
 }
 function closeCeremony() { opening++; player?.destroy(); player = null; $('ceremony').classList.remove('open'); $('ceremony').setAttribute('aria-hidden','true'); $('checkinSheet').classList.remove('open'); $('checkinSheet').setAttribute('aria-hidden','true'); returnFocus?.focus?.(); returnFocus = null; }
+function showLockedPark(park) {
+  $('sheetKicker').textContent = 'Still waiting on the wall';
+  $('sheetTitle').textContent = park.name;
+  $('sheetCopy').textContent = state.visited.includes(park.name) ? 'You marked this as a past visit, but NPHopper has not recorded an in-park check-in yet. The badge stays locked until you check in from the park.' : 'This portrait is locked. Visit the park and check in from inside its arrival zone to reveal the badge and ceremony.';
+  $('useLocationButton').textContent = 'Check my location'; $('locationNote').textContent = 'No badge artwork is loaded until the location check succeeds.';
+  $('checkinSheet').classList.add('open'); $('checkinSheet').setAttribute('aria-hidden','false');
+}
 function showComingSoon(name) { const park = parks.find((p) => p.name === name); if (park) openCeremony(park.number); }
 window.openCeremony = openCeremony; window.showComingSoon = showComingSoon;
 
-$('checkInButton').onclick = () => { $('checkinSheet').classList.add('open'); $('checkinSheet').setAttribute('aria-hidden','false'); };
-$('yellowstoneChoice').onclick = () => openCeremony(1);
+$('checkInButton').onclick = () => { $('sheetKicker').textContent = 'A new arrival'; $('sheetTitle').textContent = 'Where are you wandering?'; $('sheetCopy').textContent = "NPHopper checks your location on this device. Your badge unlocks only when you are inside a park's arrival zone."; $('useLocationButton').textContent = 'Check my location'; $('locationNote').textContent = 'Your location stays on this device during the check.'; $('checkinSheet').classList.add('open'); $('checkinSheet').setAttribute('aria-hidden','false'); };
 $('closeSheet').onclick = () => { $('checkinSheet').classList.remove('open'); $('checkinSheet').setAttribute('aria-hidden','true'); };
 $('closeCeremony').onclick = closeCeremony;
-$('claimBadge').onclick = () => { if (!ceremonyPark || state.earned.includes(ceremonyPark.name)) return; state.earned.push(ceremonyPark.name); localStorage.setItem('nphopper-earned', JSON.stringify(state.earned)); render(); showClaim(); };
+$('claimBadge').onclick = () => {};
 $('replayButton').onclick = () => { if (!player) return; if (player.running) player.skip(); else { $('ceremonySay').textContent = ''; ceremonyStage('playing'); player.play(); } };
 $('soundButton').onclick = () => { soundOn = !soundOn; localStorage.setItem('nphopper-sound', soundOn ? 'on' : 'off'); player?.set({ sound:soundOn }); showSound(); };
 window.addEventListener('resize', () => player?.resize());
-$('useLocationButton').onclick = () => { if (!navigator.geolocation) { $('locationNote').textContent = 'Location is unavailable here, so choose a park to test the reward.'; return; } $('locationNote').textContent = 'Checking your location…'; navigator.geolocation.getCurrentPosition(() => { $('locationNote').textContent = 'You are close enough for a preview check-in.'; openCeremony(); }, () => { $('locationNote').textContent = 'Location permission was not granted. You can still preview Yellowstone.'; }); };
+const distanceMeters = (position, anchor) => { const earth = 6371000, rad = Math.PI / 180, dLat = (anchor[0] - position.latitude) * rad, dLon = (anchor[1] - position.longitude) * rad; const x = Math.sin(dLat / 2) ** 2 + Math.cos(position.latitude * rad) * Math.cos(anchor[0] * rad) * Math.sin(dLon / 2) ** 2; return 2 * earth * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); };
+function findArrival(position) {
+  const candidates = [];
+  for (const park of parks) for (const [lat, lon, radiusM] of (window.NPHopperParkLocations[park.name] || [])) { const distance = distanceMeters(position.coords, [lat, lon]); if (distance + position.coords.accuracy <= radiusM) candidates.push({ park, distance }); }
+  return candidates.sort((a, b) => a.distance - b.distance)[0];
+}
+function unlockPark(arrival, position) {
+  const park = arrival.park, unlockedAt = new Date().toISOString();
+  if (!state.earned.includes(park.name)) state.earned.push(park.name);
+  state.unlocks[park.name] = { unlockedAt, latitude:position.coords.latitude, longitude:position.coords.longitude, accuracy:Math.round(position.coords.accuracy), source:'gps-offline' };
+  localStorage.setItem('nphopper-earned', JSON.stringify(state.earned)); localStorage.setItem('nphopper-unlocks', JSON.stringify(state.unlocks)); render(); $('closeSheet').click(); openCeremony(park.number);
+}
+$('useLocationButton').onclick = () => { if (!navigator.geolocation) { $('locationNote').textContent = 'This device cannot provide a location fix, so the badge stays locked.'; return; } $('locationNote').textContent = 'Finding your location… no internet connection is required.'; navigator.geolocation.getCurrentPosition((position) => { const arrival = findArrival(position); if (!arrival) { $('locationNote').textContent = 'You are not inside a NPHopper arrival zone yet. We will not unlock a badge here.'; return; } $('locationNote').textContent = `Found ${arrival.park.name}. Saving your arrival…`; unlockPark(arrival, position); }, (error) => { $('locationNote').textContent = error.code === 1 ? 'Location permission is required to unlock a badge.' : 'We could not get a reliable location fix. Try again outdoors; the badge stays locked for now.'; }, { enableHighAccuracy:true, timeout:15000, maximumAge:0 }); };
 $('sortSelect').onchange = (event) => { state.sort = event.target.value; render(); };
 document.querySelectorAll('.region-tabs button').forEach((button) => button.addEventListener('click', () => { document.querySelectorAll('.region-tabs button').forEach((b) => b.classList.remove('selected')); button.classList.add('selected'); state.filter = button.textContent === 'Earned' ? 'earned' : button.textContent === 'Been before' ? 'visited' : 'all'; render(); }));
 window.addEventListener('keydown', (event) => { if (event.key === 'Escape') { $('closeSheet').click(); if ($('ceremony').classList.contains('open')) closeCeremony(); } });

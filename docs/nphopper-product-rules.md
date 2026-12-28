@@ -141,7 +141,7 @@ Let *d* be the distance to an anchor and *e* the reported GPS error.
 | *d + e* ≤ radius | Inside. Badge is Ready |
 | *d − e* ≤ radius, but not certain | Ask: "Looks like you're at Acadia. Are you there?" |
 | *d − e* > radius | Not inside |
-| Error above the usable limit | Do not decide. Keep trying, and offer "I'm here" |
+| Error above the usable limit | Do not decide. Keep trying; no badge is unlocked |
 
 ### Behavior by situation
 
@@ -153,13 +153,13 @@ Let *d* be the distance to an anchor and *e* the reported GPS error.
 | **Leaving and re-entering the same day** | Nothing. Still the same visit |
 | **Several days in the park** | One visit, as long as the app sees them there at least once every 24 hours. If a gap creates an extra visit, it can be removed on the back label |
 | **Revisiting later** | No second badge. A tack is added with the date, and the message is "Good to see you again." Replay is offered |
-| **Poor GPS** | "I'm here" appears after 20 seconds of trying |
-| **Manual confirmation** | Offered inside the nearby ring, or anywhere if there is no usable signal. The badge looks identical. The record notes `manual` privately. This is a personal keepsake, so we trust people |
-| **Location permission refused** | Everything still works by choosing a park and tapping "I'm here". Ask for permission only when the person first tries to check in, never at launch |
+| **Poor GPS** | Retry guidance appears after the location request fails; no badge is unlocked |
+| **Manual confirmation** | Not available for badge unlocks. A weak or missing fix leaves the badge locked and offers retry guidance |
+| **Location permission refused** | No badge unlock. Ask for permission only when the person first tries to check in, never at launch |
 | **Two parks at once** | A sheet shows both covered frames. The nearest certain one comes first. Each is unveiled separately, one ceremony at a time |
 | **Accidental duplicate** | Blocked by the 24-hour rule. A double tap cannot create two records |
 | **Wrong park** | "Take down" on the back label, with a confirmation and undo for 30 days |
-| **Offline** | Works fully: the visit is saved on the phone with its arrival time, and the ceremony plays if its files are present. If not, the still poster and the lock-in play, with the full ceremony offered later |
+| **Offline** | Works fully: preloaded anchors, art and ceremony files let the phone verify GPS locally, save the visit, and play the ceremony without cellular or Wi-Fi |
 | **Delayed confirmation** | Tile is Pencilled in. When a fix taken at that time confirms it, the tile becomes Ready with the *original* arrival time. If it cannot be confirmed, ask the person; never delete it silently |
 | **Replaying** | Never creates or changes a visit |
 
@@ -186,6 +186,10 @@ Tile art for all parks ships with the app. A park's ceremony downloads when it i
 - If a backend is added later, it receives park and date only.
 - Plain request wording: "NPHopper uses your location to notice when you reach a park."
 
+### Badge gate
+
+The app never reveals badge artwork, plays a ceremony, or creates an earned record until a location fix satisfies a reviewed arrival anchor. Replaying an earned ceremony is allowed without location. Client-side GPS cannot defeat spoofing on a modified device, so the rule is enforceable for ordinary use rather than an absolute proof of physical presence.
+
 ### Test cases for Antigravity
 
 | # | Setup | Expect |
@@ -193,14 +197,14 @@ Tile art for all parks ships with the app. A park's ceremony downloads when it i
 | 1 | Inside, error 20 m, still | Ready within 10 s, one banner, no auto-play |
 | 2 | Inside at 80 km/h | Nothing until slow for two minutes |
 | 3 | Edge of radius, error 800 m | Question asked, no automatic award |
-| 4 | Error 5 km | "I'm here" after 20 s |
+| 4 | Error 5 km | No unlock; retry guidance |
 | 5 | Leave and return after 2 h | No new visit |
 | 6 | Leave and return after 30 h | One tack, no ceremony |
 | 7 | Inside two parks | Chooser, two separate ceremonies |
 | 8 | Airplane mode with files present | Full ceremony, record survives restart |
 | 9 | Airplane mode without files | Poster and lock-in, replay offered later |
 | 10 | App closed at 3 s into ceremony | Badge on the wall at next launch |
-| 11 | Double tap on "I'm here" | One visit |
+| 11 | Double tap on check-in | One visit, only after a valid GPS fix |
 | 12 | Replay five times | Visit count unchanged |
-| 13 | Permission refused | Manual path completes |
+| 13 | Permission refused | No unlock; explain why permission is required |
 | 14 | A 65th park added to the data | New ghost, header reads "/65", completion plaque kept |
