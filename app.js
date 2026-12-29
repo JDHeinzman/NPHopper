@@ -129,6 +129,7 @@ async function openCeremony(number, first = false) {
   }
 }
 $('ceremony').addEventListener('close', () => {
+  if ($('ceremony').open) return; // already reopened for another park
   opening++; player?.destroy(); player = null; $('ceremonyBadge').removeAttribute('src');
   wall.querySelector(`[data-park="${ceremonyPark?.number}"]`)?.focus({ preventScroll:!$('ceremony').classList.contains('first') });
 });

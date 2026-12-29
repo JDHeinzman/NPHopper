@@ -30,7 +30,8 @@ h2:focus-visible { outline:none }
 /* ---- The entrance: picture rail, plaque, inventory tabs ---- */
 .entrance { padding:max(30px,calc(env(safe-area-inset-top,0px) + 22px)) 16px 0; display:grid; grid-template-columns:minmax(0,1fr); justify-items:center }
 .entrance:before { content:""; position:absolute; inset:0 0 auto; height:max(17px,calc(env(safe-area-inset-top,0px) + 9px)); background:url(assets/ui/moulding.webp) 0 100%/auto 23px repeat-x var(--walnut-dark); box-shadow:0 1px 0 #7d4a2a inset,0 5px 9px -2px #060d0ab3 }
-.plaque { width:min(100%,430px); padding:3px 8px 6px; text-align:center; border:17px solid transparent; border-image:url(assets/ui/nameplate.webp) 44/17px stretch; background:#f8e9ca url(assets/ui/paper.webp) 0 0/300px padding-box; background-blend-mode:multiply; filter:drop-shadow(2px 5px 5px #050c0999); margin:0 }
+.plaque { width:min(100%,430px); padding:3px 8px 6px; text-align:center; border:17px solid transparent; border-image:url(assets/ui/nameplate.webp) 44 fill/17px stretch; position:relative; isolation:isolate; filter:drop-shadow(2px 5px 5px #050c0999); margin:0 }
+.plaque:before { content:""; position:absolute; z-index:-1; inset:-7px; background:#f8e9ca url(assets/ui/paper.webp) 0 0/300px; background-blend-mode:multiply; --in:#0000,#000 22px calc(100% - 22px),#0000; -webkit-mask:linear-gradient(var(--in)),linear-gradient(90deg,var(--in)); -webkit-mask-composite:source-in; mask:linear-gradient(var(--in)) intersect,linear-gradient(90deg,var(--in)) }
 .maker { font-size:.875rem; font-weight:700; letter-spacing:.08em; line-height:1.2; color:var(--vermilion-ink) }
 h1 { font:400 clamp(1.3rem,7.3vw,2.1rem)/1.12 var(--plate); letter-spacing:.02em; text-transform:uppercase; white-space:nowrap }
 .count { font-size:1rem; line-height:1.4 }
