@@ -2,9 +2,9 @@
 
 A wall with a hook for every U.S. national park. Reach a park, check in, and its portrait builds itself in front of you, then hangs on your wall and stays gently alive in its frame.
 
-![The wall, a locked park, the check-in register, and a finished portrait, on a phone](docs/images/phone.webp)
+![First-time setup, the wall, a locked park, the check-in register, and a finished portrait, on a phone](docs/images/phone.webp)
 
-**New here? Read the [full guide](docs/guide.md):** using it, setting up your own copy, fixing problems, privacy, how it works and how to change it.
+**New here? Read the [full guide](docs/guide.md):** using it, getting your own copy, fixing problems, privacy, how it works and how to change it.
 
 - **Locked parks stay a surprise.** Until you check in from inside a park, its hook is empty.
 - **Check-in uses your phone's own GPS.** No signal, account or internet is needed at the park, once you have opened the app online. If you unlock a park with no signal, the visit is saved at once and the portrait arrives when you are back online.
@@ -13,13 +13,39 @@ A wall with a hook for every U.S. national park. Reach a park, check in, and its
 
 ## Use it
 
-NPHopper is a plain website with nothing to install or build.
+It is free, and there is no account to make in the app. Pick the way that suits you:
 
-1. Copy this repository with **Fork**.
-2. In your copy, open **Settings → Pages**, choose **Deploy from a branch**, then **main** and **/ (root)**.
-3. Open the address GitHub gives you on your phone, and allow location when you first check in.
+| | Best for | What you need |
+|---|---|---|
+| **[On your computer](#on-your-computer)** | Trying it, setting up your wall, watching the ceremonies | A download. Nothing to install on Windows, and usually nothing on Mac or Linux |
+| **[On your phone](#on-your-phone)** | Checking in at parks | A free GitHub account, and about five minutes |
 
-To try it on a computer, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
+You can do both. **Save a copy** on one and **Load a saved copy** on the other to carry your wall across.
+
+### On your computer
+
+1. Press the green **Code** button at the top of this page, then **Download ZIP** (about 45 MB).
+2. Unzip it. On Windows, right-click the file and choose **Extract All**.
+3. Open the new folder and start NPHopper:
+   - **Windows:** double-click `start-windows.bat`. If Windows warns you about it, choose **More info → Run anyway**, or **Run**.
+   - **Mac:** double-click `start-mac.command`. If your Mac blocks it, open **System Settings → Privacy & Security**, scroll down and choose **Open Anyway**.
+   - **Linux:** run `./start-linux.sh` in a terminal.
+4. Your browser opens at `http://localhost:8064`. Leave the small black or white window open while you use NPHopper, and close it to stop.
+
+Use the start file rather than `index.html`: browsers block the portraits when that page is opened directly.
+
+### On your phone
+
+Phones only share their location with sites on a secure web address, so your phone needs its own copy online. GitHub hosts one free.
+
+1. Sign in to GitHub and press **Fork** at the top of this page.
+2. In your copy, open **Settings → Pages**. Under **Deploy from a branch**, choose **main** and **/ (root)**, then **Save**.
+3. Wait a few minutes and refresh. The page shows your web address.
+4. Open that address on your phone, then add it to your Home Screen.
+
+Your copy of the app is public, but your visits are not in it. They stay on your phone.
+
+**Stuck?** The [guide](docs/guide.md) goes through each step, and has a [list of problems and fixes](docs/guide.md#4-when-something-goes-wrong).
 
 ## Good to know
 
@@ -33,11 +59,17 @@ To try it on a computer, run `python3 -m http.server` in this folder and open `h
 - **Artwork:** [use it only as part of NPHopper or your own copy of it](LICENSE-ARTWORK.md). All other rights are reserved.
 - **Fonts:** Bevan and Bitter, under the [SIL Open Font License](prototypes/animations/shared/OFL-Bevan.txt).
 
+## Help improve it
+
+Been to a park where check-in did not work? That is the most useful thing you can tell us. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ---
 
 # For people working on it
 
 **Status:** all 64 badges have finished stills, ceremonies and resting motion, and run in the app.
+
+**Get the full copy:** `git clone` or **Fork** includes the original artwork in `assets/parks/` (about 230 MB). **Download ZIP** leaves it out, because the app does not use it. Run the app with `npm start`.
 
 ## Start here
 
@@ -59,7 +91,7 @@ Record decisions in `docs/`, not in chat.
 
 ## The interface
 
-One static page: `index.html`, `app.css`, `app.js`, `settings.js`, plus `sw.js` for use without a connection. Hung portraits keep their resting motion on the wall (`prototypes/animations/player/wall.js`): only those on screen are drawn, and never in reduced motion. The wallpaper, paper, walnut and empty-hook pictures in `assets/ui/` are made by `python3 tools/ui/build_ui_art.py` and contain no park artwork; the home-screen icons are made by `node tools/ui/build_icons.js`. Check everything with `node tools/animations/check_app.js`. When a file listed in `sw.js` is renamed or a picture changes, raise the cache number at the top of that file.
+One static page: `index.html`, `app.css`, `app.js`, `settings.js`, plus `sw.js` for use without a connection. Hung portraits keep their resting motion on the wall (`prototypes/animations/player/wall.js`): only those on screen are drawn, and never in reduced motion. The wallpaper, paper, walnut and empty-hook pictures in `assets/ui/` are made by `python3 tools/ui/build_ui_art.py` and contain no park artwork; the home-screen icons are made by `node tools/ui/build_icons.js`. Check everything with `npm test`. When a file listed in `sw.js` is renamed or a picture changes, raise the cache number at the top of that file.
 
 ## Check-in rule
 

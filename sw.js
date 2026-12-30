@@ -1,6 +1,6 @@
 // Offline wall. Stores the app itself on the first visit, and a park's own pictures only once the app asks for them, which it does only after that park is earned.
 // Locked portraits are never fetched here. Yellowstone's portrait doubles as shared/final.webp, so that file is deliberately left off the list.
-const CACHE = 'nphopper-4', A = 'prototypes/animations/', S = A + 'shared/', P = A + 'player/';
+const CACHE = 'nphopper-5', A = 'prototypes/animations/', S = A + 'shared/', P = A + 'player/';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'settings.js', 'manifest.webmanifest', 'assets/ui/icon-180.png', 'assets/ui/icon-192.png', 'prototypes/park-locations.js', A + 'parks.json', A + 'rest.json',
   ...['wallpaper', 'paper', 'moulding', 'nameplate', 'empty-hook', 'frame-mask'].map((n) => `assets/ui/${n}.webp`),
   ...['bevan', 'bevan-ext', 'bitter-500', 'bitter-700', 'bitter-700-ext'].map((n) => `${S}${n}.woff2`),

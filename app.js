@@ -301,6 +301,9 @@ $('overYes').onclick = () => {
 window.addEventListener('storage', ({ key }) => { if (!key || key.startsWith('nphopper-')) { readState(); render(); } }); // the same wall, open in another tab
 
 $('sortSelect').options[0].textContent = `1–${parks.length}`;
-render(); openSetup();
+if (location.protocol === 'file:') { // opened as a file, browsers block the portraits: say so before anyone sets up a wall that cannot work
+  document.querySelector('.drawer').hidden = document.querySelector('.count').hidden = $('checkInButton').hidden = $('keepButton').hidden = true;
+  $('bare').hidden = false; $('bare').innerHTML = '<b>Almost there.</b> NPHopper can’t run when this page is opened directly.<br><br>Go back to its folder and open the start file for your computer:<br><br><b>Windows</b> start-windows.bat<br><b>Mac</b> start-mac.command<br><b>Linux</b> start-linux.sh';
+} else { render(); openSetup(); }
 // Keeps the wall, the register and every portrait already earned working with no connection. It never fetches a locked portrait.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -1,19 +1,19 @@
 # The NPHopper guide
 
-Everything you need to use NPHopper, set up your own copy, or change it. No coding knowledge is needed for the first three parts.
+Everything you need to use NPHopper, get your own copy, or change it. No coding knowledge is needed for the first five parts.
 
 1. [What it is](#1-what-it-is)
 2. [Using it](#2-using-it)
-3. [Setting up your own copy](#3-setting-up-your-own-copy)
+3. [Getting your own copy](#3-getting-your-own-copy)
 4. [When something goes wrong](#4-when-something-goes-wrong)
 5. [Privacy](#5-privacy)
 6. [How it works](#6-how-it-works)
 7. [Changing it](#7-changing-it)
 8. [Known limits](#8-known-limits)
 
-![The wall, a locked park, the check-in register, and a finished portrait, on a phone](images/phone.webp)
+![First-time setup, the wall, a locked park, the check-in register, and a finished portrait, on a phone](images/phone.webp)
 
-*From left: the wall, a locked park, checking in, and a portrait after its ceremony.*
+*From left: first-time setup, the wall, a locked park, checking in, and a portrait after its ceremony.*
 
 ## 1. What it is
 
@@ -70,15 +70,48 @@ The tabs above the wall show all parks or only the ones you have hung. A third t
 
 During a ceremony you can skip to the end, play it again, or turn the sound off. If your phone is set to reduce motion, ceremonies become a few still pictures and the wall does not move.
 
-## 3. Setting up your own copy
+## 3. Getting your own copy
 
-NPHopper is a plain website. There is nothing to install or build, and GitHub can host it free.
+NPHopper is a plain website. You can run it on your computer, put it online for your phone, or both. The two do not share a wall by themselves: use **Save a copy** on one and **Load a saved copy** on the other.
 
-1. Sign in to GitHub and press **Fork** at the top of this repository. A fork of a public repository is also public.
-2. In your copy, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
-4. Wait a few minutes. The same page then shows your web address.
-5. Open that address on your phone.
+### On your computer
+
+This is the quickest way to try it. Everything works, but check-in is really meant for a phone: most computers have no GPS and can only guess where they are.
+
+1. On the main page of this repository, press the green **Code** button, then **Download ZIP**. It is about 45 MB.
+2. Unzip it. On Windows, right-click the file and choose **Extract All**. On a Mac, double-click it.
+3. Open the new folder and start NPHopper:
+
+| Computer | Open this | If it is blocked |
+|---|---|---|
+| Windows 10 or 11 | `start-windows.bat` | Choose **More info → Run anyway**, or **Run**. Windows shows this for most downloaded files of this kind |
+| Mac | `start-mac.command` | Open **System Settings → Privacy & Security**, scroll down to the note about the file and choose **Open Anyway** |
+| Linux | `./start-linux.sh` in a terminal | If it says "permission denied", run `sh start-linux.sh` |
+
+Your browser opens at `http://localhost:8064`. That address works only on your own computer, and nobody else can open it. Leave the small window open while you use NPHopper, and close it to stop.
+
+- **Windows** needs nothing else. **Mac and Linux** use a helper that is usually there already: Node.js, Python, Ruby or PHP. If none is found, the window asks you to install [Node.js](https://nodejs.org), which is free.
+- **Always use the same browser.** Your wall is kept in the browser, not in the folder, so you can move, replace or delete the folder without losing it.
+- **On a Mac,** if Safari will not share your location with this address, use Chrome, Edge or Firefox.
+- **To get a newer version,** download the ZIP again and use the new folder. Your wall will still be there.
+
+### On your phone
+
+A phone shares its location only with sites on a secure address, one that starts with `https://`. A copy running on your computer does not have one, even on the same Wi-Fi. GitHub can host your copy at a secure address, free.
+
+1. Make a free account at [github.com](https://github.com), or sign in.
+2. On the main page of this repository, press **Fork**, then **Create fork**. This makes your own copy. A fork of a public repository is also public.
+3. In your copy, open **Settings**, then **Pages** in the list on the left.
+4. Under **Build and deployment**, choose **Deploy from a branch**, then **main** and **/ (root)**, and press **Save**.
+5. Wait a few minutes, then refresh. The page shows your web address, something like `https://your-name.github.io/NPHopper/`.
+6. Open that address on your phone and add it to your Home Screen. **iPhone:** Share → **Add to Home Screen**. **Android:** the browser's menu → **Add to Home screen** or **Install app**.
+7. Open NPHopper from its new icon, while you still have internet, and choose the parks you have already been to.
+
+Anyone who has the address can open the app, but they get their own empty wall. Your visits are only on your phone.
+
+**To get a newer version,** open your copy on GitHub and press **Sync fork**. Your phone picks it up the next time or two you open NPHopper with internet, and your wall is not touched.
+
+### What you may do with it
 
 You are welcome to change the code however you like. The artwork may be used only as part of NPHopper or your copy of it. See [the code license](../LICENSE) and [the artwork terms](../LICENSE-ARTWORK.md), and keep both files in your copy.
 
@@ -110,10 +143,6 @@ Any web host works if the address starts with `https://`. Phones do not share lo
 
 The rest is original artwork, notes and tools, and is much larger.
 
-### Trying it on a computer
-
-Download the repository, open a terminal in its folder and run `python3 -m http.server`. Then open `http://localhost:8000`. Opening `index.html` by double-clicking will not work properly.
-
 ## 4. When something goes wrong
 
 | What you see | What to do |
@@ -123,6 +152,9 @@ Download the repository, open a terminal in its folder and run `python3 -m http.
 | **Close, but your phone isn't sure** | You may be in the right place, but the fix is too rough. Turn on precise location for your browser, stand under open sky and try again |
 | **No park just here** | You are outside every arrival zone. The message names the nearest park and its distance. Try its visitor center or main entrance |
 | **Found you, but the page won't take ink** | The phone could not save the visit, so nothing was unlocked. Leave private browsing or free some storage, then try again |
+| On a computer: nothing opens, or "Another program is using" the address | Close any other NPHopper window and try again. If it still happens, restart the computer |
+| On a computer: "Please unzip the whole NPHopper folder first" | The file was opened from inside the ZIP. Extract everything, then open it from the new folder |
+| **Almost there. NPHopper can't run when this page is opened directly** | `index.html` was opened by itself. Go back to the folder and use the start file for your computer |
 | A brown paper parcel stays on the wall | Go online, tap the parcel, then **Look again** |
 | The app won't open without a signal | It has to be opened once with internet first, in the same browser |
 | Your visits have disappeared | They were kept in that browser. A different phone, a different browser, private browsing or cleared website data all start a fresh wall. If you saved a copy, press **Load a saved copy** |
@@ -160,16 +192,19 @@ Download the repository, open a terminal in its folder and run `python3 -m http.
 | `prototypes/animations/<park>/` | One park's picture and moving parts |
 | `prototypes/animations/parks.json` | Names, numbers, messages, sounds and motion for every park |
 | `assets/ui/` | Wallpaper, paper, wood and hooks |
-| `assets/parks/` | Original artwork |
+| `assets/parks/` | Original artwork. Not in the ZIP; fork or `git clone` to get it |
+| `start-windows.bat`, `start-mac.command`, `start-linux.sh` | Start NPHopper on your own computer |
 | `docs/` | Creative rules, storyboards and decisions |
 | `tools/` | Scripts that build pictures and test the app |
 
 ## 7. Changing it
 
 - **Move or add an arrival point:** edit `prototypes/park-locations.js`. Each entry is `[latitude, longitude, radius in meters]`, and a park can have several.
-- **Change an unlock message:** edit the storyboards and rebuild. See [the animation notes](../prototypes/animations/README.md).
-- **After changing any file listed in `sw.js`,** raise the number in `nphopper-4` at the top of it, so phones fetch the new version.
-- **Test your changes:** with Node.js installed, run `npm install playwright`, `npx playwright install chromium`, then `node tools/animations/check_app.js`. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 64 ceremonies.
+- **Use it for something else,** such as state parks or a museum trail: the code is yours to reuse, but you will need your own artwork.
+- **Change an unlock message or rebuild artwork:** edit the storyboards and rebuild. This needs a full copy of the repository and Python with `pip install -r tools/requirements.txt`. See [the animation notes](../prototypes/animations/README.md).
+- **After changing any file listed in `sw.js`,** raise the number in `nphopper-5` at the top of it, so phones fetch the new version.
+- **See your changes:** run `npm start` and open `http://localhost:8064`, or use the start file for your computer.
+- **Test your changes:** with Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. It takes a few minutes. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 64 ceremonies.
 
 Please read the [creative bible](nphopper-creative-bible.md) before changing how anything looks or sounds. It explains the style and what to avoid.
 

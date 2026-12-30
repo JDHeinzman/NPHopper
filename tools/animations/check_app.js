@@ -39,7 +39,8 @@ const sections = [
   await g.evaluate(() => { localStorage.setItem('nphopper-earned', '["Zion"]'); }); await g.reload(); await g.waitForSelector('.place'); ok('a name without a check-in record stays locked', await g.locator('.earned').count() === 0);
   const html = await g.content(); ok('no locked artwork in the page', !/still\.webp|final\.webp/.test(html)); ok('no locked artwork requested, offline store included', !log.some((u) => ART.test(u)), log.filter((u) => ART.test(u)).join()); ok('no errors', !g.errs.length, g.errs.join()); }],
 
- ['settings', async ({ open, log }) => {
+ ['settings', async ({ open, log, b }) => {
+  const d = await b.newPage({ viewport:{ width:390, height:844 } }); await d.goto('file://' + path.join(__dirname, '../../index.html')); ok('opened as a file, it points to the start file and does not begin setup', /start-windows\.bat/.test(await d.textContent('#bare')) && await d.locator('#bare').isVisible() && !(await d.locator('#setup').isVisible()) && !(await d.locator('#checkInButton').isVisible())); await shot(d, 'opened-as-file');
   const g = await open(); ok('as shipped, no park is marked or revealed', await g.locator('.earned,.before').count() === 0 && !(await g.locator('[data-filter=visited]').isVisible()));
   const f = await open({ settings:{ beenBefore:['Zion', 'Acadia'], revealBeenBefore:true }, permissions:['geolocation'], geolocation:ZION }); ok('chosen parks can hang from the start, and only those', await f.locator('.earned').count() === 2 && await f.textContent('#earnedCount') === '2'); ok('without inventing a check-in', !(await records(f)).earned.length);
   await tile(f, 15).click(); await stage(f, 'playing'); ok('their label says so', await f.textContent('#ceremonyDate') === 'Visited before NPHopper'); await f.click('#closeCeremony'); await tile(f, 1).click(); ok('other parks stay locked', await f.locator('#lockedSheet').isVisible()); await f.keyboard.press('Escape');

@@ -6,7 +6,7 @@ One player for all 64 badge ceremonies. Parks are data; only Yellowstone has its
 
 ## See it
 
-From the repository root run `python3 -m http.server`, then open `http://localhost:8000/prototypes/animations/`. Opening the file directly will not work.
+Start NPHopper (`npm start`, or the start file for your computer), then open `http://localhost:8064/prototypes/animations/`. Opening the file directly will not work.
 
 ## What is here
 

@@ -1,0 +1,13 @@
+{
+  "name": "nphopper",
+  "private": true,
+  "description": "A wall with a hook for every U.S. national park. The app itself needs none of this: it is only for starting and testing it with Node.js.",
+  "license": "SEE LICENSE IN README.md",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "test": "node tools/animations/check_app.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

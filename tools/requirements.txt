@@ -1,0 +1,5 @@
+# Only for rebuilding artwork. The app itself needs no Python.
+numpy
+scipy
+pillow
+opencv-python
