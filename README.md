@@ -2,6 +2,10 @@
 
 A wall with a hook for every U.S. national park. Reach a park, check in, and its portrait builds itself in front of you, then hangs on your wall and stays gently alive in its frame.
 
+![The wall, a locked park, the check-in register, and a finished portrait, on a phone](docs/images/phone.webp)
+
+**New here? Read the [full guide](docs/guide.md):** using it, setting up your own copy, fixing problems, privacy, how it works and how to change it.
+
 - **Locked parks stay a surprise.** Until you check in from inside a park, its hook is empty.
 - **Check-in uses your phone's own GPS.** No signal, account or internet is needed at the park, once you have opened the app online. If you unlock a park with no signal, the visit is saved at once and the portrait arrives when you are back online.
 - **Your visits stay on your phone.** Nothing is sent anywhere. They are kept in one browser, so clearing its data, or changing phones, loses them. There is no backup yet.
@@ -10,7 +14,7 @@ A wall with a hook for every U.S. national park. Reach a park, check in, and its
 
 NPHopper is a plain website with nothing to install or build.
 
-1. Copy this repository (**Fork**, or **Use this template** if shown).
+1. Copy this repository with **Fork**.
 2. In your copy, open **Settings → Pages**, choose **Deploy from a branch**, then **main** and **/ (root)**.
 3. Open the address GitHub gives you on your phone, and allow location when you first check in.
 
