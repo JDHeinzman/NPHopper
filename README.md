@@ -26,8 +26,13 @@ To try it on a computer, run `python3 -m http.server` in this folder and open `h
 
 - **This is an early version.** Each park has one approximate arrival point and radius. They are not official boundaries and have not been checked in the parks. See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md).
 - **Eight badges are awaiting cultural review:** National Park of American Samoa, Bryce Canyon, Chiricahua, Glacier Bay, Haleakalā, Hawaiʻi Volcanoes, Mesa Verde and Wind Cave. Their artwork may change.
-- **No license has been chosen yet,** so the code and artwork remain all rights reserved for now.
 - NPHopper is not affiliated with the National Park Service. Check conditions and closures with each park before you travel.
+
+## License
+
+- **Code:** [MIT](LICENSE). Use it, change it and share it, as long as you keep the copyright notice.
+- **Artwork:** [use it only as part of NPHopper or your own copy of it](LICENSE-ARTWORK.md). All other rights are reserved.
+- **Fonts:** Bevan and Bitter, under the [SIL Open Font License](prototypes/animations/shared/OFL-Bevan.txt).
 
 ---
 

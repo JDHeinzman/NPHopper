@@ -61,7 +61,7 @@ NPHopper is a plain website. There is nothing to install or build, and GitHub ca
 4. Wait a few minutes. The same page then shows your web address.
 5. Open that address on your phone.
 
-Before reusing the code or artwork, check the license note in the [README](../README.md).
+You are welcome to change the code however you like. The artwork may be used only as part of NPHopper or your copy of it. See [the code license](../LICENSE) and [the artwork terms](../LICENSE-ARTWORK.md), and keep both files in your copy.
 
 ### Marking parks you visited before
 
@@ -87,6 +87,7 @@ Any web host works if the address starts with `https://`. Phones do not share lo
 - `assets/ui/`
 - `prototypes/park-locations.js`
 - `prototypes/animations/`
+- `LICENSE` and `LICENSE-ARTWORK.md`
 
 The rest is original artwork, notes and tools, and is much larger.
 
