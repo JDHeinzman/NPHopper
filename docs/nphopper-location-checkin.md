@@ -14,14 +14,25 @@ NPHopper is location-gated. A park badge becomes visible and replayable only aft
 
 ## Offline behavior
 
-**What the app does today.** After one visit with a connection, `sw.js` keeps the wall, the register, the arrival pins and the ceremony player on the phone, so the app opens and checks in with no signal. Portraits already earned and opened stay on the phone too. Locked portraits are never fetched or stored. So a park unlocked with no signal is recorded at once, hangs in brown paper, and shows its portrait as soon as the phone is back online.
+**What the app does today.** After one visit with a connection, `sw.js` keeps the wall, the register, the park outlines and the ceremony player on the phone, so the app opens and checks in with no signal. Portraits already earned and opened stay on the phone too. Locked portraits are never fetched or stored. So a park unlocked with no signal is recorded at once, hangs in brown paper, and shows its portrait as soon as the phone is back online.
 
 **Still to decide.** Playing a *new* park's ceremony with no signal would mean downloading that park's art before it is earned, which conflicts with the rule that locked art is never requested. The paragraph below describes that later goal.
 
-All park anchors, badge assets and ceremony assets ship with the app or are downloaded before a trip. A remote park can therefore unlock while the phone has no data service. The local record can sync to an account later when connectivity returns.
+All park outlines, badge assets and ceremony assets ship with the app or are downloaded before a trip. A remote park can therefore unlock while the phone has no data service. The local record can sync to an account later when connectivity returns.
 
-## Arrival anchors
+## Park boundaries
 
-The first implementation uses one approximate arrival anchor per park with a park-specific radius. These are implementation pins, not official legal boundaries. Before public release, each park needs reviewed visitor-center, entrance, dock or airstrip anchors, especially for large Alaska parks and boat-access parks such as Dry Tortugas.
+Check-in uses the parks' own boundaries (D-029). `tools/locations/build_boundaries.py` downloads the National Park Service's public-domain files (github.com/nationalparkservice/data, about 2008 to 2013), simplifies them to within about 45 metres and writes `prototypes/park-boundaries.js`, about 80 KB when compressed.
+
+- A park unlocks when the whole circle of uncertainty fits inside its outline plus 250 metres. The margin covers entrances, roads along the edge and the simplification.
+- On the border of two parks (Sequoia and Kings Canyon), it unlocks only when the phone is sure which one it is.
+- The phone keeps looking for up to 30 seconds and stops as soon as the answer is certain either way.
+- **Left out:** four offices the parks own elsewhere (Key West, Ventura harbor, Tahoma Woods, Mineral).
+- **Added:** five visitor areas just outside their park, listed in the script with positions from the National Park Service.
+- **Not added:** the visitor center in Pago Pago, because its current position could not be confirmed. The park itself on Tutuila, Taʻū and Ofu works.
+
+This replaced one circle per park. Measured against the real boundaries, those circles missed Saguaro completely, covered about 5% of Yellowstone, and were mostly outside the park at Gateway Arch.
+
+**Checked on a computer:** 4,606 places from the National Park Service's own map data (95% unlock; the rest checked by hand were nearly all outside the park), and 25,600 random points against the full-detail boundaries (none inside a park refused, none more than 600 metres outside let in). **Not yet checked:** real phones in real parks.
 
 GPS spoofing and modified devices cannot be prevented absolutely by a client-only app. The design enforces the rule for normal use and keeps the unlock record auditable.

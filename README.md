@@ -13,14 +13,16 @@ A wall with a hook for every U.S. national park. Reach a park, check in, and its
 
 ## Use it
 
-It is free, and there is no account to make in the app. Pick the way that suits you:
+**The quick way: open [jdheinzman.github.io/NPHopper](https://jdheinzman.github.io/NPHopper/) on your phone** and add it to your Home Screen. It is free, with no account and nothing to download. Your visits stay on your phone.
+
+Rather run it yourself? Pick the way that suits you:
 
 | | Best for | What you need |
 |---|---|---|
 | **[On your computer](#on-your-computer)** | Trying it, setting up your wall, watching the ceremonies | A download. Nothing to install on Windows, and usually nothing on Mac or Linux |
-| **[On your phone](#on-your-phone)** | Checking in at parks | A free GitHub account, and about five minutes |
+| **[Your own copy online](#your-own-copy-online)** | Checking in with a version you control or have changed | A free GitHub account, and about five minutes |
 
-You can do both. **Save a copy** on one and **Load a saved copy** on the other to carry your wall across.
+To carry your wall from one to another, use **Save a copy** and then **Load a saved copy**.
 
 ### On your computer
 
@@ -34,9 +36,9 @@ You can do both. **Save a copy** on one and **Load a saved copy** on the other t
 
 Use the start file rather than `index.html`: browsers block the portraits when that page is opened directly.
 
-### On your phone
+### Your own copy online
 
-Phones only share their location with sites on a secure web address, so your phone needs its own copy online. GitHub hosts one free.
+Phones only share their location with sites on a secure web address. GitHub hosts one for you, free.
 
 1. Sign in to GitHub and press **Fork** at the top of this page.
 2. In your copy, open **Settings → Pages**. Under **Deploy from a branch**, choose **main** and **/ (root)**, then **Save**.
@@ -49,7 +51,7 @@ Your copy of the app is public, but your visits are not in it. They stay on your
 
 ## Good to know
 
-- **This is an early version.** Each park has one approximate arrival point and radius. They are not official boundaries and have not been checked in the parks. See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md).
+- **This is an early version.** Check-in uses the parks' own boundaries, simplified from files the National Park Service published between about 2008 and 2013. It has been tested against thousands of mapped places, but not yet by people standing in the parks. See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md).
 - **Eight badges are awaiting cultural review:** National Park of American Samoa, Bryce Canyon, Chiricahua, Glacier Bay, Haleakalā, Hawaiʻi Volcanoes, Mesa Verde and Wind Cave. Their artwork may change.
 - NPHopper is not affiliated with the National Park Service. Check conditions and closures with each park before you travel.
 
@@ -95,6 +97,6 @@ One static page: `index.html`, `app.css`, `app.js`, `settings.js`, plus `sw.js` 
 
 ## Check-in rule
 
-NPHopper is location-gated: locked parks show only their empty frame, number and name. A badge becomes visible and replayable only after a valid GPS/GNSS fix places the device inside that park's reviewed arrival anchor. There is one exception: at setup, each person is asked once which parks they had visited before NPHopper, and those hang from the start. The check-in record is saved locally before the ceremony, so remote parks can unlock without cellular or Wi-Fi and sync later.
+NPHopper is location-gated: locked parks show only their empty frame, number and name. A badge becomes visible and replayable only after a valid GPS/GNSS fix places the device inside that park's boundary (`prototypes/park-boundaries.js`, built by `tools/locations/build_boundaries.py`). There is one exception: at setup, each person is asked once which parks they had visited before NPHopper, and those hang from the start. The check-in record is saved locally before the ceremony, so remote parks can unlock without cellular or Wi-Fi and sync later.
 
-See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md) for the offline behavior, privacy model and arrival-anchor handoff.
+See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md) for the offline behavior, privacy model and park boundaries.

@@ -157,16 +157,41 @@ $('replayButton').onclick = () => {
 $('soundButton').onclick = () => { soundOn = !soundOn; localStorage.setItem('nphopper-sound', soundOn ? 'on' : 'off'); player?.set({ sound:soundOn }); showSound(); };
 window.addEventListener('resize', () => player?.resize());
 
-/* ---- The visitors' register: the location gate. A badge unlocks only when the whole uncertainty circle fits inside an arrival zone. ---- */
-const distanceMeters = (position, anchor) => { const earth = 6371000, rad = Math.PI / 180, dLat = (anchor[0] - position.latitude) * rad, dLon = (anchor[1] - position.longitude) * rad; const x = Math.sin(dLat / 2) ** 2 + Math.cos(position.latitude * rad) * Math.cos(anchor[0] * rad) * Math.sin(dLon / 2) ** 2; return 2 * earth * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); };
-const anchorsByDistance = (position) => parks.flatMap((park) => (window.NPHopperParkLocations[park.name] || []).map(([lat, lon, radius]) => ({ park, radius, distance:distanceMeters(position.coords, [lat, lon]) }))).sort((a, b) => a.distance - b.distance);
-const findArrival = (position) => anchorsByDistance(position).find(({ distance, radius }) => distance + position.coords.accuracy <= radius);
+/* ---- The visitors' register: the location gate. A badge unlocks only when the phone is sure it is in that park: the whole circle it might be standing in
+   has to fit inside the park's own boundary, give or take the 250 metres that cover entrances and the simplified outline. ---- */
+const EDGE = 250, NORTH = 110950, EAST = 111320, rad = Math.PI / 180;
+const metersApart = (a, b) => { const x = Math.sin((b[0] - a[0]) * rad / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin((b[1] - a[1]) * rad / 2) ** 2; return 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(x))); };
+let outlines = null; // unpacked the first time someone checks in: each corner is stored as the step from the one before
+const unpack = (packed) => { let lat = 0, lon = 0; const steps = packed.split(/(?=[ -])/).map((n) => parseInt(n, 36)), ring = []; for (let i = 0; i < steps.length; i += 2) ring.push([(lat += steps[i]) / 1e4, (lon += steps[i + 1]) / 1e4]); return ring; };
+// Metres from the park's boundary: negative inside it, positive outside.
+function metersOutside({ latitude, longitude }, rings) {
+  const east = EAST * Math.cos(latitude * rad), turn = 360 * Math.round((longitude - rings[0][0][1]) / 360), at = ([lat, lon]) => [(lon + turn - longitude) * east, (lat - latitude) * NORTH];
+  let inside = false, near = Infinity, spot = null;
+  for (const ring of rings) for (let i = 0, a = at(ring[ring.length - 1]); i < ring.length; i++) {
+    const b = at(ring[i]), dx = b[0] - a[0], dy = b[1] - a[1];
+    if ((a[1] > 0) !== (b[1] > 0) && a[0] - a[1] * dx / dy > 0) inside = !inside;
+    const along = Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dy) / (dx * dx + dy * dy || 1))), x = a[0] + along * dx, y = a[1] + along * dy, d = x * x + y * y;
+    if (d < near) { near = d; spot = [y / NORTH + latitude, x / east + longitude]; }
+    a = b;
+  }
+  return inside ? -Math.sqrt(near) : metersApart([latitude, longitude], spot);
+}
+function parksByDistance({ coords }) {
+  outlines ||= new Map(parks.map((park) => [park, window.NPHopperParkBoundaries[park.name].map(unpack)]));
+  return parks.map((park) => ({ park, out:metersOutside(coords, outlines.get(park)) })).sort((a, b) => a.out - b.out);
+}
+function findArrival(position) {
+  const [best, next] = parksByDistance(position), { accuracy } = position.coords;
+  const sure = best.out + accuracy <= EDGE, onlyOne = best.out + accuracy <= 0 || next.out - accuracy > 0; // Sequoia and Kings Canyon share a border
+  return sure && onlyOne ? best : null;
+}
+const couldBeInside = (position) => parksByDistance(position)[0].out - position.coords.accuracy <= EDGE;
 const far = (meters) => { const miles = meters / 1609.344; return miles < 10 ? `${Math.max(.1, miles).toFixed(1)} miles` : `${Math.round(miles).toLocaleString()} miles`; };
-let checking = 0;
+let stopLooking = () => {};
 function entry(heading, copy, button = 'Try again') { $('registerHead').textContent = heading; $('registerCopy').textContent = copy; $('useLocationButton').textContent = button; $('useLocationButton').disabled = false; }
 function parkLine(text, blank = true) { $('registerPark').textContent = text; $('registerPark').classList.toggle('blank', blank); }
 function openRegister() {
-  checking++;
+  stopLooking();
   $('registerDate').textContent = new Intl.DateTimeFormat(undefined, { dateStyle:'long' }).format(new Date()); parkLine('not signed yet');
   entry('Are you standing in a park?', 'Step outside where you can see some sky, then let your phone work out where you are. If it’s sure, the portrait is yours.', 'Find where I am');
   show($('register'));
@@ -188,9 +213,9 @@ function arrived(position) {
     try { unlockPark(arrival, position); } catch { entry('Found you, but the page won’t take ink', 'This phone wouldn’t save your visit, so nothing has been hung. Free up a little storage or leave private browsing, then try again.'); }
     return;
   }
-  const [near] = anchorsByDistance(position), maybe = near.distance - accuracy <= near.radius;
-  if (maybe) entry('Close, but your phone isn’t sure', `It can only place you to within ${far(accuracy)}. Find open sky, hold still for a minute and try again. The badge stays locked until your phone is certain.`);
-  else entry('No park just here', `You’re not inside an arrival zone yet. The nearest is ${near.park.name}, about ${far(near.distance)} away. Visitor centers and main entrances are the best places to sign in.`);
+  const [near] = parksByDistance(position);
+  if (couldBeInside(position)) entry('Close, but your phone isn’t sure', `It can only place you to within ${far(accuracy)}. Find open sky, hold still for a minute and try again. The badge stays locked until your phone is certain.`);
+  else entry('No park just here', `You’re not inside a national park yet. The nearest is ${near.park.name}, about ${far(near.out)} away.`);
 }
 function lost(error) {
   if (error.code === 1) entry('Your phone is keeping it to itself', 'NPHopper isn’t allowed to see your location, so the register can’t be signed. Turn on location for this page in your phone’s settings, then try again.');
@@ -199,12 +224,23 @@ function lost(error) {
 $('checkInButton').onclick = openRegister;
 $('useLocationButton').onclick = () => {
   if (!navigator.geolocation) { entry('This device can’t tell where it is', 'The register needs a location before it can be signed. Try again from a phone.'); return; }
-  const turn = ++checking, mine = (act) => (result) => { if (turn === checking && $('register').open) act(result); };
+  stopLooking();
   parkLine('looking…'); entry('Looking up at the satellites…', 'This can take a little while when there’s no signal. Hold still if you can.', 'Looking…'); $('useLocationButton').disabled = true;
-  const settle = (act) => mine((result) => { parkLine('not signed yet'); act(result); });
-  navigator.geolocation.getCurrentPosition(settle(arrived), settle(lost), { enableHighAccuracy:true, timeout:30000, maximumAge:0 });
+  // A first fix is often rough, so keep looking for up to half a minute and stop as soon as the answer is certain either way.
+  let best = null, watch, timer, looking = true;
+  stopLooking = () => { looking = false; navigator.geolocation.clearWatch(watch); clearTimeout(timer); };
+  const settle = (act, result) => { if (!looking || !$('register').open) return; stopLooking(); parkLine('not signed yet'); act(result); };
+  const giveUp = () => (best ? settle(arrived, best) : settle(lost, { code:3 }));
+  watch = navigator.geolocation.watchPosition((position) => {
+    if (!best || position.coords.accuracy <= best.coords.accuracy) best = position;
+    if (findArrival(position) || !couldBeInside(position)) settle(arrived, position);
+  }, (error) => {
+    if (error.code === 1) settle(lost, error); else if (error.code === 3) giveUp();
+    else if (!best && looking) { clearTimeout(timer); timer = setTimeout(giveUp, 10000); } // no fix right now: it may still come
+  }, { enableHighAccuracy:true, timeout:30000, maximumAge:0 });
+  if (looking) timer = setTimeout(giveUp, 30000);
 };
-$('register').addEventListener('close', () => { checking++; });
+$('register').addEventListener('close', () => stopLooking());
 
 /* ---- Setup, asked once: which parks were visited before NPHopper? After this only a check-in fills a hook, unless the whole wall is started over. ---- */
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;

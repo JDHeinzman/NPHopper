@@ -188,7 +188,7 @@ Tile art for all parks ships with the app. A park's ceremony downloads when it i
 
 ### Badge gate
 
-The app never reveals badge artwork, plays a ceremony, or creates an earned record until a location fix satisfies a reviewed arrival anchor. Replaying an earned ceremony is allowed without location. Client-side GPS cannot defeat spoofing on a modified device, so the rule is enforceable for ordinary use rather than an absolute proof of physical presence.
+The app never reveals badge artwork, plays a ceremony, or creates an earned record until a location fix satisfies the park boundary rule in `nphopper-location-checkin.md`. Replaying an earned ceremony is allowed without location. Client-side GPS cannot defeat spoofing on a modified device, so the rule is enforceable for ordinary use rather than an absolute proof of physical presence.
 
 ### Test cases for Antigravity
 

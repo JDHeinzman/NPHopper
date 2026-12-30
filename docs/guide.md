@@ -23,6 +23,10 @@ There are no accounts, points, streaks or ads.
 
 ## 2. Using it
 
+### Opening it
+
+On your phone, go to **[jdheinzman.github.io/NPHopper](https://jdheinzman.github.io/NPHopper/)**. There is no account and nothing to download. To run your own copy instead, see [part 3](#3-getting-your-own-copy).
+
 ### The first time you open it
 
 NPHopper asks which national parks you have already been to. Tick them, press the button, and confirm. Their portraits hang straight away, labelled "Visited before NPHopper".
@@ -51,12 +55,12 @@ The app cannot save copies by itself. The copy is only as fresh as the last time
 
 ### Checking in
 
-1. Go to the park. Visitor centers and main entrances are the best places to try.
+1. Go to the park. Anywhere inside its boundary counts: a visitor center, a trail, a campground or a viewpoint.
 2. Stand somewhere with a view of the sky.
 3. Tap **Check in**, then **Find where I am**.
 4. If your phone asks, allow it to use your location.
 
-If your phone is sure you are in a park's arrival zone, the visit is saved first and the ceremony starts straight after. It can take up to 30 seconds to find you, particularly without a signal.
+If your phone is sure you are in the park, the visit is saved first and the ceremony starts straight after. It keeps looking for up to 30 seconds, particularly without a signal, because a phone's first guess is often rough.
 
 ### What you see on the wall
 
@@ -72,7 +76,9 @@ During a ceremony you can skip to the end, play it again, or turn the sound off.
 
 ## 3. Getting your own copy
 
-NPHopper is a plain website. You can run it on your computer, put it online for your phone, or both. The two do not share a wall by themselves: use **Save a copy** on one and **Load a saved copy** on the other.
+You do not need this to use NPHopper: the link in part 2 is enough. Your own copy is for running it yourself, or changing it.
+
+NPHopper is a plain website. You can run it on your computer, put it online for your phone, or both. They do not share a wall by themselves: use **Save a copy** on one and **Load a saved copy** on the other.
 
 ### On your computer
 
@@ -95,7 +101,7 @@ Your browser opens at `http://localhost:8064`. That address works only on your o
 - **On a Mac,** if Safari will not share your location with this address, use Chrome, Edge or Firefox.
 - **To get a newer version,** download the ZIP again and use the new folder. Your wall will still be there.
 
-### On your phone
+### Your own copy online, for your phone
 
 A phone shares its location only with sites on a secure address, one that starts with `https://`. A copy running on your computer does not have one, even on the same Wi-Fi. GitHub can host your copy at a secure address, free.
 
@@ -129,7 +135,7 @@ window.NPHopperSettings = {
 - `true` hangs their portraits straight away.
 - `false` keeps those hooks empty, with a "Been before" tag, until you check in there.
 
-If your copy is public, this list is public too. Parks with special letters, such as Haleakalā and Hawaiʻi Volcanoes, must be typed with them: copy the names from [`park-locations.js`](../prototypes/park-locations.js).
+If your copy is public, this list is public too. Parks with special letters, such as Haleakalā and Hawaiʻi Volcanoes, must be typed with them: copy the names from [`park-boundaries.js`](../prototypes/park-boundaries.js).
 
 ### Hosting it somewhere else
 
@@ -137,7 +143,7 @@ Any web host works if the address starts with `https://`. Phones do not share lo
 
 - `index.html`, `app.css`, `app.js`, `settings.js`, `sw.js`, `manifest.webmanifest`
 - `assets/ui/`
-- `prototypes/park-locations.js`
+- `prototypes/park-boundaries.js`
 - `prototypes/animations/`
 - `LICENSE` and `LICENSE-ARTWORK.md`
 
@@ -150,7 +156,7 @@ The rest is original artwork, notes and tools, and is much larger.
 | **Your phone is keeping it to itself** | Location is blocked. **iPhone:** Settings → Privacy & Security → Location Services, and allow it for your browser. **Android:** allow location for the browser in Settings, then for this site in the browser's site settings |
 | **Can't get a clear fix yet** | Move away from cliffs, canyon walls and thick trees, wait a minute and try again |
 | **Close, but your phone isn't sure** | You may be in the right place, but the fix is too rough. Turn on precise location for your browser, stand under open sky and try again |
-| **No park just here** | You are outside every arrival zone. The message names the nearest park and its distance. Try its visitor center or main entrance |
+| **No park just here** | You are outside every park's boundary. The message names the nearest park and how far away it is. Towns, hotels and some visitor centers are outside the park itself |
 | **Found you, but the page won't take ink** | The phone could not save the visit, so nothing was unlocked. Leave private browsing or free some storage, then try again |
 | On a computer: nothing opens, or "Another program is using" the address | Close any other NPHopper window and try again. If it still happens, restart the computer |
 | On a computer: "Please unzip the whole NPHopper folder first" | The file was opened from inside the ZIP. Extract everything, then open it from the new folder |
@@ -163,7 +169,7 @@ The rest is original artwork, notes and tools, and is much larger.
 
 ## 5. Privacy
 
-- Your location is checked on your phone, against a list of parks already in the app. NPHopper does not send it anywhere.
+- Your location is checked on your phone, against a map of the parks already in the app. NPHopper does not send it anywhere.
 - It looks only when you press the button. It never tracks you in the background.
 - For each park you unlock, your phone keeps the park, the time, and the coordinates and accuracy of that one check.
 - There are no accounts, analytics or ads. Whoever hosts the site can see ordinary web traffic, as with any website.
@@ -172,7 +178,7 @@ The rest is original artwork, notes and tools, and is much larger.
 
 ## 6. How it works
 
-**The location rule.** Each park has an arrival point and a radius, from 2.5 to 15 kilometers. Your phone reports where it thinks you are and how far off it could be. A park unlocks only if that *whole* area of doubt fits inside the radius. A rough guess near the edge is never enough. Apart from the parks you tick at setup, there is no manual unlock. Someone determined could still fool their own phone; the rule is there for the fun of it, not for security.
+**The location rule.** The app carries an outline of all 64 parks, simplified from the National Park Service's own boundary files. Your phone reports where it thinks you are and how far off it could be. A park unlocks only if that *whole* area of doubt fits inside the outline, with 250 meters to spare around it for entrances and roads along the edge. A rough guess near the edge is not enough. Five visitor areas that sit just outside their park also count: the Indiana Dunes, Copper Center (Wrangell–St. Elias), Marjory Stoneman Douglas (Everglades) and North Cascades visitor centers, and Rialto Beach (Olympic). Apart from the parks you tick at setup, there is no manual unlock. Someone determined could still fool their own phone; the rule is there for the fun of it, not for security.
 
 **Save first, celebrate second.** The visit is stored before the ceremony begins, so a flat battery halfway through cannot lose it. Checking in again at the same park keeps the first date.
 
@@ -187,7 +193,7 @@ The rest is original artwork, notes and tools, and is much larger.
 | `index.html`, `app.css`, `app.js` | The page, its look, and what it does |
 | `settings.js` | Optional choices for your own copy |
 | `sw.js` | Offline use |
-| `prototypes/park-locations.js` | Each park's arrival point and radius |
+| `prototypes/park-boundaries.js` | The outline of each park, used for check-in |
 | `prototypes/animations/player/` | The ceremony player and the living wall |
 | `prototypes/animations/<park>/` | One park's picture and moving parts |
 | `prototypes/animations/parks.json` | Names, numbers, messages, sounds and motion for every park |
@@ -199,10 +205,10 @@ The rest is original artwork, notes and tools, and is much larger.
 
 ## 7. Changing it
 
-- **Move or add an arrival point:** edit `prototypes/park-locations.js`. Each entry is `[latitude, longitude, radius in meters]`, and a park can have several.
+- **Correct a park's outline or add a visitor area:** edit the lists at the top of `tools/locations/build_boundaries.py`, then run it. It needs Python and `pip install shapely`. Do not edit `prototypes/park-boundaries.js` by hand.
 - **Use it for something else,** such as state parks or a museum trail: the code is yours to reuse, but you will need your own artwork.
 - **Change an unlock message or rebuild artwork:** edit the storyboards and rebuild. This needs a full copy of the repository and Python with `pip install -r tools/requirements.txt`. See [the animation notes](../prototypes/animations/README.md).
-- **After changing any file listed in `sw.js`,** raise the number in `nphopper-5` at the top of it, so phones fetch the new version.
+- **After changing any file listed in `sw.js`,** raise the number in `nphopper-6` at the top of it, so phones fetch the new version.
 - **See your changes:** run `npm start` and open `http://localhost:8064`, or use the start file for your computer.
 - **Test your changes:** with Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. It takes a few minutes. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 64 ceremonies.
 
@@ -210,7 +216,8 @@ Please read the [creative bible](nphopper-creative-bible.md) before changing how
 
 ## 8. Known limits
 
-- **Arrival points are approximate.** They are not official park boundaries and have not been tested in the parks. Large and remote parks, especially in Alaska, may need more than one.
+- **Check-in has not been tested by people in the parks yet.** The boundary files date from about 2008 to 2013, so land added since then may be missing. They are simplified, and not for legal or navigation use.
+- **Most visitor centers in nearby towns do not count,** such as Seward for Kenai Fjords or Ventura for Channel Islands. Islands need the boat trip.
 - **Visits live in one browser on one phone,** and copies are made by hand. A visit made after your last copy is lost if the phone is.
 - **A new park's ceremony needs internet the first time.** Without it, the visit is saved and the portrait follows later.
 - **Eight badges await cultural review,** as listed in the [README](../README.md).

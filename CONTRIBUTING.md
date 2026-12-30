@@ -4,7 +4,7 @@ You do not need to write code to help. Open the **Issues** tab at the top of thi
 
 ## The most useful report: a real check-in
 
-Check-in has not been tested in most parks, so what happened to you there matters more than anything else. Please say:
+Check-in has been tested on a computer, not in the parks, so what happened to you there matters more than anything else. Please say:
 
 - the park, and roughly where you were, such as "Zion Canyon Visitor Center"
 - what the app said, word for word if you can
@@ -13,9 +13,9 @@ Check-in has not been tested in most parks, so what happened to you there matter
 
 **Issues are public.** Name a well-known place, not your exact location, and please do not attach your saved copy: it lists every park you have been to and when.
 
-## Suggesting a better arrival point
+## A place that should count, or should not
 
-Each park has one or more points in [`prototypes/park-locations.js`](prototypes/park-locations.js), written as `[latitude, longitude, radius in meters]`. Suggest places visitors really arrive, such as visitor centers and main entrances, and say where your coordinates come from. Keep the radius small enough that people outside the park cannot check in.
+Check-in uses park outlines from the National Park Service, plus a few visitor areas just outside them. If a real part of a park is refused, or somewhere outside is let in, tell us the name of the place and, if you can, a link to a National Park Service page about it. The lists are at the top of [`tools/locations/build_boundaries.py`](tools/locations/build_boundaries.py).
 
 ## Mistakes about a park, a place or a culture
 
