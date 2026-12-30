@@ -9,7 +9,8 @@ let bad = 0; const ok = (name, pass, why = '') => { if (!pass) bad++; console.lo
 
 async function section(title, run) { // each section has its own server and browser, so their request logs never mix
   const s = await start();
-  const open = async ({ earned = [], block = true, before, wait = true, ...o } = {}) => {
+  const open = async ({ earned = [], block = true, before, settings, wait = true, ...o } = {}) => {
+    if (settings) s.net.files['/settings.js'] = `window.NPHopperSettings=${JSON.stringify(settings)}`; else delete s.net.files['/settings.js'];
     const c = await s.b.newContext({ viewport:{ width:390, height:844 }, serviceWorkers:block ? 'block' : 'allow', ...o }), g = await c.newPage(); g.errs = [];
     g.on('pageerror', (e) => g.errs.push(e.message)); if (before) await before(g);
     await g.addInitScript((names) => { if (localStorage.getItem('seeded')) return; localStorage.setItem('seeded', 1); if (!names.length) return;
@@ -26,7 +27,7 @@ const names = async () => { const c = {}; new Function('window', fs.readFileSync
 
 const sections = [
  ['locked wall', async ({ open, log }) => {
-  const g = await open({ block:false }); ok('64 hooks', await g.locator('.place').count() === 64);
+  const PAST = ['Sequoia', 'Acadia', 'Denali'], g = await open({ block:false, settings:{ beenBefore:PAST } }); ok('64 hooks', await g.locator('.place').count() === 64);
   await g.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout:15000 }); await g.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 20)); } scrollTo(0, 0); });
   await tile(g, 40).click(); const y = await g.evaluate(() => scrollY); await g.waitForTimeout(100); ok('a card deep in the wall opens on screen without losing your place', y > 3000 && await g.evaluate(() => { const b = document.querySelector('#lockedSheet .card').getBoundingClientRect(); return b.top >= 0 && b.top < innerHeight; })); await g.keyboard.press('Escape'); ok('and closing it leaves you there', Math.abs(await g.evaluate(() => scrollY) - y) < 2);
   await tile(g, 15).click(); ok('locked card names the park', (await g.textContent('#lockedName')) === 'Zion' && /check in from inside the park/.test(await g.textContent('#lockedCopy'))); ok('no visited note on a new park', !(await g.locator('#lockedVisited').isVisible()) && !(await g.locator('#lockedTag').isVisible())); await g.waitForTimeout(500); await shot(g, 'locked');
@@ -34,9 +35,16 @@ const sections = [
   await tile(g, 2).click(); ok('been before is explained and still locked', /visited before NPHopper.*stays locked/.test(await g.textContent('#lockedVisited')) && await g.locator('#lockedTag').isVisible()); await g.waitForTimeout(500); await shot(g, 'been-before');
   await g.keyboard.press('Escape'); ok('Escape closes the card', !(await g.locator('#lockedSheet').isVisible()));
   await g.evaluate(() => openCeremony(1)); ok('calling the ceremony directly does not get past the lock', await g.locator('#lockedSheet').isVisible() && !(await g.locator('#ceremony').isVisible())); await g.keyboard.press('Escape');
-  await g.click('[data-filter=visited]'); ok('been-before drawer', await g.locator('.place').count() === 11 && await g.locator('.place .tag').count() === 11); await g.click('[data-filter=earned]'); ok('empty hung drawer explains itself', await g.locator('#bare').isVisible()); await g.click('[data-filter=all]');
+  await g.click('[data-filter=visited]'); ok('been-before drawer', await g.locator('.place').count() === 3 && await g.locator('.place .tag').count() === 3); await g.click('[data-filter=earned]'); ok('empty hung drawer explains itself', await g.locator('#bare').isVisible()); await g.click('[data-filter=all]');
   await g.evaluate(() => { localStorage.setItem('nphopper-earned', '["Zion"]'); }); await g.reload(); await g.waitForSelector('.place'); ok('a name without a check-in record stays locked', await g.locator('.earned').count() === 0);
   const html = await g.content(); ok('no locked artwork in the page', !/still\.webp|final\.webp/.test(html)); ok('no locked artwork requested, offline store included', !log.some((u) => ART.test(u)), log.filter((u) => ART.test(u)).join()); ok('no errors', !g.errs.length, g.errs.join()); }],
+
+ ['settings', async ({ open, log }) => {
+  const g = await open(); ok('as shipped, no park is marked or revealed', await g.locator('.earned,.before').count() === 0 && !(await g.locator('[data-filter=visited]').isVisible()));
+  const f = await open({ settings:{ beenBefore:['Zion', 'Acadia'], revealBeenBefore:true }, permissions:['geolocation'], geolocation:ZION }); ok('chosen parks can hang from the start, and only those', await f.locator('.earned').count() === 2 && await f.textContent('#earnedCount') === '2'); ok('without inventing a check-in', !(await records(f)).earned.length);
+  await tile(f, 15).click(); await stage(f, 'playing'); ok('their label says so', await f.textContent('#ceremonyDate') === 'Visited before NPHopper'); await f.click('#closeCeremony'); await tile(f, 1).click(); ok('other parks stay locked', await f.locator('#lockedSheet').isVisible()); await f.keyboard.press('Escape');
+  await f.click('#checkInButton'); await f.click('#useLocationButton'); await stage(f, 'playing'); ok('a real visit there is still recorded and dated', (await records(f)).earned.join() === 'Zion' && /^Unlocked/.test(await f.textContent('#ceremonyDate')));
+  const others = log.filter((u) => ART.test(u) && !/\/(zion|acadia)\//.test(u)); ok('no locked park was requested', !others.length, others.join()); ok('no errors', !g.errs.length && !f.errs.length, [...g.errs, ...f.errs].join()); }],
 
  ['the gate', async ({ open, log }) => {
   const g = await open({ permissions:['geolocation'], geolocation:{ latitude:39.7, longitude:-104.9, accuracy:15 } });

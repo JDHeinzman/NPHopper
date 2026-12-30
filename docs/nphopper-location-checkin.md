@@ -10,7 +10,7 @@ NPHopper is location-gated. A park badge becomes visible and replayable only aft
 - The visit record is saved locally before the ceremony begins, so a dropped connection cannot lose an earned badge.
 - There is no manual unlock or preview path in the production flow.
 - A weak or unavailable fix results in a retry state; it does not unlock a badge.
-- Location is not a movement trail. The app keeps only the park, timestamp, accuracy, and unlock state.
+- Location is not a movement trail. For each unlocked park the app keeps the time, the coordinates and accuracy of that one fix, and the unlock state. It is stored on the phone only and never sent.
 
 ## Offline behavior
 

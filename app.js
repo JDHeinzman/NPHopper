@@ -14,7 +14,9 @@ ceremonyData.catch(() => {});
 // Only earned parks ever have their picture requested or named in the page.
 const defaultMessage = (park) => `The ${park.name} portrait found its hook. That one counts.`;
 
-const previouslyVisited = new Set(['Redwood','Sequoia','Yosemite','Rocky Mountain','Biscayne','Everglades','Hawaiʻi Volcanoes','Gateway Arch','Glacier','Great Smoky Mountains','Big Bend']);
+// The owner's own list of parks visited before NPHopper, from settings.js. Empty unless someone fills it in.
+const { beenBefore:listed = [], revealBeenBefore:reveal = false } = window.NPHopperSettings || {};
+const past = new Set(listed);
 const saved = (key, empty) => { try { return JSON.parse(localStorage.getItem(key)) || empty; } catch { return empty; } };
 const savedUnlocks = saved('nphopper-unlocks', {});
 const state = {
@@ -28,16 +30,19 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const states = (park) => park.state.replaceAll(' · ', '\u00a0· '); // a list never starts a line with its dot
 const two = (n) => String(n).padStart(2, '0');
 const catalogue = (n) => `<span class="unseen">Number ${n}</span><span aria-hidden="true">N<i class="no">o</i>${two(n)}</span>`;
-const isEarned = (park) => state.earned.includes(park.name);
-const beenBefore = (park) => previouslyVisited.has(park.name) && !isEarned(park);
+const checkedIn = (park) => state.earned.includes(park.name);
+const isEarned = (park) => checkedIn(park) || (reveal && past.has(park.name)); // hung on the wall
+const beenBefore = (park) => past.has(park.name) && !checkedIn(park);
 const unlockDate = (park) => { const at = state.unlocks[park.name]?.unlockedAt; return at ? new Intl.DateTimeFormat(undefined, { dateStyle:'long' }).format(new Date(at)) : ''; };
+
+const dateLine = (park) => unlockDate(park) ? `Unlocked ${unlockDate(park)}` : checkedIn(park) ? 'Arrival recorded' : 'Visited before NPHopper';
 
 /* ---- The wall ---- */
 const hook = '<svg class="hook" aria-hidden="true"><use href="#hook"/></svg>';
 const wire = '<svg class="wire" viewBox="0 0 60 26" preserveAspectRatio="none" aria-hidden="true"><path d="M30 1L2 26M30 1l28 25" fill="none" stroke="#1c120a" stroke-opacity=".55" stroke-width="3" transform="translate(1.5 2)"/><path d="M30 1L2 26M30 1l28 25" fill="none" stroke="#c39a52" stroke-width="1.700"/></svg>';
 function place(park) {
   const earned = isEarned(park), before = beenBefore(park), lean = ((park.number * 37) % 11 - 5) * .16; // hung by hand, so never perfectly level
-  const says = `${park.name}, ${park.state}, number ${park.number}. ${earned ? `Hung. Unlocked ${unlockDate(park)}` : before ? 'Been before NPHopper. Still locked' : 'Empty hook. Locked'}`;
+  const says = `${park.name}, ${park.state}, number ${park.number}. ${earned ? `Hung. ${dateLine(park)}` : before ? 'Been before NPHopper. Still locked' : 'Empty hook. Locked'}`;
   const spot = earned
     ? `<span class="swing" style="--lean:${lean.toFixed(2)}deg">${wire}<span class="badge"><span class="cut"><img src="${park.image}" alt="" width="1122" height="1402" loading="lazy" decoding="async"><canvas width="1" height="1"></canvas><span class="parcel"></span></span><b><span>N<i class="no">o</i>${two(park.number)}</span></b></span></span>${hook}`
     : `<i class="ghost"></i>${hook}${before ? '<span class="tag-wrap"><span class="tag">Been before</span></span>' : ''}<span class="ghost-number">N<i class="no">o</i>${two(park.number)}</span>`;
@@ -54,6 +59,7 @@ function render() {
   $('tally').innerHTML = [...parks].sort((a, b) => a.number - b.number).map((park) => `<i${isEarned(park) ? ' class="hung"' : ''}></i>`).join('');
   $('remark').textContent = !hung ? 'All these hooks. Pick a direction.' : left ? `${left} ${left === 1 ? 'hook' : 'hooks'} still waiting.` : 'That’s all of them. For now.';
   document.querySelectorAll('#filters button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.filter === state.filter); b.querySelector('b').textContent = parks.filter(shows[b.dataset.filter]).length; });
+  document.querySelector('[data-filter=visited]').hidden = !past.size;
   watchSwing(); wakePortraits();
 }
 // A picture that cannot be fetched (unlocked somewhere with no signal) waits on its hook in brown paper until it arrives.
@@ -113,7 +119,7 @@ async function openCeremony(number, first = false) {
   const id = ++opening; player?.destroy(); player = null; ceremonyPark = park;
   $('ceremonyBadge').removeAttribute('src'); $('ceremonyBadge').alt = `${park.name} badge`;
   $('ceremonyNumber').innerHTML = catalogue(park.number); $('ceremonyName').textContent = park.name; $('ceremonyState').textContent = states(park);
-  $('ceremonyDate').textContent = unlockDate(park) ? `Unlocked ${unlockDate(park)}` : 'Arrival recorded';
+  $('ceremonyDate').textContent = dateLine(park);
   $('ceremonyMessage').textContent = ''; $('ceremonySay').textContent = '';
   $('ceremony').classList.toggle('first', first); $('ceremony').classList.remove('landed');
   showSound(); ceremonyStage('loading'); show($('ceremony'));
@@ -164,7 +170,7 @@ function openRegister() {
   show($('register'));
 }
 function unlockPark(arrival, position) {
-  const park = arrival.park, again = isEarned(park);
+  const park = arrival.park, again = checkedIn(park);
   if (!again) { // the first visit is the one on the label; signing twice never rewrites it
     const unlocks = { ...state.unlocks, [park.name]:{ unlockedAt:new Date().toISOString(), latitude:position.coords.latitude, longitude:position.coords.longitude, accuracy:Math.round(position.coords.accuracy), source:'gps-offline' } }, earned = [...state.earned, park.name];
     // Saved before anything is celebrated

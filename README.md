@@ -1,8 +1,35 @@
 # NPHopper
 
-A personal national park passport. Reach a park and its portrait builds itself in front of you, then hangs on your wall for good.
+A wall with a hook for every U.S. national park. Reach a park, check in, and its portrait builds itself in front of you, then hangs on your wall and stays gently alive in its frame.
 
-**Status:** all 64 badges have stills and play in the passport app preview (`index.html`). Yellowstone's motion is approved; the other 63 animations are first passes. The approved rough prototype is kept in [`prototypes/yellowstone-rough/`](prototypes/yellowstone-rough/).
+- **Locked parks stay a surprise.** Until you check in from inside a park, its hook is empty.
+- **Check-in uses your phone's own GPS.** No signal, account or internet is needed at the park, once you have opened the app online. If you unlock a park with no signal, the visit is saved at once and the portrait arrives when you are back online.
+- **Your visits stay on your phone.** Nothing is sent anywhere. They are kept in one browser, so clearing its data, or changing phones, loses them. There is no backup yet.
+
+## Use it
+
+NPHopper is a plain website with nothing to install or build.
+
+1. Copy this repository (**Fork**, or **Use this template** if shown).
+2. In your copy, open **Settings → Pages**, choose **Deploy from a branch**, then **main** and **/ (root)**.
+3. Open the address GitHub gives you on your phone, and allow location when you first check in.
+
+To mark parks you visited before you had NPHopper, edit [`settings.js`](settings.js). It is the only file you need to change.
+
+To try it on a computer, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
+
+## Good to know
+
+- **This is an early version.** Each park has one approximate arrival point and radius. They are not official boundaries and have not been checked in the parks. See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md).
+- **Eight badges are awaiting cultural review:** National Park of American Samoa, Bryce Canyon, Chiricahua, Glacier Bay, Haleakalā, Hawaiʻi Volcanoes, Mesa Verde and Wind Cave. Their artwork may change.
+- **No license has been chosen yet,** so the code and artwork remain all rights reserved for now.
+- NPHopper is not affiliated with the National Park Service. Check conditions and closures with each park before you travel.
+
+---
+
+# For people working on it
+
+**Status:** all 64 badges have finished stills, ceremonies and resting motion, and run in the app.
 
 ## Start here
 
@@ -14,8 +41,6 @@ Read these in order before making anything:
 4. [`docs/nphopper-asset-spec.md`](docs/nphopper-asset-spec.md): files, AI art rules, quality checks
 5. [`docs/nphopper-park-matrix.md`](docs/nphopper-park-matrix.md): the brief for each of the 64 parks
 
-**Current step:** the Yellowstone motion is approved. Next, Codex makes the final artwork and sound: [`docs/yellowstone-codex-handoff.md`](docs/yellowstone-codex-handoff.md).
-
 **Animation:** one shared player runs all 64 badges: [status](docs/animation-status.md), [how it works](prototypes/animations/README.md).
 
 **Storyboards:** all 64 parks are written, in regional files: [`docs/storyboards/`](docs/storyboards/README.md). The first eight after Yellowstone are approved; the rest await review.
@@ -24,11 +49,9 @@ For Yellowstone, see [`docs/yellowstone-storyboard.md`](docs/yellowstone-storybo
 
 Record decisions in `docs/`, not in chat.
 
-NPHopper is not affiliated with the National Park Service.
-
 ## The interface
 
-One static page: `index.html`, `app.css`, `app.js`, plus `sw.js` for use without a connection. Hung portraits keep their resting motion on the wall (`prototypes/animations/player/wall.js`): only those on screen are drawn, and never in reduced motion. The wallpaper, paper, walnut and empty-hook pictures in `assets/ui/` are made by `python3 tools/ui/build_ui_art.py` and contain no park artwork. Check everything with `node tools/animations/check_app.js`. When a file listed in `sw.js` is renamed or a picture changes, raise the cache number at the top of that file.
+One static page: `index.html`, `app.css`, `app.js`, `settings.js`, plus `sw.js` for use without a connection. Hung portraits keep their resting motion on the wall (`prototypes/animations/player/wall.js`): only those on screen are drawn, and never in reduced motion. The wallpaper, paper, walnut and empty-hook pictures in `assets/ui/` are made by `python3 tools/ui/build_ui_art.py` and contain no park artwork. Check everything with `node tools/animations/check_app.js`. When a file listed in `sw.js` is renamed or a picture changes, raise the cache number at the top of that file.
 
 ## Check-in rule
 
