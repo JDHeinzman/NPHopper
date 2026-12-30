@@ -11,7 +11,8 @@
 //  flow   falling water, rising steam. amount is [x,y]      glow, twinkle  light only, amount 0–1
 import {layer,load} from './util.js';
 const KIND={sway:0,rustle:1,water:2,waft:3,drift:4,curtain:5,bob:6,turn:7,swing:8,breathe:9,flow:10,glow:11,twinkle:12};
-const X0=112,Y0=104,W=896,H=964,Q=4; // the part of the badge that can move, and how coarse the soft masks are
+export const AREA={x:112,y:104,w:896,h:964};
+const X0=AREA.x,Y0=AREA.y,W=AREA.w,H=AREA.h,Q=4; // the part of the badge that can move, and how coarse the soft masks are
 const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;varying vec2 v;uniform sampler2D art,mask;uniform float t,on;uniform vec4 A[4],B[4];
 const float TAU=6.28318;
@@ -43,15 +44,18 @@ let list;
 export async function restData(base,slug){list||=fetch(base+'rest.json').then(r=>r.json()).catch(()=>({}));const moves=(await list)[slug];if(!moves)return null;
  try{const im=await load(`${base}${slug}/rest.webp`),w=W/Q,h=H/Q,c=layer(w*2,h*2),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const p=g.getImageData(0,0,w*2,h*2).data,data=new Uint8Array(w*h*4);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let i=0;i<4;i++)data[(y*w+x)*4+i]=p[((y+(i>>1)*h)*w*2+x+(i&1)*w)*4];return{moves,maps:{data,w,h}}}catch{return null}}
-// Returns {draw(seconds, strength)} giving a canvas to place at X0,Y0 — or null where the phone cannot do it, and the still simply stays still
-export function makeRest(art,{moves,maps:m}){
- const cv=layer(W,H),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power',preserveDrawingBuffer:true});if(!gl)return null;
+// The shader, ready to draw, and one badge's movements as the numbers it reads. Shared by the ceremony and the wall.
+export function restProgram(gl){
  const pr=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn('Badge stays still:',gl.getShaderInfoLog(o));return null}gl.attachShader(pr,o)}
  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const p=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
- const tex=(unit,put)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);put()};
- const u=n=>gl.getUniformLocation(pr,n);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
- tex(0,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,art));tex(1,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,m.w,m.h,0,gl.RGBA,gl.UNSIGNED_BYTE,m.data));
- const a=[],b=[];for(let i=0;i<4;i++){const e=moves[i];if(!e){a.push(-1,0,1,0);b.push(0,0,0,0);continue}const flow=e[0]==='flow';a.push(KIND[e[0]],flow?0:e[1],e[2],i*1.9);b.push(...(flow?e[1]:[e[3]||0,e[4]||0]),0,0)}
- gl.uniform1i(u('art'),0);gl.uniform1i(u('mask'),1);gl.uniform4fv(u('A'),a);gl.uniform4fv(u('B'),b);const T=u('t'),O=u('on');gl.viewport(0,0,W,H);
+ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+ const u=n=>gl.getUniformLocation(pr,n),at={A:u('A'),B:u('B'),t:u('t'),on:u('on')};gl.uniform1i(u('art'),0);gl.uniform1i(u('mask'),1);return at}
+export function texture(gl,unit,put){const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,x);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);put();return x}
+export const artTexture=(gl,art)=>texture(gl,0,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,art)),mapTexture=(gl,m)=>texture(gl,1,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,m.w,m.h,0,gl.RGBA,gl.UNSIGNED_BYTE,m.data));
+export function movements(moves){const a=[],b=[];for(let i=0;i<4;i++){const e=moves[i];if(!e){a.push(-1,0,1,0);b.push(0,0,0,0);continue}const flow=e[0]==='flow';a.push(KIND[e[0]],flow?0:e[1],e[2],i*1.9);b.push(...(flow?e[1]:[e[3]||0,e[4]||0]),0,0)}return{a:new Float32Array(a),b:new Float32Array(b)}}
+// Returns {draw(seconds, strength)} giving a canvas to place at X0,Y0 — or null where the phone cannot do it, and the still simply stays still
+export function makeRest(art,{moves,maps:m}){
+ const cv=layer(W,H),gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power',preserveDrawingBuffer:true});if(!gl)return null;
+ const at=restProgram(gl);if(!at)return null;artTexture(gl,art);mapTexture(gl,m);const{a,b}=movements(moves);gl.uniform4fv(at.A,a);gl.uniform4fv(at.B,b);const T=at.t,O=at.on;gl.viewport(0,0,W,H);
  return{x:X0,y:Y0,draw(t,on=1){if(gl.isContextLost())return null;gl.uniform1f(T,t);gl.uniform1f(O,on);gl.drawArrays(gl.TRIANGLES,0,3);return cv},destroy(){gl.getExtension('WEBGL_lose_context')?.loseContext()}}}

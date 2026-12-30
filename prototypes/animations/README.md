@@ -58,4 +58,4 @@ c.play();   // also: skip(), finish(), seek(seconds), resize(), destroy()
 | `node tools/animations/check.js` | Every park with art runs, ends steadily, and is loudest at the landing |
 | `node tools/animations/check_rest.js` | The movement at rest in all 64 parks: starts on the still, stays inside the picture, off in reduced motion. Draws `review/rest.jpg` |
 | `node tools/animations/check_player.js` | Live play, skip, phone sizes, missing art, layered scenes |
-| `node tools/animations/check_app.js` | The whole app: the location gate, locked parks, check-in, replays, offline use, reduced motion, seven screen sizes, and all 64 ceremonies |
+| `node tools/animations/check_app.js` | The whole app: the location gate, locked parks, check-in, replays, living portraits on the wall, offline use, reduced motion, seven screen sizes, and all 64 ceremonies |

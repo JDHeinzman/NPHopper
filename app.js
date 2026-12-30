@@ -39,7 +39,7 @@ function place(park) {
   const earned = isEarned(park), before = beenBefore(park), lean = ((park.number * 37) % 11 - 5) * .16; // hung by hand, so never perfectly level
   const says = `${park.name}, ${park.state}, number ${park.number}. ${earned ? `Hung. Unlocked ${unlockDate(park)}` : before ? 'Been before NPHopper. Still locked' : 'Empty hook. Locked'}`;
   const spot = earned
-    ? `<span class="swing" style="--lean:${lean.toFixed(2)}deg">${wire}<span class="badge"><span class="cut"><img src="${park.image}" alt="" width="1122" height="1402" loading="lazy" decoding="async"><span class="parcel"></span></span><b><span>N<i class="no">o</i>${two(park.number)}</span></b></span></span>${hook}`
+    ? `<span class="swing" style="--lean:${lean.toFixed(2)}deg">${wire}<span class="badge"><span class="cut"><img src="${park.image}" alt="" width="1122" height="1402" loading="lazy" decoding="async"><canvas width="1" height="1"></canvas><span class="parcel"></span></span><b><span>N<i class="no">o</i>${two(park.number)}</span></b></span></span>${hook}`
     : `<i class="ghost"></i>${hook}${before ? '<span class="tag-wrap"><span class="tag">Been before</span></span>' : ''}<span class="ghost-number">N<i class="no">o</i>${two(park.number)}</span>`;
   return `<li class="place ${earned ? 'earned' : before ? 'before' : 'empty'}"><button data-park="${park.number}" aria-label="${says}"><span class="spot" aria-hidden="true">${spot}</span><span class="nameplate" aria-hidden="true"><strong>${park.name}</strong><small>${states(park)}</small></span></button></li>`;
 }
@@ -54,7 +54,7 @@ function render() {
   $('tally').innerHTML = [...parks].sort((a, b) => a.number - b.number).map((park) => `<i${isEarned(park) ? ' class="hung"' : ''}></i>`).join('');
   $('remark').textContent = !hung ? 'All these hooks. Pick a direction.' : left ? `${left} ${left === 1 ? 'hook' : 'hooks'} still waiting.` : 'That’s all of them. For now.';
   document.querySelectorAll('#filters button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.filter === state.filter); b.querySelector('b').textContent = parks.filter(shows[b.dataset.filter]).length; });
-  watchSwing();
+  watchSwing(); wakePortraits();
 }
 // A picture that cannot be fetched (unlocked somewhere with no signal) waits on its hook in brown paper until it arrives.
 wall.addEventListener('error', (event) => { if (event.target.tagName === 'IMG') event.target.closest('.badge').classList.add('away'); }, true);
@@ -66,6 +66,14 @@ function watchSwing() {
   swings = new IntersectionObserver((seen) => seen.forEach(({ isIntersecting, target }) => target.classList.toggle('stir', isIntersecting)), { threshold:.35 });
   wall.querySelectorAll('.earned').forEach((tile) => swings.observe(tile));
 }
+// Hung portraits keep the same quiet movement on the wall that they have after a ceremony. The code for it is only fetched once something hangs.
+let liveWall = null;
+async function wakePortraits() {
+  const hung = [...wall.querySelectorAll('.earned')]; if (!hung.length && !liveWall) return;
+  try { liveWall ||= import(`./${ceremonies}player/wall.js`).then((m) => m.createLiveWall({ base:ceremonies, calm, busy:() => Boolean(document.querySelector('dialog[open]')) })); (await liveWall)?.hang(hung.filter((tile) => tile.isConnected).map((tile) => { const number = Number(tile.firstElementChild.dataset.park); return { canvas:tile.querySelector('canvas'), img:tile.querySelector('img'), number, slug:parks.find((p) => p.number === number).slug }; })); }
+  catch { liveWall = null; } // no signal yet: the portraits hang still
+}
+document.querySelectorAll('dialog').forEach((sheet) => sheet.addEventListener('close', async () => (await liveWall?.catch(() => null))?.wake()));
 wall.addEventListener('click', (event) => { const tile = event.target.closest('[data-park]'); if (tile) openCeremony(tile.dataset.park); });
 $('filters').addEventListener('click', (event) => { const tab = event.target.closest('button'); if (tab) { state.filter = tab.dataset.filter; render(); } });
 $('sortSelect').onchange = (event) => { state.sort = event.target.value; render(); };
