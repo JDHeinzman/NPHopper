@@ -1,7 +1,7 @@
 // Offline wall. Stores the app itself on the first visit, and a park's own pictures only once the app asks for them, which it does only after that park is earned.
 // Locked portraits are never fetched here. Yellowstone's portrait doubles as shared/final.webp, so that file is deliberately left off the list.
-const CACHE = 'nphopper-3', A = 'prototypes/animations/', S = A + 'shared/', P = A + 'player/';
-const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'settings.js', 'prototypes/park-locations.js', A + 'parks.json', A + 'rest.json',
+const CACHE = 'nphopper-4', A = 'prototypes/animations/', S = A + 'shared/', P = A + 'player/';
+const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'settings.js', 'manifest.webmanifest', 'assets/ui/icon-180.png', 'assets/ui/icon-192.png', 'prototypes/park-locations.js', A + 'parks.json', A + 'rest.json',
   ...['wallpaper', 'paper', 'moulding', 'nameplate', 'empty-hook', 'frame-mask'].map((n) => `assets/ui/${n}.webp`),
   ...['bevan', 'bevan-ext', 'bitter-500', 'bitter-700', 'bitter-700-ext'].map((n) => `${S}${n}.woff2`),
   ...['w_top', 'w_left', 'w_right', 'w_bottom', 'trim', 'plate', 'stud0', 'stud1', 'paper', 'final-shape'].map((n) => `${S}${n}.webp`), S + 'box.js',

@@ -128,12 +128,13 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-023 | One frame outline for all 64 parks, exactly as approved for Yellowstone. Only the carved ornament and sprigs change. Replaces the nine crest shapes in D-003 | LOCKED by the human |
 | D-024 | Every park holds back one feature that completes the badge after the landing. Storyboards live in `storyboards/`, in regional batches | LOCKED by the human |
 | D-025 | Claude storyboards, Codex makes production prompts and assets, Antigravity batch-tests | LOCKED by the human |
-| D-027 | The interface is part of the same room as the badges: green block-printed wallpaper, walnut, brass, parchment and vermilion enamel. Locked parks are empty hooks with the pale impression of a frame; parks visited before NPHopper add a paper tag. Similar mood to the frames, not a copy of them | PROPOSED |
+| D-027 | The interface is part of the same room as the badges: green block-printed wallpaper, walnut, brass, parchment and vermilion enamel. Locked parks are empty hooks with the pale impression of a frame; Similar mood to the frames, not a copy of them | PROPOSED |
+| D-028 | At setup, each person is asked once which parks they visited before NPHopper. Those portraits hang from the start. After that only a check-in fills a hook, unless the whole wall is started over. A wall can be saved to a file and loaded elsewhere; loading only adds | LOCKED by the human |
 | D-021 | Yellowstone motion is final. Ready for Codex to reproduce with final artwork and sound, following `yellowstone-codex-handoff.md`. Nothing may float free above the vent before the eruption. Replaces the motion part of D-020 | LOCKED by the human |
 
 ### Open questions for the human
 
-1. **Parks visited before the app existed.** Recommendation: allow a "been there before" pencil mark that does not unlock the badge. It respects the memory and keeps the ceremony worth travelling for.
+1. **Parks visited before the app existed.** Answered by D-028.
 2. **Native app or website?** Arrival detection while the phone is in a pocket needs a native app. A website can only check when it is open. The product rules work for both.
 3. **The word "passport".** See risk R2.
 4. **Cultural review budget.** Several parks need outside reviewers, and American Samoa may need a commissioned artist.

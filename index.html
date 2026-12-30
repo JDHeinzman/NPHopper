@@ -8,6 +8,10 @@
     <title>NPHopper — The Long Wall</title>
     <link rel="preload" href="prototypes/animations/shared/bevan.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="app.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/ui/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/ui/icon-180.png" />
+    <meta name="apple-mobile-web-app-title" content="NPHopper" />
   </head>
   <body>
     <!-- Brass, drawn once and hung sixty-four times -->
@@ -44,11 +48,12 @@
     </header>
 
     <main id="top">
+      <p class="slip paper" id="slip" hidden><span id="slipText"></span> <button class="ink" id="slipButton"></button></p>
       <ol class="wall" id="wall" aria-label="The wall"></ol>
       <p class="bare paper" id="bare" hidden></p>
     </main>
 
-    <footer class="skirting"><p>Made for the long way around.</p><p>Not affiliated with the National Park Service.</p></footer>
+    <footer class="skirting"><button class="brass" id="keepButton">Keep your wall safe</button><p>Made for the long way around.</p><p>Not affiliated with the National Park Service.</p></footer>
 
     <button class="enamel" id="checkInButton"><img src="prototypes/animations/shared/stud0.webp" alt="" />Check in<img src="prototypes/animations/shared/stud1.webp" alt="" /></button>
 
@@ -75,6 +80,49 @@
         <p class="fine">Works without a phone signal or internet. Your location is checked on this phone and stays here.</p>
       </div></div>
     </dialog>
+
+    <!-- Asked once: the parks visited before NPHopper -->
+    <dialog class="sheet roomy" id="setup" aria-labelledby="setupTitle">
+      <div class="book"><div class="page">
+        <div id="setupPick">
+          <h2 id="setupTitle" tabindex="-1" autofocus>Been to any already?</h2>
+          <p>Tick the national parks you’ve been to before. Their portraits go up straight away. Every other hook waits until you check in from the park.</p>
+          <p class="fine">Used NPHopper before? <button class="ink" id="setupLoad">Load a saved copy</button></p>
+          <p class="fine" id="setupSay" role="status"></p>
+          <ul class="roll" id="roll" aria-label="National parks"></ul>
+          <div class="deeds foot"><button class="enamel" id="setupNext"></button><button class="ink" data-close>Decide later</button></div>
+        </div>
+        <div id="setupSure" hidden>
+          <h2 id="sureTitle" tabindex="-1"></h2>
+          <p id="sureCopy"></p>
+          <p class="fine" id="sureList"></p>
+          <p class="fine" id="sureSay" role="status"></p>
+          <div class="deeds"><button class="enamel" id="sureYes"></button><button class="ink" id="sureBack">Go back to the list</button></div>
+        </div>
+      </div></div>
+    </dialog>
+
+    <!-- Saving, loading and starting over -->
+    <dialog class="sheet" id="keep" aria-labelledby="keepTitle">
+      <div class="card paper">
+        <div id="keepMain">
+          <h2 id="keepTitle" tabindex="-1" autofocus>Keep your wall safe</h2>
+          <p>Your wall is stored only here, in this browser. Save a copy, and you can load it again later or on a new phone.</p>
+          <p class="pencil" id="keepSay" role="status"></p>
+          <div class="deeds"><button class="enamel" id="saveCopy">Save a copy</button><button class="brass" id="loadCopy">Load a saved copy</button></div>
+          <p class="fine">The copy lists your parks and dates, not your exact location.</p>
+          <p class="fine" id="keepHome" hidden>On an iPhone, Safari can clear sites you haven’t opened for a while. Save a copy, add NPHopper to your Home Screen, then load the copy there.</p>
+          <div class="deeds pair"><button class="ink" id="startOver">Start over</button><button class="ink" data-close>Back to the wall</button></div>
+        </div>
+        <div id="keepSure" hidden>
+          <h2 id="overTitle" tabindex="-1">Take everything down?</h2>
+          <p id="overCopy"></p>
+          <p class="pencil" id="overSay" role="status"></p>
+          <div class="deeds"><button class="enamel" id="overNo">Keep my wall</button><button class="brass" id="overYes">Take it all down</button></div>
+        </div>
+      </div>
+    </dialog>
+    <input type="file" id="copyFile" aria-label="Saved copy" hidden />
 
     <!-- The ceremony, and every replay after it -->
     <dialog class="ceremony" id="ceremony" aria-labelledby="ceremonyName">

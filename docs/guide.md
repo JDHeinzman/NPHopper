@@ -23,11 +23,31 @@ There are no accounts, points, streaks or ads.
 
 ## 2. Using it
 
+### The first time you open it
+
+NPHopper asks which national parks you have already been to. Tick them, press the button, and confirm. Their portraits hang straight away, labelled "Visited before NPHopper".
+
+**It asks only once.** After you confirm, a portrait goes up only when you check in from inside its park. To choose again you would have to start the whole wall over. If you are not ready, press **Decide later** and a paper note above the wall will remind you.
+
+If you visit one of those parks again and check in, its label changes to the date of that visit.
+
 ### Before you travel
 
 Open NPHopper on your phone **once while you have internet**. That saves the app on your phone so it can open at the park without a signal.
 
-Use the same phone and the same browser every time, because that is where your visits are kept. If you add NPHopper to your home screen, do that first and always open it from there: a phone may keep the home-screen version's visits separate from the browser's.
+Use the same phone and the same browser every time, because that is where your visits are kept.
+
+**On an iPhone or iPad, add NPHopper to your Home Screen** (Share → Add to Home Screen) and always open it from there. Safari can clear the data of sites you have not opened for a while; the Home Screen version is protected from that. It may start with an empty wall of its own, so if you already have visits in Safari, save a copy first and load it there.
+
+### Keeping your wall safe
+
+Scroll to the bottom of the wall and press **Keep your wall safe**.
+
+- **Save a copy** makes a small file holding your parks and their dates. Keep it somewhere that is not only on your phone, such as your email or cloud files. After new visits, a paper note above the wall reminds you to save again.
+- **Load a saved copy** puts them back, on this phone or a new one. It only ever adds: nothing on the wall is removed, and if both have the same park, the earlier date stays. You can also load a copy from the setup page on a new phone.
+- **Start over** empties every hook, erases your visits from this phone, and asks about past parks again. It cannot be undone, so save a copy first if you may want your visits back.
+
+The app cannot save copies by itself. The copy is only as fresh as the last time you pressed the button.
 
 ### Checking in
 
@@ -43,11 +63,10 @@ If your phone is sure you are in a park's arrival zone, the visit is saved first
 | On the wall | What it means |
 |---|---|
 | An empty hook with a faint outline | A locked park. Tap it to read its card. The picture stays a surprise |
-| A paper "Been before" tag | You listed this park as visited before NPHopper. It is still locked |
 | A framed portrait that moves gently | A park you have unlocked. Tap it to replay its ceremony and see the date |
 | A parcel in brown paper | You unlocked it with no signal. The visit is saved, and the picture arrives when you are back online |
 
-The tabs above the wall show all parks or only the ones you have hung. A third tab appears if you listed parks you had been to before. The menu beside them sorts by number or name. Numbers follow the order in which parks became national parks.
+The tabs above the wall show all parks or only the ones you have hung. A third tab, **Been before**, shows parks you ticked at setup and have not checked in at since. The menu beside them sorts by number or name. Numbers follow the order in which parks became national parks.
 
 During a ceremony you can skip to the end, play it again, or turn the sound off. If your phone is set to reduce motion, ceremonies become a few still pictures and the wall does not move.
 
@@ -63,27 +82,27 @@ NPHopper is a plain website. There is nothing to install or build, and GitHub ca
 
 You are welcome to change the code however you like. The artwork may be used only as part of NPHopper or your copy of it. See [the code license](../LICENSE) and [the artwork terms](../LICENSE-ARTWORK.md), and keep both files in your copy.
 
-### Marking parks you visited before
+### Answering setup for yourself
 
-Open [`settings.js`](../settings.js) in your copy and press the pencil to edit it. List your parks exactly as they are spelled on the wall:
+You do not need this: NPHopper asks each person which parks they had visited. If a copy is only for you, you can answer in the file [`settings.js`](../settings.js) instead, and setup will not ask. List the parks exactly as they are spelled on the wall:
 
 ```js
 window.NPHopperSettings = {
   beenBefore: ['Acadia', 'Zion'],
-  revealBeenBefore: false
+  revealBeenBefore: true
 };
 ```
 
+- `true` hangs their portraits straight away.
 - `false` keeps those hooks empty, with a "Been before" tag, until you check in there.
-- `true` hangs their portraits straight away, labelled "Visited before NPHopper".
 
-Every other park still needs a real check-in. If your copy is public, this list is public too. Parks with special letters, such as Haleakalā and Hawaiʻi Volcanoes, must be typed with them: copy the names from [`park-locations.js`](../prototypes/park-locations.js).
+If your copy is public, this list is public too. Parks with special letters, such as Haleakalā and Hawaiʻi Volcanoes, must be typed with them: copy the names from [`park-locations.js`](../prototypes/park-locations.js).
 
 ### Hosting it somewhere else
 
 Any web host works if the address starts with `https://`. Phones do not share location with sites that lack it. The app only needs these files, kept in the same folders:
 
-- `index.html`, `app.css`, `app.js`, `settings.js`, `sw.js`
+- `index.html`, `app.css`, `app.js`, `settings.js`, `sw.js`, `manifest.webmanifest`
 - `assets/ui/`
 - `prototypes/park-locations.js`
 - `prototypes/animations/`
@@ -106,7 +125,9 @@ Download the repository, open a terminal in its folder and run `python3 -m http.
 | **Found you, but the page won't take ink** | The phone could not save the visit, so nothing was unlocked. Leave private browsing or free some storage, then try again |
 | A brown paper parcel stays on the wall | Go online, tap the parcel, then **Look again** |
 | The app won't open without a signal | It has to be opened once with internet first, in the same browser |
-| Your visits have disappeared | They were kept in that browser. A different phone, a different browser, private browsing or cleared website data all start a fresh wall |
+| Your visits have disappeared | They were kept in that browser. A different phone, a different browser, private browsing or cleared website data all start a fresh wall. If you saved a copy, press **Load a saved copy** |
+| **That isn't a saved NPHopper wall** | You picked a different file. Look for one starting with `nphopper-wall` |
+| **That copy is damaged or has been changed** | The file is incomplete or was edited. Try another copy |
 
 ## 5. Privacy
 
@@ -114,11 +135,12 @@ Download the repository, open a terminal in its folder and run `python3 -m http.
 - It looks only when you press the button. It never tracks you in the background.
 - For each park you unlock, your phone keeps the park, the time, and the coordinates and accuracy of that one check.
 - There are no accounts, analytics or ads. Whoever hosts the site can see ordinary web traffic, as with any website.
-- To erase everything, clear the site's data in your browser. This cannot be undone.
+- A saved copy holds only park names and dates and times, not coordinates. It is a file you control; NPHopper does not send it anywhere.
+- To erase everything, press **Keep your wall safe**, then **Start over**. This cannot be undone.
 
 ## 6. How it works
 
-**The location rule.** Each park has an arrival point and a radius, from 2.5 to 15 kilometers. Your phone reports where it thinks you are and how far off it could be. A park unlocks only if that *whole* area of doubt fits inside the radius. A rough guess near the edge is never enough. There is no manual unlock. Someone determined could still fool their own phone; the rule is there for the fun of it, not for security.
+**The location rule.** Each park has an arrival point and a radius, from 2.5 to 15 kilometers. Your phone reports where it thinks you are and how far off it could be. A park unlocks only if that *whole* area of doubt fits inside the radius. A rough guess near the edge is never enough. Apart from the parks you tick at setup, there is no manual unlock. Someone determined could still fool their own phone; the rule is there for the fun of it, not for security.
 
 **Save first, celebrate second.** The visit is stored before the ceremony begins, so a flat battery halfway through cannot lose it. Checking in again at the same park keeps the first date.
 
@@ -131,7 +153,7 @@ Download the repository, open a terminal in its folder and run `python3 -m http.
 | File or folder | What it is |
 |---|---|
 | `index.html`, `app.css`, `app.js` | The page, its look, and what it does |
-| `settings.js` | Your own choices |
+| `settings.js` | Optional choices for your own copy |
 | `sw.js` | Offline use |
 | `prototypes/park-locations.js` | Each park's arrival point and radius |
 | `prototypes/animations/player/` | The ceremony player and the living wall |
@@ -146,16 +168,15 @@ Download the repository, open a terminal in its folder and run `python3 -m http.
 
 - **Move or add an arrival point:** edit `prototypes/park-locations.js`. Each entry is `[latitude, longitude, radius in meters]`, and a park can have several.
 - **Change an unlock message:** edit the storyboards and rebuild. See [the animation notes](../prototypes/animations/README.md).
-- **After changing any file listed in `sw.js`,** raise the number in `nphopper-3` at the top of it, so phones fetch the new version.
-- **Test your changes:** with Node.js installed, run `npm install playwright`, `npx playwright install chromium`, then `node tools/animations/check_app.js`. It checks the location rule, locked parks, offline use, reduced motion, seven screen sizes and all 64 ceremonies.
+- **After changing any file listed in `sw.js`,** raise the number in `nphopper-4` at the top of it, so phones fetch the new version.
+- **Test your changes:** with Node.js installed, run `npm install playwright`, `npx playwright install chromium`, then `node tools/animations/check_app.js`. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 64 ceremonies.
 
 Please read the [creative bible](nphopper-creative-bible.md) before changing how anything looks or sounds. It explains the style and what to avoid.
 
 ## 8. Known limits
 
 - **Arrival points are approximate.** They are not official park boundaries and have not been tested in the parks. Large and remote parks, especially in Alaska, may need more than one.
-- **No backup yet.** Visits live in one browser on one phone.
-- **Some browsers clear saved data by themselves.** On iPhone, Safari can do this to sites you have not opened for a while. Adding NPHopper to your home screen helps prevent it.
+- **Visits live in one browser on one phone,** and copies are made by hand. A visit made after your last copy is lost if the phone is.
 - **A new park's ceremony needs internet the first time.** Without it, the visit is saved and the portrait follows later.
 - **Eight badges await cultural review,** as listed in the [README](../README.md).
 - NPHopper is not affiliated with the National Park Service. Check conditions, closures and safety with each park before you go.

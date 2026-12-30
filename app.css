@@ -113,7 +113,7 @@ main { width:min(100%,1440px); margin:0 auto; padding:20px 14px 130px; flex:1 }
 
 /* ---- Museum card and register ---- */
 dialog { position:fixed; inset:0; border:0; padding:0; color:var(--ink); background:none; max-width:none; max-height:none }
-.sheet { margin:auto auto 0; width:min(100%,460px); max-height:100dvh; overflow:auto; overscroll-behavior:contain; padding:30px 12px calc(14px + var(--foot)); scrollbar-width:none }
+.sheet { margin:auto auto 0; width:min(100%,460px); max-height:100dvh; overflow:hidden auto; overscroll-behavior:contain; padding:30px 12px calc(14px + var(--foot)); scrollbar-width:none }
 .sheet::backdrop { background:#0d1511c7 }
 .card { position:relative; padding:20px 22px 14px; text-align:center; box-shadow:0 0 0 1px #8d6b3d66,3px 8px 20px #0009 }
 .card:after { content:""; position:absolute; inset:7px; border:1px solid #6b4c2c73; pointer-events:none }
@@ -139,6 +139,27 @@ dialog { position:fixed; inset:0; border:0; padding:0; color:var(--ink); backgro
 .entry h3 { font-size:1.125rem; line-height:1.3; font-weight:700; margin-bottom:4px }
 .fine { margin-top:8px; font-size:.9375rem; line-height:1.4; color:var(--faded-ink) }
 .page .deeds { margin-top:12px }
+
+/* ---- Setup, saved copies, and the small paper note above the wall ---- */
+.roomy { width:min(100%,460px) }
+.page > div > p + p { margin-top:8px }
+.fine .ink,.slip .ink { min-height:44px; padding:0 4px }
+.fine:empty { display:none }
+.roll { list-style:none; margin:10px 0 0; padding:0; border-top:1px solid #3f665680 }
+.roll li { border-bottom:1px solid #3f665640 }
+.roll label { display:flex; align-items:center; gap:12px; min-height:52px; padding:5px 2px; cursor:pointer }
+.roll input { appearance:none; flex:none; width:26px; height:26px; margin:0; border:2px solid var(--faded-ink); border-radius:4px; background:#fff6; cursor:inherit }
+.roll input:checked { border-color:var(--vermilion-ink); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13l5 6L20 5' fill='none' stroke='%23a83c28' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/22px no-repeat,#fff6 }
+.roll input:disabled { opacity:.6 }
+.roll b,.roll small { display:block; line-height:1.25 }
+.roll small { font-size:.875rem; color:var(--faded-ink) }
+.page .foot { position:sticky; bottom:calc(-14px - var(--foot)); margin:0 -18px -14px -10px; padding:12px 18px calc(8px + var(--foot)) 10px; background:#f0d7ae url(assets/ui/paper.webp) 0 0/300px; box-shadow:0 -8px 10px -8px #3a221373 }
+#keep h2 { margin-bottom:8px }
+#keep .fine { margin-top:12px }
+#keep .deeds { gap:12px } #keep .pair { gap:0 26px }
+.pair { display:flex; flex-wrap:wrap; justify-content:center; gap:0 26px; margin-top:8px }
+.slip { width:fit-content; max-width:100%; margin:0 auto 22px; padding:4px 16px; text-align:center; font-weight:700; font-size:.9375rem; box-shadow:1px 3px 5px #050c0980 }
+.skirting .brass { margin-bottom:18px }
 
 /* ---- Ceremony ---- */
 .ceremony { position:fixed; inset:0; width:100%; height:100dvh; background:var(--night); overflow:hidden }
@@ -171,6 +192,7 @@ dialog { position:fixed; inset:0; border:0; padding:0; color:var(--ink); backgro
 @media (max-width:374px) { .plaque { padding-inline:2px } .entrance { padding-inline:9px } .drawer,.tabs { gap:4px } .tabs button { padding:0 7px } .order select { padding-right:22px } .enamel { padding-inline:10px; font-size:1.0625rem } .page { padding-left:38px } }
 @media (max-width:349px) { .tabs button,.order select { font-size:.875rem; padding-inline:5px } .order select { padding-right:20px } }
 @media (min-width:600px) { .wall { grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 28px } main { padding-inline:28px } .entrance { padding-inline:28px } .badge b { font-size:1.0625rem } .sheet { margin:auto } }
+@media (min-width:700px) { .roomy { width:min(100%,680px) } .roll { display:grid; grid-template-columns:1fr 1fr; column-gap:24px } }
 @media (min-width:860px) { .wall { grid-template-columns:repeat(4,minmax(0,1fr)) } .plaque { width:520px } .tally { grid-template-columns:repeat(64,1fr); max-width:none } h1 { font-size:2.75rem } .drawer { margin-top:20px } }
 @media (min-width:1120px) { .wall { grid-template-columns:repeat(5,minmax(0,1fr)); gap:46px 40px } .entrance { padding-inline:40px } main { padding:30px 40px 150px } }
 @media (min-width:1360px) { .wall { grid-template-columns:repeat(6,minmax(0,1fr)) } }
@@ -183,4 +205,5 @@ dialog { position:fixed; inset:0; border:0; padding:0; color:var(--ink); backgro
   .label-card { padding:20px 18px } .label-card h2 { font-size:1.625rem; margin:2px 0 } .label-card .date { margin-top:12px }
 }
 @media (max-height:660px) { .label-card { padding:8px 14px 9px } .label-card h2 { font-size:1.1875rem } .label-card p { font-size:.9375rem; line-height:1.35 } .side { gap:8px } .switches button { min-height:46px } }
-@media (forced-colors:active) { .enamel,.brass,.nameplate,.tabs button { border:1px solid } }
+@media (max-height:500px) { .page .foot { grid-template-columns:1fr auto; gap:14px; padding-top:8px } }
+@media (forced-colors:active) { .roll input { appearance:auto } .enamel,.brass,.nameplate,.tabs button { border:1px solid } }
