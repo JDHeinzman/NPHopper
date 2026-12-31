@@ -1,6 +1,6 @@
 # NPHopper Park Matrix
 
-The creative brief for all 64 parks. One block per park, always in the same field order, so agents can parse it. Read `nphopper-creative-bible.md` first; terms such as rig, plate and tier are defined there and in `nphopper-animation-system.md`.
+The creative brief for all 65 parks. One block per park, always in the same field order, so agents can parse it. Read `nphopper-creative-bible.md` first; terms such as rig, plate and tier are defined there and in `nphopper-animation-system.md`.
 
 **Status:** PROPOSED. Creative content awaits human approval. Facts and dates are unverified until they pass the fact gate below.
 
@@ -10,7 +10,7 @@ The creative brief for all 64 parks. One block per park, always in the same fiel
 - **Change it here first.** If artwork should differ from the block, edit the block, then the art.
 - **Never renumber.** The № is a permanent catalog number: order of establishment as a national park, ties broken alphabetically. The next park designated becomes № 65, wherever it is.
 - **Storyboards lead.** Once a park has a storyboard in [`storyboards/`](storyboards/README.md), its block here is the short summary. Keep both in step.
-- **Do not add fields to one park only.** Add to all 64 or none.
+- **Do not add fields to one park only.** Add to all 65 or none.
 
 ### Fields
 
@@ -30,7 +30,7 @@ The creative brief for all 64 parks. One block per park, always in the same fiel
 
 Facts, dates and unlock messages were drafted from general knowledge plus web search. The NPS website could not be opened from the drafting environment. Chiricahua's redesignation on October 20, 2026 was confirmed through search results showing the NPS and Interior Department releases. **Before a park ships, check its fact and date against its page on nps.gov and record the URL in that park's `review.json`.**
 
-### Keeping 64 parks different
+### Keeping 65 parks different
 
 - **Mountain budget.** A peak is the primary motif for only four parks: Denali, North Cascades, Grand Teton and Great Smoky Mountains (as soft ridges). Gates of the Arctic, Guadalupe Mountains and Mount Rainier use rock in a specific role: gateway, reef, and backdrop to flowers. Do not add more.
 - **Look-alike groups.** Always review these side by side:

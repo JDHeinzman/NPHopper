@@ -17,7 +17,7 @@ The entry point for everyone working on NPHopper, human or agent. If two documen
 | 7 | Passport UX | `nphopper-product-rules.md` |
 | 8 | Location check-in behavior | `nphopper-product-rules.md` |
 | 9 | Asset-production rules | `nphopper-asset-spec.md` |
-| 10 | 64-park matrix | `nphopper-park-matrix.md` |
+| 10 | 65-park matrix | `nphopper-park-matrix.md` |
 | 11 | Prototype recommendation | this file |
 | 12 | Risks and consistency problems | this file |
 | 13 | Production workflow | this file |
@@ -28,7 +28,7 @@ The entry point for everyone working on NPHopper, human or agent. If two documen
 
 ## 1. Creative north star
 
-> **Somewhere there is a small natural-history hall with 64 empty hooks on its longest wall. Every park you visit hangs its own portrait there.**
+> **Somewhere there is a small natural-history hall with 65 empty hooks on its longest wall. Every park you visit hangs its own portrait there.**
 
 Never show the building, a gift shop, a tourist attraction or a showman. We only ever see the wall.
 
@@ -125,12 +125,12 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-020 | Yellowstone story and timing approved for the rough prototype, with a 0.40 s bison look. Artwork and bison motion are not yet production-ready | LOCKED by the human |
 | D-022 | The Yellowstone water bead is removed because it read as a bubble. The only early hint is a thin wisp of steam attached to the vent | LOCKED by the human |
 | D-026 | All 64 parks are storyboarded. The next step for each is one finished still; no animation until the human asks | LOCKED by the human |
-| D-023 | One frame outline for all 64 parks, exactly as approved for Yellowstone. Only the carved ornament and sprigs change. Replaces the nine crest shapes in D-003 | LOCKED by the human |
+| D-023 | One frame outline for every park, exactly as approved for Yellowstone. Only the carved ornament and sprigs change. Replaces the nine crest shapes in D-003 | LOCKED by the human |
 | D-024 | Every park holds back one feature that completes the badge after the landing. Storyboards live in `storyboards/`, in regional batches | LOCKED by the human |
 | D-025 | Claude storyboards, Codex makes production prompts and assets, Antigravity batch-tests | LOCKED by the human |
 | D-027 | The interface is part of the same room as the badges: green block-printed wallpaper, walnut, brass, parchment and vermilion enamel. Locked parks are empty hooks with the pale impression of a frame; Similar mood to the frames, not a copy of them | PROPOSED |
 | D-028 | At setup, each person is asked once which parks they visited before NPHopper. Those portraits hang from the start. After that only a check-in fills a hook, unless the whole wall is started over. A wall can be saved to a file and loaded elsewhere; loading only adds | LOCKED by the human |
-| D-030 | № 65 Ocmulgee Mounds shows the Great Temple Mound, calm and untouched by the joke, and joins the parks awaiting cultural review. The app stays at 64 until its picture is approved | Mound chosen by the human; the rest PROPOSED |
+| D-030 | № 65 Ocmulgee Mounds shows the Great Temple Mound, calm and untouched by the joke, and joins the parks awaiting cultural review. Picture and animation approved by the human, and added to the app, on December 31, 2026 | Mound chosen by the human; the rest PROPOSED |
 | D-029 | Check-in uses the parks' real boundaries, from National Park Service files, instead of one circle per park. The whole circle of uncertainty must fit inside, with 250 m to spare | PROPOSED |
 | D-021 | Yellowstone motion is final. Ready for Codex to reproduce with final artwork and sound, following `yellowstone-codex-handoff.md`. Nothing may float free above the vent before the eruption. Replaces the motion part of D-020 | LOCKED by the human |
 
@@ -229,7 +229,7 @@ All coordinates are on the **1600 × 2560 px** master, origin top left.
 | Number boss | Brass oval, 320 × 110 px, centred, "№ 01" in Bevan | Number only |
 | Picture light | Warm pool of light from above, over the finished badge | No |
 
-Wood, light, plate and boss are identical on all 64. That sameness is what makes it a family; everything inside the window is free to be different.
+Wood, light, plate and boss are identical on every badge. That sameness is what makes it a family; everything inside the window is free to be different.
 
 ### Crests
 
@@ -279,7 +279,7 @@ The plate has three centred lines: **eyebrow** (state or territory, 50 px Bitter
 
 ### Number system
 
-- № follows the date of establishment as a national park, ties alphabetical, always two digits. Yellowstone is № 01 and Chiricahua is № 64.
+- № follows the date of establishment as a national park, ties alphabetical, always two digits. Yellowstone is № 01 and Ocmulgee Mounds is № 65.
 - Numbers are permanent. A 65th park becomes № 65. If a park loses its status, its number retires and existing owners keep the badge.
 
 ### Why it feels official

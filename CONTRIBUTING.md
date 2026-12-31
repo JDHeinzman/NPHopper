@@ -19,7 +19,7 @@ Check-in uses park outlines from the National Park Service, plus a few visitor a
 
 ## Mistakes about a park, a place or a culture
 
-Please tell us, even if you are not sure. Eight badges are still waiting for cultural review, and corrections from people with a connection to a place are especially welcome.
+Please tell us, even if you are not sure. Nine badges are still waiting for cultural review, and corrections from people with a connection to a place are especially welcome.
 
 ## Changing the code
 

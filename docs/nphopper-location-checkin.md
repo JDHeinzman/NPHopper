@@ -22,7 +22,7 @@ All park outlines, badge assets and ceremony assets ship with the app or are dow
 
 ## Park boundaries
 
-Check-in uses the parks' own boundaries (D-029). `tools/locations/build_boundaries.py` downloads the National Park Service's public-domain files (github.com/nationalparkservice/data, about 2008 to 2013), simplifies them to within about 45 metres and writes `prototypes/park-boundaries.js`, about 80 KB when compressed.
+Check-in uses the parks' own boundaries (D-029). `tools/locations/build_boundaries.py` downloads the National Park Service's public-domain files (github.com/nationalparkservice/data, about 2008 to 2013; Ocmulgee Mounds comes from a 2026 U.S. Geological Survey file kept beside the script, because the park has grown about sixfold), simplifies them to within about 45 metres and writes `prototypes/park-boundaries.js`, about 80 KB when compressed.
 
 - A park unlocks when the whole circle of uncertainty fits inside its outline plus 250 metres. The margin covers entrances, roads along the edge and the simplification.
 - On the border of two parks (Sequoia and Kings Canyon), it unlocks only when the phone is sure which one it is.

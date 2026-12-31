@@ -17,7 +17,7 @@ Everything you need to use NPHopper, get your own copy, or change it. No coding 
 
 ## 1. What it is
 
-NPHopper is a web page showing a museum wall with 64 brass hooks, one for each U.S. national park. Every hook starts empty. When you check in from inside a park, that park's painted portrait builds itself in a short ceremony of about nine seconds, then hangs on your wall for good.
+NPHopper is a web page showing a museum wall with 65 brass hooks, one for each U.S. national park. Every hook starts empty. When you check in from inside a park, that park's painted portrait builds itself in a short ceremony of about nine seconds, then hangs on your wall for good.
 
 There are no accounts, points, streaks or ads.
 
@@ -178,7 +178,7 @@ The rest is original artwork, notes and tools, and is much larger.
 
 ## 6. How it works
 
-**The location rule.** The app carries an outline of all 64 parks, simplified from the National Park Service's own boundary files. Your phone reports where it thinks you are and how far off it could be. A park unlocks only if that *whole* area of doubt fits inside the outline, with 250 meters to spare around it for entrances and roads along the edge. A rough guess near the edge is not enough. Five visitor areas that sit just outside their park also count: the Indiana Dunes, Copper Center (Wrangell–St. Elias), Marjory Stoneman Douglas (Everglades) and North Cascades visitor centers, and Rialto Beach (Olympic). Apart from the parks you tick at setup, there is no manual unlock. Someone determined could still fool their own phone; the rule is there for the fun of it, not for security.
+**The location rule.** The app carries an outline of all 65 parks, simplified from the National Park Service's own boundary files (for Ocmulgee Mounds, the U.S. Geological Survey's). Your phone reports where it thinks you are and how far off it could be. A park unlocks only if that *whole* area of doubt fits inside the outline, with 250 meters to spare around it for entrances and roads along the edge. A rough guess near the edge is not enough. Five visitor areas that sit just outside their park also count: the Indiana Dunes, Copper Center (Wrangell–St. Elias), Marjory Stoneman Douglas (Everglades) and North Cascades visitor centers, and Rialto Beach (Olympic). Apart from the parks you tick at setup, there is no manual unlock. Someone determined could still fool their own phone; the rule is there for the fun of it, not for security.
 
 **Save first, celebrate second.** The visit is stored before the ceremony begins, so a flat battery halfway through cannot lose it. Checking in again at the same park keeps the first date.
 
@@ -186,7 +186,7 @@ The rest is original artwork, notes and tools, and is much larger.
 
 **Working offline.** A small helper, `sw.js`, keeps the app on your phone, along with the pictures and ceremonies of parks you have already unlocked and opened.
 
-**The movement.** One shared player runs all 64 ceremonies. Afterwards the finished painting is bent by a pixel or two in chosen places, such as clouds, water, grass or an animal's head. On the wall, only portraits on the screen move, and they stop when a card is open.
+**The movement.** One shared player runs all 65 ceremonies. Afterwards the finished painting is bent by a pixel or two in chosen places, such as clouds, water, grass or an animal's head. On the wall, only portraits on the screen move, and they stop when a card is open.
 
 | File or folder | What it is |
 |---|---|
@@ -208,7 +208,7 @@ The rest is original artwork, notes and tools, and is much larger.
 - **Correct a park's outline or add a visitor area:** edit the lists at the top of `tools/locations/build_boundaries.py`, then run it. It needs Python and `pip install shapely`. Do not edit `prototypes/park-boundaries.js` by hand.
 - **Use it for something else,** such as state parks or a museum trail: the code is yours to reuse, but you will need your own artwork.
 - **Change an unlock message or rebuild artwork:** edit the storyboards and rebuild. This needs a full copy of the repository and Python with `pip install -r tools/requirements.txt`. See [the animation notes](../prototypes/animations/README.md).
-- **After changing any file listed in `sw.js`,** raise the number in `nphopper-8` at the top of it, so phones fetch the new version.
+- **After changing any file listed in `sw.js`,** raise the number in `nphopper-9` at the top of it, so phones fetch the new version.
 - **See your changes:** run `npm start` and open `http://localhost:8064`, or use the start file for your computer.
 - **Test your changes:** with Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. It takes a few minutes. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 64 ceremonies.
 
@@ -216,9 +216,9 @@ Please read the [creative bible](nphopper-creative-bible.md) before changing how
 
 ## 8. Known limits
 
-- **Check-in has not been tested by people in the parks yet.** The boundary files date from about 2008 to 2013, so land added since then may be missing. They are simplified, and not for legal or navigation use.
+- **Check-in has not been tested by people in the parks yet.** The boundary files date from about 2008 to 2013 (2026 for Ocmulgee Mounds), so land added since then may be missing. They are simplified, and not for legal or navigation use.
 - **Most visitor centers in nearby towns do not count,** such as Seward for Kenai Fjords or Ventura for Channel Islands. Islands need the boat trip.
 - **Visits live in one browser on one phone,** and copies are made by hand. A visit made after your last copy is lost if the phone is.
 - **A new park's ceremony needs internet the first time.** Without it, the visit is saved and the portrait follows later.
-- **Eight badges await cultural review,** as listed in the [README](../README.md).
+- **Nine badges await cultural review,** as listed in the [README](../README.md).
 - NPHopper is not affiliated with the National Park Service. Check conditions, closures and safety with each park before you go.

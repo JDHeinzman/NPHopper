@@ -51,8 +51,8 @@ Your copy of the app is public, but your visits are not in it. They stay on your
 
 ## Good to know
 
-- **This is an early version.** Check-in uses the parks' own boundaries, simplified from files the National Park Service published between about 2008 and 2013. It has been tested against thousands of mapped places, but not yet by people standing in the parks. See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md).
-- **Eight badges are awaiting cultural review:** National Park of American Samoa, Bryce Canyon, Chiricahua, Glacier Bay, Haleakalā, Hawaiʻi Volcanoes, Mesa Verde and Wind Cave. Their artwork may change.
+- **This is an early version.** Check-in uses the parks' own boundaries, simplified from files the National Park Service published between about 2008 and 2013 (2026 for Ocmulgee Mounds). It has been tested against thousands of mapped places, but not yet by people standing in the parks. See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md).
+- **Nine badges are awaiting cultural review:** National Park of American Samoa, Bryce Canyon, Chiricahua, Glacier Bay, Haleakalā, Hawaiʻi Volcanoes, Mesa Verde, Ocmulgee Mounds and Wind Cave. Their artwork may change.
 - NPHopper is not affiliated with the National Park Service. Check conditions and closures with each park before you travel.
 
 ## License
@@ -69,7 +69,7 @@ Been to a park where check-in did not work? That is the most useful thing you ca
 
 # For people working on it
 
-**Status:** all 64 badges have finished stills, ceremonies and resting motion, and run in the app.
+**Status:** all 65 badges have finished stills, ceremonies and resting motion, and run in the app.
 
 **Get the full copy:** `git clone` or **Fork** includes the original artwork in `assets/parks/` (about 230 MB). **Download ZIP** leaves it out, because the app does not use it. Run the app with `npm start`.
 
@@ -81,11 +81,11 @@ Read these in order before making anything:
 2. [`docs/nphopper-animation-system.md`](docs/nphopper-animation-system.md): the ceremony and celebration
 3. [`docs/nphopper-product-rules.md`](docs/nphopper-product-rules.md): the passport and check-ins
 4. [`docs/nphopper-asset-spec.md`](docs/nphopper-asset-spec.md): files, AI art rules, quality checks
-5. [`docs/nphopper-park-matrix.md`](docs/nphopper-park-matrix.md): the brief for each of the 64 parks
+5. [`docs/nphopper-park-matrix.md`](docs/nphopper-park-matrix.md): the brief for each of the 65 parks
 
-**Animation:** one shared player runs all 64 badges: [status](docs/animation-status.md), [how it works](prototypes/animations/README.md).
+**Animation:** one shared player runs all 65 badges: [status](docs/animation-status.md), [how it works](prototypes/animations/README.md).
 
-**Storyboards:** all 64 parks are written, in regional files: [`docs/storyboards/`](docs/storyboards/README.md). The first eight after Yellowstone are approved; the rest await review.
+**Storyboards:** all 65 parks are written, in regional files: [`docs/storyboards/`](docs/storyboards/README.md). The first eight after Yellowstone are approved; the rest await review.
 
 For Yellowstone, see [`docs/yellowstone-storyboard.md`](docs/yellowstone-storyboard.md) and the [approved art](docs/reference/yellowstone-badge-approved.png).
 

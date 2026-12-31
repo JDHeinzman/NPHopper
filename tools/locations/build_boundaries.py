@@ -4,6 +4,7 @@
   python3 tools/locations/build_boundaries.py [folder to keep the downloads in]
 
 Source: github.com/nationalparkservice/data, base_data/boundaries/parks (public domain). The files date from about 2008 to 2013.
+Where a park has grown a lot since, a newer outline is kept in this folder as <code>.geojson and used instead. So far that is Ocmulgee Mounds.
 Each outline is simplified to within about 45 metres. app.js allows 250 metres around it, which more than covers that.
 """
 import concurrent.futures as cf, json, math, os, sys, tempfile, urllib.request
@@ -21,7 +22,7 @@ CODES = {
     'Grand Teton': 'grte', 'Great Basin': 'grba', 'Great Sand Dunes': 'grsa', 'Great Smoky Mountains': 'grsm', 'Guadalupe Mountains': 'gumo', 'Haleakalā': 'hale', 'Hawaiʻi Volcanoes': 'havo',
     'Hot Springs': 'hosp', 'Indiana Dunes': 'indu', 'Isle Royale': 'isro', 'Joshua Tree': 'jotr', 'Katmai': 'katm', 'Kenai Fjords': 'kefj', 'Kings Canyon': 'kica', 'Kobuk Valley': 'kova',
     'Lake Clark': 'lacl', 'Lassen Volcanic': 'lavo', 'Mammoth Cave': 'maca', 'Mesa Verde': 'meve', 'Mount Rainier': 'mora', 'National Park of American Samoa': 'npsa', 'New River Gorge': 'neri',
-    'North Cascades': 'noca', 'Olympic': 'olym', 'Petrified Forest': 'pefo', 'Pinnacles': 'pinn', 'Redwood': 'redw', 'Rocky Mountain': 'romo', 'Saguaro': 'sagu', 'Sequoia': 'sequ', 'Shenandoah': 'shen',
+    'North Cascades': 'noca', 'Ocmulgee Mounds': 'ocmu', 'Olympic': 'olym', 'Petrified Forest': 'pefo', 'Pinnacles': 'pinn', 'Redwood': 'redw', 'Rocky Mountain': 'romo', 'Saguaro': 'sagu', 'Sequoia': 'sequ', 'Shenandoah': 'shen',
     'Theodore Roosevelt': 'thro', 'Virgin Islands': 'viis', 'Voyageurs': 'voya', 'White Sands': 'whsa', 'Wind Cave': 'wica', 'Wrangell–St. Elias': 'wrst', 'Yellowstone': 'yell', 'Yosemite': 'yose', 'Zion': 'zion',
 }
 # Offices the park owns well away from the park itself. Being there is not being in the park.
@@ -36,7 +37,7 @@ WELCOME = {
 
 
 def fetch(code, folder):
-    path = os.path.join(folder, code + '.geojson')
+    newer = os.path.join(os.path.dirname(os.path.abspath(__file__)), code + '.geojson'); path = newer if os.path.exists(newer) else os.path.join(folder, code + '.geojson')
     if not os.path.exists(path):
         with urllib.request.urlopen(SOURCE % code, timeout=60) as r: data = r.read()
         with open(path, 'wb') as f: f.write(data)
@@ -89,7 +90,7 @@ def main():
         rings = [r for r in outline(got[name], code) if len(set(r)) > 2]; corners += sum(map(len, rings))
         lines.append(f' {json.dumps(name, ensure_ascii=False)}:{json.dumps([pack(r) for r in rings])}')
     with open(os.path.join(ROOT, 'prototypes/park-boundaries.js'), 'w') as f:
-        f.write('// Park outlines for check-in, simplified from boundaries published by the National Park Service (public domain, about 2008 to 2013).\n'
+        f.write('// Park outlines for check-in, simplified from boundaries published by the National Park Service (public domain, about 2008 to 2013; Ocmulgee Mounds from the U.S. Geological Survey, 2026).\n'
                 '// Built by tools/locations/build_boundaries.py, so do not edit by hand. Not for legal or navigation use.\n'
                 'window.NPHopperParkBoundaries = {\n' + ',\n'.join(lines) + '\n};\n')
     print(len(lines), 'parks,', corners, 'corners')

@@ -6,7 +6,7 @@ Written by `tools/animations/status.py`. Do not edit by hand.
 |---|---|
 | Stills in the repository | **65 of 65** |
 | Parks with their own story animated | **65 of 65** |
-| Parks wired into the app | **64 of 65** |
+| Parks wired into the app | **65 of 65** |
 | Awaiting cultural review | 9: Wind Cave, Mesa Verde, Hawaiʻi Volcanoes, Bryce Canyon, Haleakalā, Glacier Bay, National Park of American Samoa, Chiricahua, Ocmulgee Mounds |
 | Changed from the storyboard | 11: Mount Rainier, Wind Cave, Grand Teton, Olympic, Mammoth Cave, Big Bend, Haleakalā, Biscayne, Lake Clark, Wrangell–St. Elias, Chiricahua |
 | New facts to check | Great Smoky Mountains, Lake Clark, Wrangell–St. Elias |

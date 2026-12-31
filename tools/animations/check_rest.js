@@ -1,4 +1,4 @@
-// The quiet movement after a ceremony, checked in all 64 parks: it starts exactly on the approved still, something moves, nothing outside the picture does,
+// The quiet movement after a ceremony, checked in every park: it starts exactly on the approved still, something moves, nothing outside the picture does,
 // it never jumps, reduced motion keeps it off, and replaying or closing stops it. Writes review/rest.jpg.
 const {start,root}=require('./lib.js'),fs=require('fs'),path=require('path');
 (async()=>{const s=await start(),parks=JSON.parse(fs.readFileSync(path.join(root,'prototypes/animations/parks.json'))),bad=[],shots=[];let i=0;

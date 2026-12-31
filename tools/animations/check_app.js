@@ -27,7 +27,7 @@ const names = async () => { const c = {}; new Function('window', fs.readFileSync
 
 const sections = [
  ['locked wall', async ({ open, log }) => {
-  const PAST = ['Sequoia', 'Acadia', 'Denali'], g = await open({ block:false, settings:{ beenBefore:PAST } }); ok('64 hooks', await g.locator('.place').count() === 64);
+  const PAST = ['Sequoia', 'Acadia', 'Denali'], g = await open({ block:false, settings:{ beenBefore:PAST } }); ok('a hook for every park', await g.locator('.place').count() === parks.length);
   await g.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout:15000 }); await g.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 20)); } scrollTo(0, 0); });
   await tile(g, 40).click(); const y = await g.evaluate(() => scrollY); await g.waitForTimeout(100); ok('a card deep in the wall opens on screen without losing your place', y > 3000 && await g.evaluate(() => { const b = document.querySelector('#lockedSheet .card').getBoundingClientRect(); return b.top >= 0 && b.top < innerHeight; })); await g.keyboard.press('Escape'); ok('and closing it leaves you there', Math.abs(await g.evaluate(() => scrollY) - y) < 2);
   await tile(g, 15).click(); ok('locked card names the park', (await g.textContent('#lockedName')) === 'Zion' && /check in from inside the park/.test(await g.textContent('#lockedCopy'))); ok('no visited note on a new park', !(await g.locator('#lockedVisited').isVisible()) && !(await g.locator('#lockedTag').isVisible())); await g.waitForTimeout(500); await shot(g, 'locked');
@@ -49,7 +49,7 @@ const sections = [
 
  ['setup', async ({ open, log }) => {
   const g = await open({ fresh:true, block:false, permissions:['geolocation'], geolocation:ZION }), pick = (n) => g.locator(`#roll input[value="${n}"]`), hung = () => g.locator('.earned').count();
-  ok('a new wall asks once which parks were visited', await g.locator('#setup').isVisible() && await g.locator('#roll input').count() === 64 && await g.locator('#roll img').count() === 0); await g.waitForTimeout(500); await shot(g, 'setup');
+  ok('a new wall asks once which parks were visited', await g.locator('#setup').isVisible() && await g.locator('#roll input').count() === parks.length && await g.locator('#roll img').count() === 0); await g.waitForTimeout(500); await shot(g, 'setup');
   await g.click('#setup .foot .ink'); ok('deciding later leaves a note, not a decision', await g.locator('#slip').isVisible() && !(await g.evaluate(() => localStorage.getItem('nphopper-past')))); await g.reload(); await g.waitForSelector('#setup[open]'); ok('and it asks again next time', true);
   await pick(1).check(); await pick(15).check(); await pick(8).check(); await pick(8).uncheck(); ok('the button counts them', await g.textContent('#setupNext') === 'Hang 2 portraits'); await g.keyboard.press('Escape'); await g.click('#slipButton'); ok('closing by accident keeps the ticks', await pick(1).isChecked() && await pick(15).isChecked() && !(await pick(8).isChecked()));
   ok('nothing hangs, and no artwork is requested, while choosing', await hung() === 0 && !log.some((u) => ART.test(u))); await g.click('#setupNext'); ok('it asks to be sure, naming them', /only asks this once/.test(await g.textContent('#sureCopy')) && await g.textContent('#sureList') === 'Yellowstone, Zion'); await shot(g, 'setup-sure'); await g.click('#sureBack'); ok('going back keeps the ticks', await pick(15).isChecked() && await hung() === 0); await g.click('#setupNext'); await g.click('#sureYes');
@@ -159,7 +159,7 @@ const sections = [
   await g.evaluate(() => openCeremony(20)); await stage(g, 'playing'); await g.click('#replayButton'); await stage(g, 'done', 9000); await inside('#ceremony button,#ceremonyCard'); await shot(g, `ceremony-${w}`); ok(`${w} x ${h}: everything fits, reaches and reads`, !wrong.length && !g.errs.length, [...wrong, ...g.errs].join('; ')); }]),
 
  ...[0, 1, 2].map((k) => [`parks ${k + 1}/3`, async ({ open }) => {
-  const every = await names(), g = await open({ earned:every }), wrong = []; if (await g.locator('.earned').count() !== 64) wrong.push('not all hung');
+  const every = await names(), g = await open({ earned:every }), wrong = []; if (await g.locator('.earned').count() !== parks.length) wrong.push('not all hung');
   for (const p of parks.filter((_, i) => i % 3 === k)) { await g.evaluate((n) => openCeremony(n), p.number); try { await stage(g, 'playing'); } catch { wrong.push(p.slug); } const name = await g.textContent('#ceremonyName'); if (!p.name.includes(name) && !name.includes(p.name)) wrong.push(p.slug + ' opened ' + name); }
   ok(`every park opens its own ceremony (${k + 1}/3)`, !wrong.length && !g.errs.length, [...wrong, ...g.errs].join('; ')); }]),
 ];
