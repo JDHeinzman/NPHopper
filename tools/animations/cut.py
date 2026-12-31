@@ -106,6 +106,9 @@ def run(job):
         cut(n, c, b)
     for n, c in late:
         if c.get('fill', 'patch') is not None: b = fill(b, masks[n], c.get('fill', 'patch'))
+    if 'make' in S:  # pieces a scene draws for itself, such as a bending leg, and its own opening picture
+        own = S['make'](still, b); b = own.pop('before', b)
+        for n, (rgb, m) in own.items(): info[n] = save(d, n, rgb, m)
     ok = cv2.erode(WIN, np.ones((9, 9))); deep = cv2.erode(WIN, np.ones((45, 45))); lab = cv2.distanceTransformWithLabels(255 - deep, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)[1]  # carry the picture past the window edge, so folds never show an empty corner
     yy, xx = np.where(deep > 0); at = np.zeros((lab.max() + 1, 2), int); at[lab[yy, xx]] = np.stack([yy, xx], 1); q = at[lab]; b = np.where(ok[..., None] > 0, b, b[q[..., 0], q[..., 1]])
     cv2.imwrite(d + '/before.webp', b, [cv2.IMWRITE_WEBP_QUALITY, 86]); L = []
@@ -123,7 +126,7 @@ WIN = np.zeros((H, W), np.uint8); _b = json.loads(open(f'{OUT}/shared/box.js').r
 def plans():
     A = {}
     for f in sorted(glob.glob(os.path.dirname(os.path.abspath(__file__)) + '/scenes/*.py')):
-        s = importlib.util.spec_from_file_location('s', f); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); A.update(m.S)
+        n = 'scene_' + os.path.basename(f)[:-3]; s = importlib.util.spec_from_file_location(n, f); m = sys.modules[n] = importlib.util.module_from_spec(s); s.loader.exec_module(m); A.update(m.S)
     return A
 if __name__ == '__main__':
     A = plans(); want = sys.argv[1:] or list(A); cv2.setNumThreads(1)

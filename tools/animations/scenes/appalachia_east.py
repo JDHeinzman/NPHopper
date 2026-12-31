@@ -1,4 +1,39 @@
 B=lambda a,b,c,d:[(a,b),(c,b),(c,d),(a,d)]
+import numpy as np, cv2
+
+def egret_leg(still, before, n=16):
+    """The painted lifted leg, bent back step by step to a planted one. Three pieces (upper, lower, toes) keep their own print texture; the last step is the painted pose itself."""
+    H, W = still.shape[:2]; P = lambda *a: np.array(a, np.float32)
+    hip, joint, ankle = P(361, 749), P(419, 810), P(384, 866)
+    poly = dict(upper=[(352, 752), (363, 740), (376, 749), (401, 778), (422, 796), (429, 808), (424, 822), (410, 822), (408, 806), (372, 771)], lower=[(408, 800), (424, 798), (430, 810), (427, 824), (412, 850), (394, 872), (376, 870), (384, 855), (408, 824)],
+                toes=[(378, 860), (396, 864), (408, 888), (406, 912), (398, 908), (391, 890), (393, 905), (380, 926), (372, 921), (378, 905), (376, 887), (368, 912), (357, 903), (360, 888), (372, 874), (364, 878), (360, 870), (369, 860)])
+    lum = cv2.GaussianBlur(cv2.cvtColor(still, cv2.COLOR_BGR2GRAY), (0, 0), .6).astype(np.float32); piece = {}
+    for k, p in poly.items():
+        r = np.zeros((H, W), np.uint8); cv2.fillPoly(r, [np.array(p, np.int32)], 255)
+        ink = ((lum < 92) & (r > 0)).astype(np.uint8) * 255; ink = cv2.morphologyEx(ink, cv2.MORPH_CLOSE, np.ones((7, 7))); c = cv2.findContours(ink, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]; m = np.zeros_like(ink); cv2.drawContours(m, [max(c, key=cv2.contourArea)], -1, 255, -1)
+        core = m; rgb = cv2.inpaint(still, cv2.dilate(m, np.ones((9, 9))) & ~cv2.erode(m, np.ones((3, 3))), 3, cv2.INPAINT_TELEA).astype(np.float32); g = rgb.mean(2, keepdims=True); rgb = g + (rgb - g) * .35  # clean edges, quiet dawn colour
+        piece[k] = np.dstack([rgb, np.clip((cv2.GaussianBlur(core, (0, 0), 1.1).astype(np.float32) - 110) * 2.1, 0, 255)])
+    yy, xx = np.mgrid[:H, :W]
+    for k, a, b in (('upper', hip, joint), ('lower', joint, ankle)):  # keep each bone to its own width, so the knee stays round when the leg is straight
+        u = (b - a) / np.linalg.norm(b - a); piece[k][..., 3] *= np.clip(9.5 - np.abs((xx - a[0]) * u[1] - (yy - a[1]) * u[0]), 0, 1)
+    along = ((xx - hip[0]) * (joint - hip)[0] + (yy - hip[1]) * (joint - hip)[1]) / np.sum((joint - hip) ** 2); piece['thigh'] = piece['upper'] * np.dstack([np.ones((H, W, 3)), np.clip((.72 - along) / .06, 0, 1)]).astype(np.float32)  # the upper leg without its joint, to run up under the feathers
+    def bone(k, a0, a1, b0, b1):  # carry a piece from its painted line a0-a1 to b0-b1, stretching only along its length
+        u, v = a1 - a0, b1 - b0; lu, lv = np.linalg.norm(u), np.linalg.norm(v); u, v = u / lu, v / lv; R = lambda d: np.array([[d[0], -d[1]], [d[1], d[0]]]); M = R(v) @ np.diag([lv / lu, 1]) @ R(u).T
+        return cv2.warpAffine(piece[k], np.hstack([M, (b0 - M @ a0)[:, None]]).astype(np.float32), (W, H), flags=cv2.INTER_CUBIC)
+    ang = lambda d: np.arctan2(d[1], d[0]); to = lambda a, l: P(np.cos(a) * l, np.sin(a) * l); mix = lambda a, b, q: a + (b - a) * q; soft = lambda q: q * q * (3 - 2 * q); out = {}
+    a1, l1, a2, l2 = ang(joint - hip), np.linalg.norm(joint - hip), ang(ankle - joint), np.linalg.norm(ankle - joint); water = 968
+    for i in range(n):
+        q = i / (n - 1); up, low = soft(q), soft(min(1, q * 1.12)); h = hip + P(-3, 0) * (1 - up)
+        j = h + to(mix(np.radians(91), a1, up), mix(90, l1, up)); a = j + to(mix(np.radians(89), a2, low), mix(130, l2, soft(q) ** .8 if q else 0)); im = np.zeros((H, W, 4), np.float32)
+        trail = np.radians(24) * np.sin(np.pi * min(1, q * 1.05)) ; d = P(0, 40); d = np.array([[np.cos(trail), -np.sin(trail)], [np.sin(trail), np.cos(trail)]]) @ d
+        back = (hip - joint) / l1 * 24; layers = [bone('toes', ankle, ankle + P(0, 40), a, a + d.astype(np.float32)), bone('lower', joint, ankle, j, a), bone('thigh', hip, joint, h - to(mix(np.radians(91), a1, up), 24), j - to(mix(np.radians(91), a1, up), 24)), bone('upper', hip, joint, h, j)]
+        for L in layers: al = np.clip(L[..., 3:] / 255, 0, 1); im[..., :3] = np.clip(L[..., :3], 0, 255) * al + im[..., :3] * (1 - al); im[..., 3:] = np.maximum(im[..., 3:], al * 255)
+        depth = np.clip((water + 4 - np.arange(H)) / 8, 0, 1)[:, None]; out[f'lift{i}'] = (im[..., :3].astype(np.uint8), (im[..., 3] * depth).astype(np.uint8))
+    hsv = cv2.cvtColor(before, cv2.COLOR_BGR2GRAY); r = np.zeros((H, W), np.uint8); cv2.fillPoly(r, [np.array([(322, 660), (400, 660), (384, 715), (368, 742), (356, 757), (340, 768), (322, 768)], np.int32)], 255)
+    f = ((hsv > 128) & (r > 0)).astype(np.uint8) * 255; f = cv2.morphologyEx(f, cv2.MORPH_CLOSE, np.ones((7, 7))); n_, lab, st, _ = cv2.connectedComponentsWithStats(f); out['feathers'] = (before, (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8) * 255)
+    leg, a = out['lift0']; clear = cv2.GaussianBlur(cv2.dilate(a, np.ones((9, 9))), (0, 0), 1.5); a = a[..., None] / 255; first = before * (1 - a) + leg * a; a = out['feathers'][1][..., None] / 255  # it opens with both feet down; 'clear' is the water behind that leg
+    out['clear'] = (before, clear); out['before'] = (first * (1 - a) + before * a).astype(np.uint8)
+    return out
 S = {
 'acadia': dict(joke='A wave drains away and leaves a lobster on the top step, as surprised as we are.',
  cut=dict(lob=dict(raw=1,p=[(478,985),(478,958),(495,930),(535,922),(560,900),(600,884),(660,878),(720,888),(785,898),(812,935),(808,950),(765,930),(745,942),(742,972),(715,985),(690,985),(640,990),(620,995),(595,970),(560,985),(530,1006),(470,1000)],halo=15)),
@@ -49,19 +84,16 @@ S = {
 'ocmulgee-mounds': dict(joke='The egret lifts one foot. The biggest turtle looks, and sticks out a back leg. So does the next. So does the tiny one. The log tips. Nobody breaks the pose.',
  # The Great Temple Mound is only ever uncovered: it never moves, and nothing touches it.
  focus=[4.2,(4.5,715,900,1.24),(6.12,715,900,1.24),6.4],
- cut=dict(lift=dict(raw=1,tint=('#33393b',.6),safe=[(315,690),(378,690),(366,738),(356,754),(315,765)],p=('any',[(354,752),(363,741),(375,749),(400,778),(421,797),(428,808),(426,820),(418,827),(407,822),(409,808),(399,798),(372,771),(356,759)],
-    [(408,812),(428,812),(426,826),(412,850),(396,870),(408,890),(404,911),(398,907),(391,888),(392,905),(380,925),(373,920),(380,905),(377,886),(371,896),(367,912),(357,902),(361,888),(376,873),(370,869),(364,877),(361,870),(369,861),(382,859),(400,834),(409,820)]),
-    halo=11,parts=dict(shin=dict(p=[(405,811),(432,811),(430,828),(414,930),(350,930),(350,855),(384,850)],piv=(418,812),r=9))),
+ make=egret_leg, cut=dict(
   log=dict(raw=1,halo=11,fill=None,tint=('#8ea3a0',.22),p=[(441,1022),(462,1008),(478,1000),(492,998),(478,996),(462,994),(458,990),(470,984),(500,978),(516,973),(517,968),(526,960),(520,950),(505,946),(496,937),(497,929),(510,926),(525,931),(532,939),(545,925),(560,917),(578,919),(592,927),(600,936),(606,932),(615,930),(619,925),(623,929),(628,930),(626,939),(620,944),(610,945),(608,948),(610,953),(634,945),(640,936),(645,928),(632,920),(618,908),(605,901),(603,892),(612,886),(628,889),(640,896),(648,900),(655,887),(672,874),(695,870),(720,875),(735,884),(744,895),(752,893),(763,888),(768,881),(773,886),(783,887),(778,899),(772,907),(760,911),(750,911),(755,918),(758,922),(775,912),(792,907),(790,904),(800,896),(806,890),(795,880),(780,870),(768,862),(756,852),(756,843),(766,840),(785,842),(797,849),(805,857),(812,847),(830,831),(850,823),(865,821),(890,825),(908,837),(920,849),(930,851),(945,842),(956,830),(959,835),(972,836),(969,845),(973,853),(962,859),(945,865),(932,869),(926,867),(937,878),(960,872),(984,864),(1000,860),(1000,962),(984,964),(950,972),(900,980),(860,988),(820,994),(780,999),(768,1001),(745,1007),(733,1010),(726,1006),(700,1010),(670,1017),(640,1020),(632,1026),(622,1022),(610,1030),(598,1032),(590,1028),(560,1030),(520,1036),(480,1042),(482,1036),(505,1024),(512,1018),(500,1014),(490,1018),(470,1022)],
     parts=dict(leg1=dict(p=[(921,853),(945,838),(956,827),(978,832),(976,858),(948,868),(930,872),(922,866)],piv=(919,862),r=7),leg2=dict(p=[(745,897),(766,878),(788,884),(782,908),(756,914),(747,910)],piv=(744,902),r=6),
      leg3=dict(p=[(601,937),(618,922),(632,928),(630,942),(610,949),(602,946)],piv=(601,941),r=5),head1=dict(p=[(750,835),(790,836),(806,852),(806,868),(798,882),(778,873),(752,858)],piv=(803,868),r=12)))),
- before=[('gone',[(430,985),(470,975),(490,960),(485,915),(530,905),(600,905),(590,875),(660,860),(740,860),(745,825),(850,805),(925,825),(1000,815),(1000,955),(780,992),(640,1012),(500,1040),(470,1046),(430,1036)],('flat',610,850)),('gone',[(540,1026),(640,1006),(780,984),(900,964),(1000,948),(1000,966),(900,982),(780,1000),(640,1022),(540,1034)],'#2a6150'),
+ before=[('gone',('not',('any',('line',26,[(364,752),(419,806),(384,868)]),('box',352,858,414,932)),[(315,690),(384,690),(372,736),(360,760),(315,772)]),'patch'),('gone',[(430,985),(470,975),(490,960),(485,915),(530,905),(600,905),(590,875),(660,860),(740,860),(745,825),(850,805),(925,825),(1000,815),(1000,955),(780,992),(640,1012),(500,1040),(470,1046),(430,1036)],('flat',610,850)),('gone',[(540,1026),(640,1006),(780,984),(900,964),(1000,948),(1000,966),(900,982),(780,1000),(640,1022),(540,1034)],'#2a6150'),
   ('inksel',('not',('box',118,690,1000,1062),[(118,690),(440,690),(400,745),(345,775),(290,775),(200,812),(118,812)],[(118,800),(200,800),(255,870),(300,940),(300,1062),(118,1062)],[(370,908),(500,908),(500,932),(370,932)]),(15,36,95,255,140,255),dict(to='#4a8c76',keep=.12)),('ink',('box',118,112,1000,1062),dict(to='#8ea3a0',mix=.5,keep=.92))],
- layers=[dict(n='lift',id='lift',tw=1,piv=[361,750],clip=[(118,112),(1000,112),(1000,955),(118,955)],fr=2.3,k=[(2.3,dict(r=45,y=16,a=0)),(2.5,dict(a=1)),(4.5,{}),(4.84,dict(r=0,y=0))]),dict(n='shin',parent='lift',tw=1,k=[(4.5,dict(r=-64)),(4.88,dict(r=0))]),
-  dict(n='log',id='log',i=('right',2.35,3.05),piv=[985,915],k=[(5.84,{}),(6.06,dict(r=-4.2)),(6.22,{}),(6.4,dict(r=1.1),'drop'),(6.5,dict(r=-.5)),(6.62,dict(r=0))]),
+ layers=[dict(n='clear',fr=4.5),*[dict(n=f'lift{i}',fr=round(4.5+.034*i,3),to=99 if i==15 else round(4.5+.034*(i+1),3)) for i in range(16)],dict(n='feathers',fr=4.5),
+  *[dict(n=f'leg{i}',parent='log',k=[(t,dict(x=x,y=y,r=10)),(t+.27,dict(x=0,y=0,r=-9)),(t+.4,dict(r=0))]) for i,t,x,y in((1,5.08,-50,15),(2,5.36,-37,11),(3,5.6,-26,7))],
+  dict(n='log',id='log',i=('right',2.35,3.05),piv=[985,915],k=[(5.92,{}),(6.12,dict(r=-4.2)),(6.24,{}),(6.4,dict(r=1.1),'drop'),(6.5,dict(r=-.5)),(6.62,dict(r=0))]),
   dict(n='head1',parent='log',tw=1,k=[(4.9,{}),(5.02,dict(r=9)),(5.95,{}),(6.1,dict(r=0))]),
-  dict(n='leg1',parent='log',tw=1,k=[(5.1,dict(sx=.12,sy=.4,r=38)),(5.3,dict(sx=1,sy=1,r=0),'out')]),dict(n='leg2',parent='log',tw=1,k=[(5.36,dict(sx=.12,sy=.4,r=38)),(5.52,dict(sx=1,sy=1,r=0),'out')]),
-  dict(n='leg3',parent='log',tw=1,k=[(5.62,dict(sx=.12,sy=.4,r=38)),(5.74,dict(sx=1,sy=1,r=0),'snap')]),
   dict(n='splash',at=[490,1034],z=95,c='#7dbbb0',l='#fff6e2',fr=6.36,to=6.8,k=[(6.36,dict(sx=.5,sy=.1)),(6.48,dict(sx=1.3,sy=.8),'snap'),(6.8,dict(sx=1.5,sy=.1,a=0),'drop')])],
- reveal=[dict(style='left',t=[6.98,7.68])], snd=[[4.56,'plop',.2],[5.14,'tick',.2],[5.4,'tick',.2],[5.66,'tick',.25],[5.86,'creak',.4],[6.4,'plop',.6]]),
+ reveal=[dict(style='left',t=[6.98,7.68])], snd=[[4.56,'plop',.2],[5.16,'tick',.2],[5.44,'tick',.2],[5.68,'tick',.25],[5.92,'creak',.4],[6.4,'plop',.6]]),
 }
