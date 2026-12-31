@@ -10,5 +10,26 @@
     "Storyboard: docs/storyboards/appalachia-east.md",
     "Storyboard flag: Muscogee (Creek) ancestral homeland, and a place of ancestors. Muscogee review before this badge is final. The Great Temple Mound is shown calm and whole: nobody and nothing stands on it, it never moves, and no joke touches it. Never show the Funeral Mound, burials, the Earth Lodge, figures, pottery or shell designs. No pale upright shapes that could read as gravestones. Turtle shells are used in Muscogee ceremonial dance, so the reviewer is asked about the turtles too, and shells are never used as carving or confetti. Great egret and river cooter are on the park's own lists; the trees are kept general.",
     "Changed from the storyboard for this pass: The mound is shown because it is the heart of the park. The Funeral Mound, the Earth Lodge, people and artifacts are left out. Muscogee (Creek) review is needed before the badge is final."
-  ]
+  ],
+  "stillChecks": {
+    "size": [
+      1122,
+      1402
+    ],
+    "frameMatch": 0.84,
+    "frameOffset": [
+      -3,
+      0
+    ],
+    "nameplateMarks": 0.0,
+    "needsCleanup": []
+  },
+  "animation": {
+    "status": "first pass, inspected in stills, awaiting cultural review",
+    "buildStyle": "grow",
+    "seconds": 8.6,
+    "awaitingCulturalReview": true,
+    "finished": false,
+    "sillyMoment": "The egret lifts one foot. The biggest turtle looks, and sticks out a back leg. So does the next. So does the tiny one. The log tips. Nobody breaks the pose."
+  }
 }

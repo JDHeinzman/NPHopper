@@ -2,5 +2,5 @@
 numpy
 scipy
 pillow
-opencv-python
+opencv-contrib-python-headless
 shapely

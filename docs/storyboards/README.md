@@ -128,7 +128,7 @@ For each park, the last three columns tell the whole joke at a glance.
 | Hot Springs | Mild, lamplit evening | A building, face on | Testing the water | A splash | The lit windows |
 | Mammoth Cave | Lantern-dark | An oval of light in black | Wandered off the page | A line tapping its way back | The great chamber |
 | New River Gorge | Foggy early morning | One strong curve up high | Musical chairs | A raft smacking back down | The drop |
-| Ocmulgee Mounds | First gold of the morning | One broad, flat-topped rise over water | Follow the leader | A log rocking back level | The gold on the water |
+| Ocmulgee Mounds | First gold of the morning | One broad, flat-topped rise over water | Follow the leader | A log rocking back level | The sunrise |
 | Shenandoah | Late golden afternoon | A road winding along the top | The one holdout | A leaf touching a nose | The autumn colour |
 | National Park of American Samoa | Warm rain with sun behind it | Half above, half below | Umbrella trouble | A full-body shake | The reef |
 | Haleakalā | Before sunrise | A floor of cloud | All lean the wrong way | A row of people leaning back | The sun |

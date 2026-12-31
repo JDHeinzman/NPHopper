@@ -4,17 +4,17 @@ Written by `tools/animations/status.py`. Do not edit by hand.
 
 | Question | Answer |
 |---|---|
-| Stills in the repository | **64 of 64** |
-| Parks with their own story animated | **64 of 64** |
-| Parks wired into the app | **64 of 64** |
-| Awaiting cultural review | 8: Wind Cave, Mesa Verde, Hawaiʻi Volcanoes, Bryce Canyon, Haleakalā, Glacier Bay, National Park of American Samoa, Chiricahua |
+| Stills in the repository | **65 of 65** |
+| Parks with their own story animated | **65 of 65** |
+| Parks wired into the app | **64 of 65** |
+| Awaiting cultural review | 9: Wind Cave, Mesa Verde, Hawaiʻi Volcanoes, Bryce Canyon, Haleakalā, Glacier Bay, National Park of American Samoa, Chiricahua, Ocmulgee Mounds |
 | Changed from the storyboard | 11: Mount Rainier, Wind Cave, Grand Teton, Olympic, Mammoth Cave, Big Bend, Haleakalā, Biscayne, Lake Clark, Wrangell–St. Elias, Chiricahua |
 | New facts to check | Great Smoky Mountains, Lake Clark, Wrangell–St. Elias |
 | Open factual questions | 38: Sequoia, Yosemite, Lassen Volcanic, Grand Canyon, Hot Springs, Bryce Canyon, Grand Teton, Carlsbad Caverns, Shenandoah, Olympic, Kings Canyon, Isle Royale, Mammoth Cave, Big Bend, Everglades, Petrified Forest, Canyonlands, North Cascades, Arches, Voyageurs, Theodore Roosevelt, Channel Islands, Biscayne, Kenai Fjords, Wrangell–St. Elias, Great Basin, National Park of American Samoa, Saguaro, Joshua Tree, Black Canyon of the Gunnison, Cuyahoga Valley, Congaree, Great Sand Dunes, Pinnacles, Gateway Arch, Indiana Dunes, White Sands, New River Gorge |
 
 - **motion-approved, rough art:** 1
 - **first pass, inspected in stills:** 55
-- **first pass, inspected in stills, awaiting cultural review:** 8
+- **first pass, inspected in stills, awaiting cultural review:** 9
 
 ## Known limits
 
@@ -92,3 +92,4 @@ Written by `tools/animations/status.py`. Do not edit by hand.
 | 62 | White Sands | yes | first pass, inspected in stills | drift | 7.6 s |  | open |  |
 | 63 | New River Gorge | yes | first pass, inspected in stills | stitch | 8.6 s |  | open | rapids behind the raft |
 | 64 | Chiricahua | yes | first pass, inspected in stills, awaiting cultural review | stack | 8.6 s | **needs review** |  |  |
+| 65 | Ocmulgee Mounds | yes | first pass, inspected in stills, awaiting cultural review | grow | 8.6 s | **needs review** |  |  |

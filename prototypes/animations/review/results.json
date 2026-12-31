@@ -832,6 +832,19 @@
    "peak": 0.96,
    "calm": 3,
    "errors": []
+  },
+  {
+   "slug": "ocmulgee-mounds",
+   "number": 65,
+   "region": "Appalachia & the East",
+   "status": "ceremony",
+   "duration": 8.6,
+   "steadyEnd": true,
+   "loudestAt": 6.65,
+   "landing": 6.64,
+   "peak": 0.95,
+   "calm": 3,
+   "errors": []
   }
  ]
 }

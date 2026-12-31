@@ -1,4 +1,4 @@
-"""Build prototypes/animations/parks.json for all 64 parks from the matrix, storyboards and review records.
+"""Build prototypes/animations/parks.json for every park from the matrix, storyboards and review records.
 Re-run after changing any of them, or after adding a still or a scene."""
 import re, glob, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'stills'))
@@ -22,7 +22,7 @@ SND = {1:('none','sneeze','whoosh'),2:('wind','knock','flutter'),3:('rain','flut
  26:('wind','scrape','splash'),27:('night','plop','flutter'),28:('surf','splash','chime'),29:('wind','creak','gust'),30:('wind','scrape','chime'),31:('wind','step','splash'),32:('wind','step','gust'),33:('wind','step','gust'),
  34:('wind','puff','chime'),35:('wind','plop','flutter'),36:('wind','flutter','flutter'),37:('night','chirp','splash'),38:('wind','flutter','gust'),39:('wind','step','step'),40:('surf','flutter','flutter'),41:('water','knock','splash'),42:('night','paper','gust'),
  43:('water','knock','splash'),44:('water','splash','splash'),45:('surf','scrape','gust'),46:('wind','step','gust'),47:('water','flutter','splash'),48:('wind','creak','scrape'),49:('wind','step','gust'),50:('rain','flutter','splash'),51:('surf','step','splash'),
- 52:('night','chirp','plop'),53:('wind','scrape','gust'),54:('wind','creak','flutter'),55:('wind','tick','chime'),56:('water','tick','splash'),57:('night','tick','chime'),58:('wind','step','gust'),59:('wind','flutter','whoosh'),60:('wind','tick','chime'),61:('surf','flutter','gust'),62:('wind','tick','gust'),63:('water','splash','gust'),64:('wind','tick','flutter')}
+ 52:('night','chirp','plop'),53:('wind','scrape','gust'),54:('wind','creak','flutter'),55:('wind','tick','chime'),56:('water','tick','splash'),57:('night','tick','chime'),58:('wind','step','gust'),59:('wind','flutter','whoosh'),60:('wind','tick','chime'),61:('surf','flutter','gust'),62:('wind','tick','gust'),63:('water','splash','gust'),64:('wind','tick','flutter'),65:('water','creak','chime')}
 FRAME = [[.95,'paper',.5],[3.5,'knock',.5],[3.75,'knock',.4],[3.9,'knock',.4],[4.17,'knock',.75],[5.15,'creak',.3]]
 RIG = dict(pour='splash',carve='tick',stack='knock',rise='scrape',unfold='paper',drift='gust',grow='flutter',freeze='tick',drip='plop',stitch='paper')
 CONTACT = {'carve':6,'stack':7,'freeze':5,'drip':5,'unfold':4,'rise':3,'grow':3,'stitch':4,'pour':1,'drift':2}
@@ -53,6 +53,6 @@ def main():
         if b: p['plan'] = dict(missing=re.search(r'\*\*Missing:\*\* (.*?)\. \*\*Hint', b)[1], sillyMoment=re.sub(r'\*\*', '', field(b, 'Silly moment')), sillySound=gag)
         p['review'] = dict(cultural=r['culturalReviewStatus'], fact=r['factReviewStatus'])
         out.append(p)
-    out.sort(key=lambda p: p['number']); assert len(out) == 64
+    out.sort(key=lambda p: p['number']); assert len(out) == len(SND)
     json.dump(out, open(OUT + '/parks.json', 'w'), indent=1, ensure_ascii=False); print('parks', len(out), {s: sum(p['scene'] == s for p in out) for s in ('custom', 'layers', 'still')})
 if __name__ == '__main__': main()

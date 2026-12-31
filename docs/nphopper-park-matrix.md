@@ -1388,8 +1388,8 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 - **Wildlife or plant:** A great egret, and three river cooters on a log
 - **Atmosphere:** First gold of the morning
 - **Silly moment:** The egret lifts one foot and stands perfectly still. The largest turtle looks. Slowly, it stretches out one back leg. So does the next. So does the tiny one. The log tips. Nobody breaks the pose. The log rocks back level, and that lands the badge
-- **Construction (grow):** Water, then reeds and trees. The mound is there from the start, behind mist that clears. Held back until the end: the gold on the water
-- **Celebration kit:** Water rings, gold glints, small leaves
+- **Construction (grow):** Water, then reeds and trees. The mound is there from the start, behind mist that clears. Held back until the end: the sunrise
+- **Celebration kit:** Small green leaves, gold glints, blue water rings
 - **Unlock message:** "Stand on one leg. Everyone's doing it."
 - **Park fact:** Redesignated on December 30, 2026, Ocmulgee Mounds is Georgia's first national park.
 - **Frame carving:** Swamp tupelo leaves with two small round fruits

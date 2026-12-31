@@ -24,7 +24,7 @@ for p in P:
 n = lambda k: [p['name'] for p in P if k(p, json.load(open(f"{ROOT}/assets/parks/{p['slug']}/review.json")))]
 cult, fact = n(lambda p, r: r['animation']['awaitingCulturalReview']), n(lambda p, r: r['factReviewStatus'] == 'open-items')
 chg = n(lambda p, r: 'changedFromStoryboard' in r['animation'])
-app = open(f'{ROOT}/app.js').read(); wired = sum(os.path.exists(f"{ROOT}/prototypes/animations/{p['slug']}/still.webp") for p in P) if 'player/ceremony.js' in app else 0
+app = open(f'{ROOT}/app.js').read(); wired = sum(os.path.exists(f"{ROOT}/prototypes/animations/{p['slug']}/still.webp") and f"'{p['name']}':{p['number']}" in app for p in P) if 'player/ceremony.js' in app else 0
 stills = sum('**no**' not in r for r in rows)
 open(f'{ROOT}/docs/animation-status.md', 'w').write(f"""# Animation status
 
@@ -32,9 +32,9 @@ Written by `tools/animations/status.py`. Do not edit by hand.
 
 | Question | Answer |
 |---|---|
-| Stills in the repository | **{stills} of 64** |
-| Parks with their own story animated | **{sum(p['scene'] != 'still' for p in P)} of 64** |
-| Parks wired into the app | **{wired} of 64** |
+| Stills in the repository | **{stills} of {len(P)}** |
+| Parks with their own story animated | **{sum(p['scene'] != 'still' for p in P)} of {len(P)}** |
+| Parks wired into the app | **{wired} of {len(P)}** |
 | Awaiting cultural review | {len(cult)}: {', '.join(cult)} |
 | Changed from the storyboard | {len(chg)}: {', '.join(chg)} |
 | New facts to check | {', '.join(p['name'] for p in P if p['slug'] in ASK)} |
