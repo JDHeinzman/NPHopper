@@ -152,3 +152,24 @@ Three forest parks sit close together, so they are split by time: **Congaree at 
 - **Hidden grasshopper:** On a leaf by the wall.
 - **Later openings:** There's a new leaf on the deer.
 - **Cultural or factual review flag:** Families were forced off this land to make the park, and its facilities were once segregated: no abandoned-cabin charm. Monacan homeland, to check. Colour starting high and moving down is confirmed. The deer is never fed or approached.
+
+---
+
+## № 65 Ocmulgee Mounds
+
+*Everybody hold it.* First gold of the morning. Standard tier, 8.6 s.
+
+- **Main visual idea:** A great work of earth, still here, with the morning going on around it.
+- **Primary landscape motif:** The Great Temple Mound, a broad, flat-topped, grass-covered earthwork, far wider than it is tall.
+- **Secondary detail:** Calm wetland water in front of it, with a low line of trees along the far bank.
+- **Wildlife or plant element:** A great egret, and three river cooters on a log.
+- **Palette:** Sky `#E8DC7A` · Light `#FFF6E2` · Mid `#5FA39A` · Deep `#1C3A3E` · Pop `#E2703A`
+- **Badge composition:** The Great Temple Mound fills the middle distance from centre to right, broad and low, its flat top catching the light. A low line of trees marks the far bank. Calm teal water fills the lower half. A great egret, large and white, stands in the shallows at left against dark trees, facing right, its bill well clear of the mound. A fallen log slopes in from the lower right with three river cooters on it, largest at the top, smallest at the tip, all facing the egret.
+- **Construction behavior:** Water rises first, then reeds and trees grow in from both sides. The mound is there from the start, behind thin mist that clears; it is never built, dropped or bounced into place. **Missing:** the gold on the water. **Hint:** one gold glint by the tip of the log.
+- **Silly moment:** The egret lifts one foot and stands perfectly still. The largest turtle looks. Slowly, it stretches out one back leg. So does the next. So does the tiny one. The log tips. Nobody breaks the pose. **The log rocks back level, and that lands the badge.**
+- **Celebration variation:** Gold light runs across the water in long flat strokes. The egret stands on one leg, and each turtle still has one back leg stretched out behind it. Flying: water rings, gold glints, small leaves. A small leaf comes to rest on the frame.
+- **Short unlock message:** "Stand on one leg. Everyone's doing it."
+- **Frame carving:** Swamp tupelo leaves with two small round fruits.
+- **Hidden grasshopper:** On a reed at the lower left.
+- **Later openings:** The smallest turtle has changed legs.
+- **Cultural or factual review flag:** Muscogee (Creek) ancestral homeland, and a place of ancestors. **Muscogee review before this badge is final.** The Great Temple Mound is shown calm and whole: nobody and nothing stands on it, it never moves, and no joke touches it. Never show the Funeral Mound, burials, the Earth Lodge, figures, pottery or shell designs. No pale upright shapes that could read as gravestones. Turtle shells are used in Muscogee ceremonial dance, so the reviewer is asked about the turtles too, and shells are never used as carving or confetti. Great egret and river cooter are on the park's own lists; the trees are kept general.

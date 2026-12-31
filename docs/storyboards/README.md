@@ -20,6 +20,7 @@ One concise storyboard per park, written in regional batches. Claude directs, Co
 | 6 | South Florida & Caribbean (4) | [`south-florida-caribbean.md`](south-florida-caribbean.md) | For review |
 | 7 | Appalachia & the East (7) | [`appalachia-east.md`](appalachia-east.md) | For review |
 | 7 | Pacific Islands (3) | [`pacific-islands.md`](pacific-islands.md) | For review, then cultural review |
+| 8 | Ocmulgee Mounds, the 65th park | [`appalachia-east.md`](appalachia-east.md) | Layout shown to the human; still needed |
 
 **No animation yet.** The next step for any park is one finished still picture.
 
@@ -36,6 +37,7 @@ For these parks a wrong picture would do harm, so an outside reviewer sees the s
 | Bryce Canyon | Paiute reviewer | The hoodoos are the Legend People |
 | Glacier Bay | Huna Tlingit reviewer | Homeland lost to the ice and returned to |
 | Chiricahua | Chiricahua Apache reviewer | Homeland taken by force |
+| Ocmulgee Mounds | Muscogee (Creek) reviewer | Ancestral homeland and a place of ancestors |
 
 Every other park still has its own flag to follow.
 
@@ -126,6 +128,7 @@ For each park, the last three columns tell the whole joke at a glance.
 | Hot Springs | Mild, lamplit evening | A building, face on | Testing the water | A splash | The lit windows |
 | Mammoth Cave | Lantern-dark | An oval of light in black | Wandered off the page | A line tapping its way back | The great chamber |
 | New River Gorge | Foggy early morning | One strong curve up high | Musical chairs | A raft smacking back down | The drop |
+| Ocmulgee Mounds | First gold of the morning | One broad, flat-topped rise over water | Follow the leader | A log rocking back level | The gold on the water |
 | Shenandoah | Late golden afternoon | A road winding along the top | The one holdout | A leaf touching a nose | The autumn colour |
 | National Park of American Samoa | Warm rain with sun behind it | Half above, half below | Umbrella trouble | A full-body shake | The reef |
 | Haleakalā | Before sunrise | A floor of cloud | All lean the wrong way | A row of people leaning back | The sun |

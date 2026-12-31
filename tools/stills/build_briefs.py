@@ -18,6 +18,11 @@ AVOID = ("The nameplate stays completely blank. No letters, numbers, words, sign
 FLAG_AVOID = ("Only landscape, geology, plants, weather and wildlife. No people, no buildings or structures, no patterns, no ceremonial "
  "or traditional objects, no carved or painted symbols, and no faces or figures suggested in rock, cloud, water or light.")
 
+MOUND_AVOID = ("The mound is the only made thing in the picture. No people, no buildings, stairs, paths, boardwalks, fences or signs, no patterns, no ceremonial "
+ "or traditional objects, no carved or painted symbols, no pointed or stepped pyramid shape, no pale upright shapes that could read as gravestones, and no faces or "
+ "figures suggested in earth, cloud, water or light. Exactly one egret and exactly three turtles. The second attached image is a rough layout sketch: follow its arrangement, "
+ "not its drawing style or its frame carving.")
+
 # Neutral scenes for the eight parks awaiting cultural review. These replace the storyboard scene. note = what was left out.
 FLAGGED = {
  '50': ("The waterline crosses just below the middle. Above it, sharp green rainforest ridges under a pale bright sky with warm sunlit rain. Below it, a glowing reef of coral pink, violet and gold with many small reef fish. A leafy branch comes in from the upper left with one Samoan flying fox hanging from it by its feet, wings folded around its body, warm brown fur, clear and natural.",
@@ -36,6 +41,8 @@ FLAGGED = {
   "Kelp blades and a small piece of ice.", "The storyboard's whale-fluke carving is replaced with kelp, so that it cannot be mistaken for Northwest Coast carving."),
  '64': ("After a summer storm. Slim columns of grey-gold rock stand in ranks up a wooded slope, many with a boulder balanced on top, spotted with green and gold lichen. Dark storm cloud with bright light coming in beneath it. An oak branch crosses the upper left with one elegant trogon on it, green back, red belly. A white-nosed coati with its long tail held up walks along a ledge at the lower right.",
   "Two Arizona oak sprigs with acorns.", "The storyboard's balanced-rock carving is replaced with oak. Check for accidental faces or figures in the columns."),
+ '65': ("First gold of the morning, seen from the edge of a wetland. In the middle distance, from centre to right, stands the Great Temple Mound: one very broad, low, flat-topped earthwork covered in short green grass, with long straight sloping sides, about five times wider than it is tall, its flat top edge catching warm light. It is plain grass with nothing and nobody on it. A low line of rounded trees runs along the far bank in front of its base. Calm teal water fills the lower half, crossed by long flat strokes of gold light. At left, large and clear, one great egret stands in the shallows against dark trees, facing right: all white, slender S-curved neck, yellow-orange bill, long black legs, one foot lifted. Its bill points into open sky and does not touch or overlap the mound. From the lower right a fallen log slopes down into the water with three river cooter turtles on it in a row, largest at the top and smallest at the tip, all facing the egret. Each turtle has one back leg stretched straight out behind it, as basking turtles really do. A few green reeds at the lower left.",
+  "Swamp tupelo leaves with two small round fruits.", "The mound is shown because it is the heart of the park. The Funeral Mound, the Earth Lodge, people and artifacts are left out. Muscogee (Creek) review is needed before the badge is final."),
 }
 def field(b, k): return re.search(rf'(?m)^- \*\*{k}:\*\* (.*)$', b)[1].strip()
 def plain(s): return s.replace('**', '')
@@ -57,11 +64,12 @@ def prompt_for(no, name, b):
     subject = f"Landscape: {plain(field(b,'Primary landscape motif'))} {plain(field(b,'Secondary detail'))}\n\n" if no not in FLAGGED else ''
     hop = plain(field(b, 'Hidden grasshopper'))
     if no == '64': hop = 'On an oak leaf.'
+    if no == '65': hop = 'On a reed at the lower left.'
     if no == '07': hop = 'On a pinyon branch on the mesa top.'
     return "\n\n".join(x for x in [STYLE, f"Scene: {scene}", (subject + f"Wildlife and plants: {plain(field(b,'Wildlife or plant element'))}") if no not in FLAGGED else '',
         f"Colours, used flat: {pal}. Sky, Light, Mid, Deep and Pop are roles, and Pop is a small accent.",
         f"Frame carving, the only part of the frame that changes: {carving} Shallow relief in the same walnut, one small ornament at top centre with sprigs, and matching sprigs at the bottom.",
-        f"Hidden detail: one very small, still, natural grasshopper. {hop}", AVOID, FLAG_AVOID if no in FLAGGED else ''] if x)
+        f"Hidden detail: one very small, still, natural grasshopper. {hop}", AVOID, MOUND_AVOID if no == '65' else FLAG_AVOID if no in FLAGGED else ''] if x)
 
 def main():
     n = 0

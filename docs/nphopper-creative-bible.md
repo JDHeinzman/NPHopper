@@ -130,6 +130,7 @@ Append only. Supersede a decision with a new row; do not edit old ones.
 | D-025 | Claude storyboards, Codex makes production prompts and assets, Antigravity batch-tests | LOCKED by the human |
 | D-027 | The interface is part of the same room as the badges: green block-printed wallpaper, walnut, brass, parchment and vermilion enamel. Locked parks are empty hooks with the pale impression of a frame; Similar mood to the frames, not a copy of them | PROPOSED |
 | D-028 | At setup, each person is asked once which parks they visited before NPHopper. Those portraits hang from the start. After that only a check-in fills a hook, unless the whole wall is started over. A wall can be saved to a file and loaded elsewhere; loading only adds | LOCKED by the human |
+| D-030 | № 65 Ocmulgee Mounds shows the Great Temple Mound, calm and untouched by the joke, and joins the parks awaiting cultural review. The app stays at 64 until its picture is approved | Mound chosen by the human; the rest PROPOSED |
 | D-029 | Check-in uses the parks' real boundaries, from National Park Service files, instead of one circle per park. The whole circle of uncertainty must fit inside, with 250 m to spare | PROPOSED |
 | D-021 | Yellowstone motion is final. Ready for Codex to reproduce with final artwork and sound, following `yellowstone-codex-handoff.md`. Nothing may float free above the vent before the eruption. Replaces the motion part of D-020 | LOCKED by the human |
 
@@ -397,7 +398,7 @@ The prototype passes when all of these are true:
 | R7 | **Six red-rock parks merge into one** | Look-alike groups in the matrix, reviewed side by side |
 | R8 | **Repetition.** By badge 20 the ceremony is familiar | Ten rigs, unique gags, skip always available |
 | R9 | **Wrong facts** | Fact gate in the matrix |
-| R10 | **The list changes.** It grew to 64 in October 2026, and proposals such as Ocmulgee Mounds are pending | Permanent numbers, park count read from data and never written into copy or code |
+| R10 | **The list changes.** It grew to 64 in October 2026, and to 65 on December 30, 2026, with Ocmulgee Mounds | Permanent numbers, park count read from data and never written into copy or code |
 | R11 | **Unsafe behavior.** People approaching wildlife, using the app while driving | No unsafe gags; the ceremony waits for a tap; no prompts at driving speed |
 | R12 | **File size** in places with little signal | Per-park budget and early download |
 | R13 | **Name disputes.** The mountain in Denali is currently Mount McKinley in federal use, while the park remains Denali | Use the park name only, and say "North America's highest peak" |

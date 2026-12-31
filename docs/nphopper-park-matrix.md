@@ -47,6 +47,7 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 | Biscayne, Virgin Islands, Dry Tortugas, American Samoa | Underwater roots, crescent bay, hexagon fort, split-level ridge and reef |
 | Glacier Bay, Kenai Fjords, Glacier | Ice wall, puffin, coloured pebbles |
 | Gates of the Arctic, Voyageurs | Aurora through a gate, aurora doubled in a lake |
+| Everglades, Congaree, Cuyahoga Valley, Ocmulgee Mounds | Pink water and a flock, dark trunks and lights, a heron and a red bridge, a broad green mound and a white egret |
 
 
 ## Index by badge number
@@ -117,6 +118,7 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 | 62 | White Sands | `white-sands` | Desert Southwest | drift | 1 |
 | 63 | New River Gorge | `new-river-gorge` | Appalachia & the East | stitch | 2 |
 | 64 | Chiricahua | `chiricahua` | Desert Southwest | stack | 2 |
+| 65 | Ocmulgee Mounds | `ocmulgee-mounds` | Appalachia & the East | grow | 2 |
 
 ## Alaska (8 parks)
 
@@ -1373,6 +1375,27 @@ Facts, dates and unlock messages were drafted from general knowledge plus web se
 - **Complexity:** Tier 2, standard (8.6 s)
 - **Hidden hopper:** Halfway across the bridge
 - **Review flag:** Everyone wears a helmet and life jacket, and nobody falls in. No jumping from the bridge. Many Black workers died building a tunnel nearby, and mining shaped the gorge: no miner or hillbilly humour. The river's age is debated, so the park fact says "thought to be". Tribal connections to check.
+
+### № 65 Ocmulgee Mounds
+
+`ocmulgee-mounds` · Georgia · established as a national park 2026-12-30
+
+- **Plate:** `OCMULGEE / MOUNDS` (class T2)
+- **Primary motif:** The Great Temple Mound, broad, flat-topped and grass-covered
+- **Secondary motif:** Calm wetland water with a low line of trees
+- **Palette:** Sky `#E8DC7A` · Light `#FFF6E2` · Mid `#5FA39A` · Deep `#1C3A3E` · Pop `#E2703A`
+- **Landscape language:** A great work of earth, still here, with the morning going on around it
+- **Wildlife or plant:** A great egret, and three river cooters on a log
+- **Atmosphere:** First gold of the morning
+- **Silly moment:** The egret lifts one foot and stands perfectly still. The largest turtle looks. Slowly, it stretches out one back leg. So does the next. So does the tiny one. The log tips. Nobody breaks the pose. The log rocks back level, and that lands the badge
+- **Construction (grow):** Water, then reeds and trees. The mound is there from the start, behind mist that clears. Held back until the end: the gold on the water
+- **Celebration kit:** Water rings, gold glints, small leaves
+- **Unlock message:** "Stand on one leg. Everyone's doing it."
+- **Park fact:** Redesignated on December 30, 2026, Ocmulgee Mounds is Georgia's first national park.
+- **Frame carving:** Swamp tupelo leaves with two small round fruits
+- **Complexity:** Tier 2, standard (8.6 s)
+- **Hidden hopper:** On a reed at the lower left
+- **Review flag:** Muscogee (Creek) ancestral homeland, and a place of ancestors. **Muscogee review before this badge is final.** The Great Temple Mound is shown calm and whole: nobody and nothing stands on it, it never moves, and no joke touches it. Never show the Funeral Mound, burials, the Earth Lodge, figures, pottery or shell designs. No pale upright shapes that could read as gravestones. Turtle shells are used in Muscogee ceremonial dance, so the reviewer is asked about the turtles too, and shells are never used as carving or confetti. Great egret and river cooter are on the park's own lists; the trees are kept general.
 
 ### № 21 Shenandoah
 
