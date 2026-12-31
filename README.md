@@ -93,7 +93,7 @@ Record decisions in `docs/`, not in chat.
 
 ## The interface
 
-One static page: `index.html`, `app.css`, `app.js`, `settings.js`, plus `sw.js` for use without a connection. Hung portraits keep their resting motion on the wall (`prototypes/animations/player/wall.js`): only those on screen are drawn, and never in reduced motion. The wallpaper, paper, walnut and empty-hook pictures in `assets/ui/` are made by `python3 tools/ui/build_ui_art.py` and contain no park artwork; the home-screen icons are made by `node tools/ui/build_icons.js`. Check everything with `npm test`. When a file listed in `sw.js` is renamed or a picture changes, raise the cache number at the top of that file.
+One static page: `index.html`, `app.css`, `app.js`, `settings.js`, plus `sw.js` for use without a connection. Hung portraits keep their resting motion on the wall (`prototypes/animations/player/wall.js`): only those on screen are drawn, and never in reduced motion. The wallpaper, paper, walnut and empty-hook pictures in `assets/ui/` are made by `python3 tools/ui/build_ui_art.py` and contain no park artwork; the home-screen icons are drawn in `tools/ui/icon.svg` and made by `node tools/ui/build_icons.js`. Check everything with `npm test`. When a file listed in `sw.js` is renamed or a picture changes, raise the cache number at the top of that file.
 
 ## Check-in rule
 

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- NPHopper's icon: a small hung portrait of nowhere in particular, so it gives no park away. -->
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9683a"/><stop offset=".45" stop-color="#7a4323"/><stop offset="1" stop-color="#4a2411"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".4" stop-color="#d9a441"/><stop offset="1" stop-color="#8a5a17"/></linearGradient>
+    <radialGradient id="lamp" cx=".2" cy=".08" r="1.05"><stop offset="0" stop-color="#6f9068"/><stop offset=".5" stop-color="#365743"/><stop offset="1" stop-color="#16291f"/></radialGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="12" dy="24" stdDeviation="18" flood-color="#050c09" flood-opacity=".7"/></filter>
+    <filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .15  0 0 0 0 .08  0 0 0 0 .03  0 0 0 1.5 -.68"/></filter>
+    <filter id="fibre" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .16" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .06  0 0 0 0 .02  0 0 0 2.2 -.95"/></filter>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="9"/></filter>
+    <path id="frame" d="M512 74C612 74 676 104 728 160L764 182L872 238L890 276L880 806L812 892C716 908 628 958 512 958C396 958 308 908 212 892L144 806L134 276L152 238L260 182L296 160C348 104 412 74 512 74Z"/>
+    <path id="window" d="M218 806V312C296 290 350 170 512 170C674 170 728 290 806 312V806Z"/>
+    <clipPath id="inFrame"><use href="#frame"/></clipPath><clipPath id="inWindow"><use href="#window"/></clipPath>
+    <path id="pine" d="M0 -190L34 -120H18L56 -58H34L78 14H46L96 92H16V130H-16V92H-96L-46 14H-78L-34 -58H-56L-18 -120H-34Z"/>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#lamp)"/>
+  <g transform="translate(512 512) scale(1.07) translate(-512 -518)">
+  <g filter="url(#drop)"><use href="#frame" fill="url(#wood)"/></g>
+  <g clip-path="url(#inFrame)"><rect width="1024" height="1024" filter="url(#fibre)" opacity=".55"/><use href="#frame" fill="none" stroke="#2c1208" stroke-width="16"/><use href="#frame" fill="none" stroke="#e0a06a" stroke-opacity=".55" stroke-width="7" transform="translate(9 11)"/></g>
+  <use href="#window" fill="none" stroke="#2a1007" stroke-width="58" stroke-linejoin="round"/>
+  <use href="#window" fill="none" stroke="url(#gold)" stroke-width="42" stroke-linejoin="round"/>
+  <g clip-path="url(#inWindow)">
+    <rect x="200" y="150" width="624" height="680" fill="#4d9aa6"/>
+    <g filter="url(#cut)">
+      <path d="M180 392C320 356 700 356 844 392V840H180Z" fill="#8fc0b0"/><path d="M180 474C330 440 690 440 844 474V840H180Z" fill="#f3d9a0"/>
+    </g>
+    <circle cx="640" cy="366" r="96" fill="#e2572f"/>
+    <g filter="url(#cut)">
+      <path d="M150 700L300 488L372 566L508 296L640 520L704 458L880 700Z" fill="#2f4d63"/>
+      <path d="M508 296L640 520L704 458L880 700H560L500 560L540 470Z" fill="#203747"/>
+      <path d="M508 296L588 432L548 418L528 466L494 424L462 470L436 440Z" fill="#fff3d6"/>
+      <path d="M180 640C320 580 420 634 520 622C640 606 740 584 850 640V850H180Z" fill="#6f8f4a"/>
+      <path d="M180 716C330 668 460 712 560 700C680 686 760 672 850 706V850H180Z" fill="#d99a35"/>
+      <path d="M530 624C566 650 470 676 494 706C522 742 640 752 600 850H392C424 772 448 742 440 706C434 672 502 652 516 624Z" fill="#fbe9c0"/>
+      <use href="#pine" transform="translate(300 676) scale(1.22)" fill="#17352c"/><use href="#pine" transform="translate(742 700) scale(1.02)" fill="#17352c"/><use href="#pine" transform="translate(394 716) scale(.62)" fill="#24503c"/>
+    </g>
+    <rect x="200" y="150" width="624" height="680" filter="url(#grain)" opacity=".5"/>
+    <use href="#window" fill="none" stroke="#1a0b05" stroke-opacity=".75" stroke-width="54" filter="url(#soft)"/>
+  </g>
+  <rect x="404" y="862" width="216" height="50" rx="12" fill="#2a1007"/><rect x="410" y="866" width="204" height="40" rx="9" fill="url(#gold)"/>
+  </g>
+</svg>

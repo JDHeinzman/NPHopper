@@ -49,18 +49,17 @@ function place(park) {
     : `<i class="ghost"></i>${hook}${before ? '<span class="tag-wrap"><span class="tag">Been before</span></span>' : ''}<span class="ghost-number">N<i class="no">o</i>${two(park.number)}</span>`;
   return `<li class="place ${earned ? 'earned' : before ? 'before' : 'empty'}"><button data-park="${park.number}" aria-label="${says}"><span class="spot" aria-hidden="true">${spot}</span><span class="nameplate" aria-hidden="true"><strong>${park.name}</strong><small>${states(park)}</small></span></button></li>`;
 }
-const shows = { all:() => true, earned:isEarned, visited:beenBefore };
+const shows = { all:() => true, earned:isEarned };
 function render() {
   const order = state.sort === 'name' ? (a, b) => a.name.localeCompare(b.name) : (a, b) => a.number - b.number;
   const rows = [...parks].sort(order).filter(shows[state.filter]), hung = parks.filter(isEarned).length, left = parks.length - hung;
   wall.innerHTML = rows.map(place).join('');
   $('bare').hidden = rows.length > 0;
-  $('bare').textContent = state.filter === 'earned' ? 'Nothing hangs here yet. Reach a park, check in, and the first portrait will see itself up.' : 'Every place you had been before now has its portrait.';
+  $('bare').textContent = 'Nothing hangs here yet. Reach a park, check in, and the first portrait will see itself up.';
   $('earnedCount').textContent = hung; $('hookCount').textContent = parks.length;
   $('tally').innerHTML = [...parks].sort((a, b) => a.number - b.number).map((park) => `<i${isEarned(park) ? ' class="hung"' : ''}></i>`).join('');
   $('remark').textContent = !hung ? 'All these hooks. Pick a direction.' : left ? `${left} ${left === 1 ? 'hook' : 'hooks'} still waiting.` : 'That’s all of them. For now.';
   document.querySelectorAll('#filters button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.filter === state.filter); b.querySelector('b').textContent = parks.filter(shows[b.dataset.filter]).length; });
-  document.querySelector('[data-filter=visited]').hidden = !listed.size && !state.chosen.size;
   showSlip();
   watchSwing(); wakePortraits();
 }

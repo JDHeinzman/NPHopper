@@ -70,7 +70,7 @@ If your phone is sure you are in the park, the visit is saved first and the cere
 | A framed portrait that moves gently | A park you have unlocked. Tap it to replay its ceremony and see the date |
 | A parcel in brown paper | You unlocked it with no signal. The visit is saved, and the picture arrives when you are back online |
 
-The tabs above the wall show all parks or only the ones you have hung. A third tab, **Been before**, shows parks you ticked at setup and have not checked in at since. The menu beside them sorts by number or name. Numbers follow the order in which parks became national parks.
+The tabs above the wall show all parks or only the ones you have hung. The menu beside them sorts by number or name. Numbers follow the order in which parks became national parks.
 
 During a ceremony you can skip to the end, play it again, or turn the sound off. If your phone is set to reduce motion, ceremonies become a few still pictures and the wall does not move.
 
@@ -208,7 +208,7 @@ The rest is original artwork, notes and tools, and is much larger.
 - **Correct a park's outline or add a visitor area:** edit the lists at the top of `tools/locations/build_boundaries.py`, then run it. It needs Python and `pip install shapely`. Do not edit `prototypes/park-boundaries.js` by hand.
 - **Use it for something else,** such as state parks or a museum trail: the code is yours to reuse, but you will need your own artwork.
 - **Change an unlock message or rebuild artwork:** edit the storyboards and rebuild. This needs a full copy of the repository and Python with `pip install -r tools/requirements.txt`. See [the animation notes](../prototypes/animations/README.md).
-- **After changing any file listed in `sw.js`,** raise the number in `nphopper-6` at the top of it, so phones fetch the new version.
+- **After changing any file listed in `sw.js`,** raise the number in `nphopper-7` at the top of it, so phones fetch the new version.
 - **See your changes:** run `npm start` and open `http://localhost:8064`, or use the start file for your computer.
 - **Test your changes:** with Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. It takes a few minutes. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 64 ceremonies.
 
