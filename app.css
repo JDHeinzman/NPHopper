@@ -91,7 +91,7 @@ main { width:min(100%,1440px); margin:0 auto; padding:20px 14px 130px; flex:1 }
 @media (prefers-reduced-motion:no-preference) {
   .stir .swing { animation:swing 4.6s ease-in-out both }
   .place button { transition:transform .15s }
-  .sheet[open] > * { animation:rise .42s var(--ease) }
+  .sheet[open] > *,.news p { animation:rise .42s var(--ease) }
   .sheet[open]::backdrop,.ceremony[open] { animation:dim .3s }
   .ceremony .label-card { transition:opacity .5s .1s,transform .6s .1s var(--ease) }
 }
@@ -160,6 +160,10 @@ dialog { position:fixed; inset:0; border:0; padding:0; color:var(--ink); backgro
 .pair { display:flex; flex-wrap:wrap; justify-content:center; gap:0 26px; margin-top:8px }
 .slip { width:fit-content; max-width:100%; margin:0 auto 22px; padding:4px 16px; text-align:center; font-weight:700; font-size:.9375rem; box-shadow:1px 3px 5px #050c0980 }
 .skirting .brass { margin-bottom:18px }
+
+.news { position:fixed !important; z-index:6 !important; left:14px; right:14px; bottom:calc(96px + var(--foot)); display:grid; justify-items:center; pointer-events:none }
+.news p { max-width:400px; padding:14px 22px 15px; text-align:center; line-height:1.4; box-shadow:0 0 0 1px #8d6b3d66,3px 8px 20px #000a; pointer-events:auto; cursor:pointer }
+.news b { display:block; font:400 1.25rem/1.25 var(--plate); color:var(--vermilion-ink); margin-bottom:3px }
 
 /* ---- Ceremony ---- */
 .ceremony { position:fixed; inset:0; width:100%; height:100dvh; background:var(--night); overflow:hidden }

@@ -299,16 +299,22 @@ function loadCopy(text) {
     if (Array.isArray(before)) localStorage.setItem('nphopper-past', JSON.stringify({ settledAt:new Date().toISOString(), parks:known([...state.chosen, ...before]) }));
   } catch { throw new Error('This phone wouldn’t save the wall. Free up a little storage or leave private browsing, then try again.'); }
   finally { readState(); render(); }
+  // Those visits are in a saved copy already, so the wall need not ask for one
+  try { const kept = saved('nphopper-kept', {}); localStorage.setItem('nphopper-kept', JSON.stringify({ at:kept.at || copy.savedAt, visits:known([...(kept.visits || []), ...Object.keys(visits)]) })); } catch {}
   lasting(); return parks.filter(isEarned).length - had;
 }
+// Good news, told on the wall itself. It leaves on its own, or at a tap.
+let newsTimer = 0;
+function tell(head, text) { clearTimeout(newsTimer); $('newsHead').textContent = head; $('newsText').textContent = text; $('news').hidden = false; newsTimer = setTimeout(() => { $('news').hidden = true; }, 9000); }
+$('news').onclick = () => { clearTimeout(newsTimer); $('news').hidden = true; };
 $('saveCopy').onclick = saveCopy;
 $('loadCopy').onclick = $('setupLoad').onclick = () => { $('copyFile').value = ''; $('copyFile').click(); };
 $('copyFile').onchange = async () => {
   const [file] = $('copyFile').files, setup = $('setup').open; if (!file) return;
   try {
     const added = loadCopy(file.size < 1e6 ? await file.text() : '');
-    if (setup) { $('setup').close(); if (!state.settled) openSetup(); else openKeep(); }
-    $(setup && !state.settled ? 'setupSay' : 'keepSay').textContent = added ? `Loaded. ${count(added, 'portrait')} went back up.` : 'Loaded. Everything in that copy was already on your wall.';
+    state.filter = 'all'; render(); $('setup').close(); $('keep').close(); scrollTo(0, 0); // home, to see it
+    if (added) tell('Your wall is back!', `${count(added, 'portrait')} went back up.`); else tell('Nothing was missing', 'Everything in that copy is already on your wall.');
   } catch (error) { $(setup ? 'setupSay' : 'keepSay').textContent = error.message; }
 };
 function keepStep(sure) { $('keepMain').hidden = sure; $('keepSure').hidden = !sure; $('keep').scrollTop = 0; if ($('keep').open) $(sure ? 'overTitle' : 'keepTitle').focus({ preventScroll:true }); }
