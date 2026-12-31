@@ -2,11 +2,11 @@
 
 > **needs-cultural-review.** The mound is shown because it is the heart of the park. The Funeral Mound, the Earth Lodge, people and artifacts are left out. Muscogee (Creek) review is needed before the badge is final.
 
-- **Tool/model used:** none yet. No image has been generated.
-- **Date created:** prompt written 2026-12-31; image pending.
+- **Tool/model used:** Codex built-in image generation; no API key or paid service.
+- **Date created:** 2026-12-31.
 - **Reference images used:** `docs/reference/yellowstone-badge-approved.png` for the frame and painting style, and `docs/reference/ocmulgee-mounds-layout.png` for the arrangement only
-- **Manual edits:** none.
-- **Known limitations:** prompt is untested.
+- **Manual edits:** none; the generated raster was copied without retouching.
+- **Known limitations:** first-pass image; cultural review is still required; the nameplate is intentionally blank until the park data is approved.
 
 ## Full generation prompt
 
