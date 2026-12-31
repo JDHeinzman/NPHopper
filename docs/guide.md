@@ -33,6 +33,8 @@ NPHopper asks which national parks you have already been to. Tick them, press th
 
 **It asks only once.** After you confirm, a portrait goes up only when you check in from inside its park. To choose again you would have to start the whole wall over. If you are not ready, press **Decide later** and a paper note above the wall will remind you.
 
+**When a new national park is added,** NPHopper asks once more, about that park only. Your answer there is final too.
+
 If you visit one of those parks again and check in, its label changes to the date of that visit.
 
 ### Before you travel
@@ -178,7 +180,7 @@ The rest is original artwork, notes and tools, and is much larger.
 
 ## 6. How it works
 
-**The location rule.** The app carries an outline of all 65 parks, simplified from the National Park Service's own boundary files (for Ocmulgee Mounds, the U.S. Geological Survey's). Your phone reports where it thinks you are and how far off it could be. A park unlocks only if that *whole* area of doubt fits inside the outline, with 250 meters to spare around it for entrances and roads along the edge. A rough guess near the edge is not enough. Five visitor areas that sit just outside their park also count: the Indiana Dunes, Copper Center (Wrangell–St. Elias), Marjory Stoneman Douglas (Everglades) and North Cascades visitor centers, and Rialto Beach (Olympic). Apart from the parks you tick at setup, there is no manual unlock. Someone determined could still fool their own phone; the rule is there for the fun of it, not for security.
+**The location rule.** The app carries an outline of all 65 parks, simplified from the National Park Service's own boundary files (for Ocmulgee Mounds, the U.S. Geological Survey's). Your phone reports where it thinks you are and how far off it could be. A park unlocks only if that *whole* area of doubt fits inside the outline, with 250 meters to spare around it for entrances and roads along the edge. A rough guess near the edge is not enough. Five visitor areas that sit just outside their park also count: the Indiana Dunes, Copper Center (Wrangell–St. Elias), Marjory Stoneman Douglas (Everglades) and North Cascades visitor centers, and Rialto Beach (Olympic). Apart from the parks you tick at setup, or when a new park is added, there is no manual unlock. Someone determined could still fool their own phone; the rule is there for the fun of it, not for security.
 
 **Save first, celebrate second.** The visit is stored before the ceremony begins, so a flat battery halfway through cannot lose it. Checking in again at the same park keeps the first date.
 
@@ -208,9 +210,9 @@ The rest is original artwork, notes and tools, and is much larger.
 - **Correct a park's outline or add a visitor area:** edit the lists at the top of `tools/locations/build_boundaries.py`, then run it. It needs Python and `pip install shapely`. Do not edit `prototypes/park-boundaries.js` by hand.
 - **Use it for something else,** such as state parks or a museum trail: the code is yours to reuse, but you will need your own artwork.
 - **Change an unlock message or rebuild artwork:** edit the storyboards and rebuild. This needs a full copy of the repository and Python with `pip install -r tools/requirements.txt`. See [the animation notes](../prototypes/animations/README.md).
-- **After changing any file listed in `sw.js`,** raise the number in `nphopper-9` at the top of it, so phones fetch the new version.
+- **After changing any file listed in `sw.js`,** raise the number in `nphopper-10` at the top of it, so phones fetch the new version.
 - **See your changes:** run `npm start` and open `http://localhost:8064`, or use the start file for your computer.
-- **Test your changes:** with Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. It takes a few minutes. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 64 ceremonies.
+- **Test your changes:** with Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. It takes a few minutes. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 65 ceremonies.
 
 Please read the [creative bible](nphopper-creative-bible.md) before changing how anything looks or sounds. It explains the style and what to avoid.
 

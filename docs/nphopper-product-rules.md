@@ -52,7 +52,7 @@ Build a **grid of framed badges grouped by region** as the only structure in ver
 | State | Look | Movement | On tap |
 |---|---|---|---|
 | **Locked** | The pale "ghost" a picture leaves on old wallpaper, in the park's crest shape, plus an empty brass hook, № and name | None | Name, state, one-line hint based on the primary motif, distance if known. No artwork shown |
-| **Been before** | As earned. Chosen once at setup (D-028) | As earned | Opens the badge, with "Visited before NPHopper" in place of the date |
+| **Been before** | As earned. Chosen once at setup, or once when a new park is added (D-028) | As earned | Opens the badge, with "Visited before NPHopper" in place of the date |
 | **Nearby** | Ghost with a warm lamp above it | Lamp breathes, 4 s loop | "You're close" sheet with distance |
 | **Ready to unveil** | Cloth-covered frame on the hook | Cloth stirs every 5 s | Starts the ceremony |
 | **Pencilled in** | Cloth-covered frame drawn as a pencil sketch | None | Explains what is still being confirmed |

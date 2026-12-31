@@ -97,6 +97,6 @@ One static page: `index.html`, `app.css`, `app.js`, `settings.js`, plus `sw.js` 
 
 ## Check-in rule
 
-NPHopper is location-gated: locked parks show only their empty frame, number and name. A badge becomes visible and replayable only after a valid GPS/GNSS fix places the device inside that park's boundary (`prototypes/park-boundaries.js`, built by `tools/locations/build_boundaries.py`). There is one exception: at setup, each person is asked once which parks they had visited before NPHopper, and those hang from the start. The check-in record is saved locally before the ceremony, so remote parks can unlock without cellular or Wi-Fi and sync later.
+NPHopper is location-gated: locked parks show only their empty frame, number and name. A badge becomes visible and replayable only after a valid GPS/GNSS fix places the device inside that park's boundary (`prototypes/park-boundaries.js`, built by `tools/locations/build_boundaries.py`). There is one exception: at setup, each person is asked once which parks they had visited before NPHopper, and those hang from the start. When a new national park is added later, the same question is asked once about that park. The check-in record is saved locally before the ceremony, so remote parks can unlock without cellular or Wi-Fi and sync later.
 
 See [`docs/nphopper-location-checkin.md`](docs/nphopper-location-checkin.md) for the offline behavior, privacy model and park boundaries.

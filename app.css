@@ -36,7 +36,7 @@ h2:focus-visible { outline:none }
 h1 { font:400 clamp(1.3rem,7.3vw,2.1rem)/1.12 var(--plate); letter-spacing:.02em; text-transform:uppercase; white-space:nowrap }
 .count { font-size:1rem; line-height:1.4 }
 .count b { font-size:1.15em }
-.tally { display:grid; grid-template-columns:repeat(32,1fr); gap:5px 0; max-width:310px; margin:7px auto 5px }
+.tally { display:grid; grid-template-columns:repeat(var(--half,33),1fr); gap:5px 0; max-width:310px; margin:7px auto 5px }
 .tally i { justify-self:center; width:4px; height:9px; border-radius:2px; background:#6b4c2c66 }
 .tally i.hung { background:var(--vermilion); box-shadow:0 0 0 1px #7b2a1a }
 .remark { font-size:.9375rem; line-height:1.35; color:var(--faded-ink) }
@@ -197,7 +197,7 @@ dialog { position:fixed; inset:0; border:0; padding:0; color:var(--ink); backgro
 @media (max-width:349px) { .tabs button,.order select { font-size:.875rem; padding-inline:5px } .order select { padding-right:20px } }
 @media (min-width:600px) { .wall { grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 28px } main { padding-inline:28px } .entrance { padding-inline:28px } .badge b { font-size:1.0625rem } .sheet { margin:auto } }
 @media (min-width:700px) { .roomy { width:min(100%,680px) } .roll { display:grid; grid-template-columns:1fr 1fr; column-gap:24px } }
-@media (min-width:860px) { .wall { grid-template-columns:repeat(4,minmax(0,1fr)) } .plaque { width:520px } .tally { grid-template-columns:repeat(64,1fr); max-width:none } h1 { font-size:2.75rem } .drawer { margin-top:20px } }
+@media (min-width:860px) { .wall { grid-template-columns:repeat(4,minmax(0,1fr)) } .plaque { width:520px } .tally { grid-template-columns:repeat(var(--every,65),1fr); max-width:none } h1 { font-size:2.75rem } .drawer { margin-top:20px } }
 @media (min-width:1120px) { .wall { grid-template-columns:repeat(5,minmax(0,1fr)); gap:46px 40px } .entrance { padding-inline:40px } main { padding:30px 40px 150px } }
 @media (min-width:1360px) { .wall { grid-template-columns:repeat(6,minmax(0,1fr)) } }
 @media (hover:hover) { .place button:hover .nameplate { filter:brightness(1.08) } .tabs button:hover { filter:brightness(1.05) } .enamel:not([disabled]):hover,.brass:hover,.knob:hover { filter:brightness(1.09) } }

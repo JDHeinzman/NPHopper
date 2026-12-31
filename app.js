@@ -19,11 +19,15 @@ const known = (names) => Array.isArray(names) ? parks.map((p) => p.name).filter(
 // Parks visited before NPHopper. Everyone is asked once, at setup, and those portraits hang from then on. settings.js can answer for the owner of a copy instead.
 const { beenBefore:ownerList = [], revealBeenBefore:reveal = false } = window.NPHopperSettings || {}, listed = new Set(known(ownerList));
 const state = { sort:'number', filter:'all' };
+// Park numbers only ever go up, so a wall remembers the highest one it has been asked about. Walls from before this was recorded were asked about the first 64.
+const newest = Math.max(...parks.map((p) => p.number)), askedUpTo = (n) => Number.isInteger(n) ? Math.min(n, newest) : 64;
 function readState() {
   const unlocks = saved('nphopper-unlocks', {}), past = saved('nphopper-past', null);
-  state.unlocks = unlocks; state.settled = listed.size > 0 || Boolean(past); state.chosen = new Set(known(past?.parks));
+  state.unlocks = unlocks; state.settled = listed.size > 0 || Boolean(past); state.chosen = new Set(known(past?.parks)); state.asked = past ? askedUpTo(past.asked) : 0;
   state.earned = known(saved('nphopper-earned', [])).filter((name) => Boolean(unlocks[name])); // a name with no check-in record does not count
+  state.fresh = listed.size || !past ? [] : parks.filter((p) => p.number > state.asked && !checkedIn(p) && !state.chosen.has(p.name)); // added since setup, and not asked about yet
 }
+const checkedIn = (park) => state.earned.includes(park.name);
 readState();
 const $ = (id) => document.getElementById(id);
 const wall = $('wall');
@@ -31,7 +35,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const states = (park) => park.state.replaceAll(' · ', '\u00a0· '); // a list never starts a line with its dot
 const two = (n) => String(n).padStart(2, '0');
 const catalogue = (n) => `<span class="unseen">Number ${n}</span><span aria-hidden="true">N<i class="no">o</i>${two(n)}</span>`;
-const checkedIn = (park) => state.earned.includes(park.name);
 const isEarned = (park) => checkedIn(park) || state.chosen.has(park.name) || (reveal && listed.has(park.name)); // hung on the wall
 const beenBefore = (park) => (state.chosen.has(park.name) || listed.has(park.name)) && !checkedIn(park);
 const unlockDate = (park) => { const at = state.unlocks[park.name]?.unlockedAt; return at ? new Intl.DateTimeFormat(undefined, { dateStyle:'long' }).format(new Date(at)) : ''; };
@@ -241,36 +244,51 @@ $('useLocationButton').onclick = () => {
 };
 $('register').addEventListener('close', () => stopLooking());
 
-/* ---- Setup, asked once: which parks were visited before NPHopper? After this only a check-in fills a hook, unless the whole wall is started over. ---- */
+/* ---- Setup, asked once: which parks were visited before NPHopper? After this only a check-in fills a hook, unless the whole wall is started over.
+   When a national park is added later, the same page asks once more, about that park alone. ---- */
 const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const lasting = () => { navigator.storage?.persist?.().catch(() => {}); }; // asks the browser not to clear the wall by itself
 let ticked = new Set();
 function setupStep(sure) { $('setupPick').hidden = sure; $('setupSure').hidden = !sure; $('setup').scrollTop = 0; if ($('setup').open) $(sure ? 'sureTitle' : 'setupTitle').focus({ preventScroll:true }); }
-const showTicked = () => { $('setupNext').textContent = ticked.size ? `Hang ${count(ticked.size, 'portrait')}` : 'None yet'; };
+const showTicked = () => { $('setupNext').textContent = ticked.size ? `Hang ${count(ticked.size, 'portrait')}` : state.fresh.length === 1 ? 'Not yet' : 'None yet'; };
+const answered = () => state.settled && !state.fresh.length;
 function openSetup() {
-  if (state.settled) return;
-  $('roll').innerHTML = [...parks].sort((a, b) => a.name.localeCompare(b.name)).map((park) => `<li><label><input type="checkbox" value="${park.number}"${checkedIn(park) ? ' checked disabled' : ticked.has(park.name) ? ' checked' : ''}><span><b>${park.name}</b><small>${checkedIn(park) ? 'Already checked in' : states(park)}</small></span></label></li>`).join('');
+  if (answered()) return;
+  const added = state.settled && state.fresh, one = added.length === 1; ticked = new Set([...ticked].filter((name) => !added || added.some((p) => p.name === name)));
+  $('setupTitle').textContent = !added ? 'Been to any already?' : one ? 'A new national park!' : `${added.length} new national parks!`;
+  $('setupCopy').textContent = !added ? 'Tick the national parks you’ve been to before. Their portraits go up straight away. Every other hook waits until you check in from the park.'
+    : one ? `${added[0].name} has joined the wall since you set it up. Been there already? Tick it, and its portrait goes up straight away. If not, its hook waits until you check in from the park.`
+    : 'These have joined the wall since you set it up. Been to any already? Tick them, and their portraits go up straight away. The other hooks wait until you check in from the park.';
+  $('setupUsed').hidden = Boolean(added);
+  $('roll').innerHTML = [...(added || parks)].sort((a, b) => a.name.localeCompare(b.name)).map((park) => `<li><label><input type="checkbox" value="${park.number}"${checkedIn(park) ? ' checked disabled' : ticked.has(park.name) ? ' checked' : ''}><span><b>${park.name}</b><small>${checkedIn(park) ? 'Already checked in' : states(park)}</small></span></label></li>`).join('');
   $('setupSay').textContent = ''; showTicked(); setupStep(false); show($('setup'));
 }
 $('roll').onchange = ({ target }) => { const { name } = parks.find((p) => p.number === Number(target.value)); if (target.checked) ticked.add(name); else ticked.delete(name); showTicked(); };
 $('setupNext').onclick = () => {
   const n = ticked.size; $('sureSay').textContent = '';
-  $('sureTitle').textContent = n ? `Hang ${count(n, 'portrait')}?` : 'Start with empty hooks?';
-  $('sureCopy').textContent = 'NPHopper only asks this once. From here on, a portrait goes up only when you check in from inside its park. To change this list later, you’d have to start the whole wall over.';
-  $('sureList').textContent = known([...ticked]).sort((a, b) => a.localeCompare(b)).join(', '); $('sureYes').textContent = n ? 'Yes, hang them' : 'Yes, start'; setupStep(true);
+  const { settled, fresh } = state;
+  $('sureTitle').textContent = n ? `Hang ${count(n, 'portrait')}?` : !settled ? 'Start with empty hooks?' : fresh.length === 1 ? 'Leave its hook empty?' : 'Leave all of them empty?';
+  $('sureCopy').textContent = (settled ? 'NPHopper asks this once for each new park.' : 'NPHopper only asks this once.') + ' From here on, a portrait goes up only when you check in from inside its park. To change this list later, you’d have to start the whole wall over.';
+  $('sureList').textContent = known([...ticked]).sort((a, b) => a.localeCompare(b)).join(', '); $('sureYes').textContent = n ? (settled && n === 1 ? 'Yes, hang it' : 'Yes, hang them') : settled ? `Yes, leave ${fresh.length === 1 ? 'it' : 'them'} empty` : 'Yes, start'; setupStep(true);
 };
 $('sureBack').onclick = () => setupStep(false);
 $('sureYes').onclick = () => {
-  if (state.settled) { $('setup').close(); return; }
-  try { localStorage.setItem('nphopper-past', JSON.stringify({ settledAt:new Date().toISOString(), parks:known([...ticked]) })); }
+  if (answered()) { $('setup').close(); return; }
+  const added = state.settled, hang = known([...ticked]);
+  try { localStorage.setItem('nphopper-past', JSON.stringify({ settledAt:new Date().toISOString(), parks:known([...state.chosen, ...ticked]), asked:newest })); }
   catch { $('sureSay').textContent = 'This phone wouldn’t save your list, so nothing has been hung. Free up a little storage or leave private browsing, then try again.'; return; }
-  ticked = new Set(); readState(); render(); $('setup').close(); scrollTo(0, 0); lasting();
+  ticked = new Set(); state.filter = 'all'; readState(); render(); $('setup').close(); lasting();
+  if (!added) scrollTo(0, 0);
+  else if (hang.length) { // go and see it
+    tell(hang.length === 1 ? 'It’s on the wall!' : 'They’re on the wall!', `Tap ${hang.length === 1 ? hang[0] : 'one'} to see ${hang.length === 1 ? 'its' : 'the'} ceremony.`);
+    wall.querySelector(`[data-park="${parks.find((p) => p.name === hang[0]).number}"]`).scrollIntoView({ block:'center', behavior:calm.matches ? 'auto' : 'smooth' });
+  }
 };
 
 /* ---- A copy of the wall, to keep or to carry to another phone. It holds parks and dates, never coordinates. ---- */
 // The mark catches a damaged file or a casual edit. It is not security, and does not need to be.
 const mark = (text) => { let h = 2166136261; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619); return (h >>> 0).toString(16); };
-const inCopy = () => ({ beenBefore:state.settled ? parks.filter((p) => state.chosen.has(p.name) || (reveal && listed.has(p.name))).map((p) => p.name) : null, visits:Object.fromEntries(state.earned.map((name) => [name, state.unlocks[name].unlockedAt || null])) });
+const inCopy = () => ({ beenBefore:state.settled ? parks.filter((p) => state.chosen.has(p.name) || (reveal && listed.has(p.name))).map((p) => p.name) : null, asked:state.asked || undefined, visits:Object.fromEntries(state.earned.map((name) => [name, state.unlocks[name].unlockedAt || null])) });
 const makeCopy = () => { const wallCopy = inCopy(); return JSON.stringify({ app:'NPHopper', version:1, savedAt:new Date().toISOString(), wall:wallCopy, mark:mark(JSON.stringify(wallCopy)) }, null, 1); };
 const noteKept = () => { try { localStorage.setItem('nphopper-kept', JSON.stringify({ at:new Date().toISOString(), visits:state.earned })); } catch {} showSlip(); };
 async function saveCopy() {
@@ -289,14 +307,14 @@ function loadCopy(text) {
   if (copy?.app !== 'NPHopper' || !copy.wall?.visits) throw new Error('That isn’t a saved NPHopper wall. Look for a file that starts with “nphopper-wall”.');
   if (copy.version > 1) throw new Error('That copy was made by a newer NPHopper. Open this page again with internet, then try once more.');
   if (copy.mark !== mark(JSON.stringify(copy.wall))) throw new Error('That copy is damaged or has been changed, so it wasn’t loaded. Try another one.');
-  const { visits, beenBefore:before } = copy.wall, unlocks = { ...state.unlocks }, earned = [...state.earned], had = parks.filter(isEarned).length, time = (at) => Date.parse(at) || Infinity;
+  const { visits, beenBefore:before, asked } = copy.wall, unlocks = { ...state.unlocks }, earned = [...state.earned], had = parks.filter(isEarned).length, time = (at) => Date.parse(at) || Infinity;
   known(Object.keys(visits)).forEach((name) => {
     if (!earned.includes(name)) { earned.push(name); unlocks[name] = { unlockedAt:visits[name], source:'saved-copy' }; }
     else if (time(visits[name]) < time(unlocks[name].unlockedAt)) unlocks[name] = { unlockedAt:visits[name], source:'saved-copy' };
   });
   try {
     localStorage.setItem('nphopper-unlocks', JSON.stringify(unlocks)); localStorage.setItem('nphopper-earned', JSON.stringify(earned));
-    if (Array.isArray(before)) localStorage.setItem('nphopper-past', JSON.stringify({ settledAt:new Date().toISOString(), parks:known([...state.chosen, ...before]) }));
+    if (Array.isArray(before)) localStorage.setItem('nphopper-past', JSON.stringify({ settledAt:new Date().toISOString(), parks:known([...state.chosen, ...before]), asked:Math.max(state.asked, askedUpTo(asked)) }));
   } catch { throw new Error('This phone wouldn’t save the wall. Free up a little storage or leave private browsing, then try again.'); }
   finally { readState(); render(); }
   // Those visits are in a saved copy already, so the wall need not ask for one
@@ -326,8 +344,8 @@ function openKeep() {
 $('keepButton').onclick = openKeep;
 const unsaved = () => { const { visits = [] } = saved('nphopper-kept', {}); return state.earned.filter((name) => !visits.includes(name)).length; };
 function showSlip() { // one small paper note above the wall, only when there is something to do
-  const n = unsaved(), ask = !state.settled; $('slip').hidden = !ask && !n;
-  $('slipText').textContent = ask ? 'Been to some of these already?' : `${count(n, 'visit')} not in a saved copy yet.`; $('slipButton').textContent = ask ? 'Choose your parks' : 'Save a copy';
+  const n = unsaved(), ask = !answered(), [park, more] = state.fresh; $('slip').hidden = !ask && !n;
+  $('slipText').textContent = ask ? !state.settled ? 'Been to some of these already?' : more ? `${state.fresh.length} new national parks. Been to any?` : `${park.name} is a new national park. Been there?` : `${count(n, 'visit')} not in a saved copy yet.`; $('slipButton').textContent = ask ? state.settled ? 'Answer' : 'Choose your parks' : 'Save a copy';
   $('slipButton').onclick = ask ? openSetup : openKeep;
 }
 $('startOver').onclick = () => {
@@ -342,6 +360,7 @@ $('overYes').onclick = () => {
 window.addEventListener('storage', ({ key }) => { if (!key || key.startsWith('nphopper-')) { readState(); render(); } }); // the same wall, open in another tab
 
 $('sortSelect').options[0].textContent = `1–${parks.length}`;
+$('tally').style.setProperty('--half', Math.ceil(parks.length / 2)); $('tally').style.setProperty('--every', parks.length); // two even rows on a phone, one on a wide screen
 if (location.protocol === 'file:') { // opened as a file, browsers block the portraits: say so before anyone sets up a wall that cannot work
   document.querySelector('.drawer').hidden = document.querySelector('.count').hidden = $('checkInButton').hidden = $('keepButton').hidden = true;
   $('bare').hidden = false; $('bare').innerHTML = '<b>Almost there.</b> NPHopper can’t run when this page is opened directly.<br><br>Go back to its folder and open the start file for your computer:<br><br><b>Windows</b> start-windows.bat<br><b>Mac</b> start-mac.command<br><b>Linux</b> start-linux.sh';
