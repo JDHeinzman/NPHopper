@@ -27,3 +27,24 @@ The nameplate stays completely blank. No letters, numbers, words, signatures, lo
 
 The mound is the only made thing in the picture. No people, no buildings, stairs, paths, boardwalks, fences or signs, no patterns, no ceremonial or traditional objects, no carved or painted symbols, no pointed or stepped pyramid shape, no pale upright shapes that could read as gravestones, and no faces or figures suggested in earth, cloud, water or light. Exactly one egret and exactly three turtles. The second attached image is a rough layout sketch: follow its arrangement, not its drawing style or its frame carving.
 ```
+
+## Repaint pass — 2026-12-31
+
+Used Codex built-in image generation with the current Ocmulgee badge as the edit target, plus the Everglades and Cuyahoga Valley approved stills as detail and printed-texture references. The layout, colours, frame, carving and blank nameplate were kept; the egret feathering, weathered log, turtle anatomy, mound grass, trees, reeds and water reflections were repainted with additional screen-print texture. No manual edits were made after generation.
+
+```text
+Repaint № 65 Ocmulgee Mounds with one more pass. The layout is right, but the drawing is too plain beside the other badges.
+
+Keep the position and size of the egret, mound, far bank, water and log; keep the yellow sky, teal water, blank nameplate, whole walnut frame, brass trim, and leaf-and-fruit frame carving.
+
+Improve, in the same flat vintage screen-print style with rough ink edges and layered gouache-like printed texture:
+- Egret: a real great egret. Layered wing feathers and a few fine trailing plumes, cream with pale grey-green shadow shapes, a slender kinked neck, a yellow-orange bill, a natural eye, and black legs with a clear joint and long toes. One foot lifted.
+- Log: a weathered fallen tree in grey-brown, with cracked bark, a broken end, a knot or two and a little moss. Not orange, not smooth.
+- Turtles: exactly three river cooters, each about a quarter larger, with patterned dark olive shells and yellow-striped necks. Each has ONE back leg stretched straight out behind, clearly a leg with a webbed foot and spread toes, not a tail. Keep a clear gap between them.
+- Mound: the same broad, low, flat-topped shape, with short-grass texture, a sunlit left side and top edge, and a darker right side. Nothing and nobody on it.
+- Trees: leafy clumps with a few lighter leaf shapes and visible trunks.
+- Reeds: a fuller natural clump at the lower left, with the one tiny grasshopper still on a reed.
+- Water: broken reflections of the egret, trees and log among the gold strokes.
+
+Still true: no people, buildings, paths, signs, letters or symbols, no pale upright shapes that could look like gravestones, nothing cartoonish, no extra animals, no extra turtles, no extra birds, no text or watermark anywhere. Keep the full frame aligned and visible. Do not alter the frame proportions or nameplate geometry.
+```
