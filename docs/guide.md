@@ -186,7 +186,7 @@ The rest is original artwork, notes and tools, and is much larger.
 
 **No spoilers.** The app never loads a locked park's picture. The files are still in this repository, so browsing the folders will spoil them.
 
-**Working offline.** A small helper, `sw.js`, keeps the app on your phone, along with the pictures and ceremonies of parks you have already unlocked and opened.
+**Working offline.** A small helper, `sw.js`, keeps the app on your phone, along with the pictures and ceremonies of parks you have already unlocked and opened. Those stay through updates too.
 
 **The movement.** One shared player runs all 65 ceremonies. Afterwards the finished painting is bent by a pixel or two in chosen places, such as clouds, water, grass or an animal's head. On the wall, only portraits on the screen move, and they stop when a card is open.
 
@@ -210,7 +210,7 @@ The rest is original artwork, notes and tools, and is much larger.
 - **Correct a park's outline or add a visitor area:** edit the lists at the top of `tools/locations/build_boundaries.py`, then run it. It needs Python and `pip install shapely`. Do not edit `prototypes/park-boundaries.js` by hand.
 - **Use it for something else,** such as state parks or a museum trail: the code is yours to reuse, but you will need your own artwork.
 - **Change an unlock message or rebuild artwork:** edit the storyboards and rebuild. This needs a full copy of the repository and Python with `pip install -r tools/requirements.txt`. See [the animation notes](../prototypes/animations/README.md).
-- **After changing any file listed in `sw.js`,** raise the number in `nphopper-10` at the top of it, so phones fetch the new version.
+- **After changing any file listed in `sw.js`,** raise the number in `nphopper-11` at the top of it, so phones fetch the new version.
 - **See your changes:** run `npm start` and open `http://localhost:8064`, or use the start file for your computer.
 - **Test your changes:** with Node.js installed, run `npm install`, `npx playwright install chromium`, then `npm test`. It takes a few minutes. It checks the location rule, locked parks, setup, saved copies, offline use, reduced motion, seven screen sizes and all 65 ceremonies.
 
